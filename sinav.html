@@ -154,6 +154,17 @@ nav.tabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--
 
 .del{border:0;background:none;color:var(--bad);font:inherit;font-size:.8rem;cursor:pointer;padding:.35rem .3rem;text-decoration:underline}
 .del:disabled{opacity:.5}
+
+#ptabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+#ptabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .88rem var(--f-ui);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+#ptabs button.on{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+.cz{width:100%;max-width:520px;display:block;margin:10px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.cz .gr{stroke:var(--line);stroke-width:1}.cz .ax{font:10px var(--f-ui);fill:var(--muted)}.cz .vl{font:600 10px var(--f-ui);fill:var(--ink)}
+.cz .ln{fill:none;stroke:var(--lapis);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.cz .pt{fill:var(--lapis);stroke:var(--card);stroke-width:2}
+.karne{padding:4px 0 8px}.karne .tbl{margin-top:8px}
+.cizt th,.cizt td{white-space:nowrap}.cizt th{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+textarea.search{resize:vertical}
+.lk{border:0;background:none;color:var(--lapis);font:inherit;font-size:.8rem;cursor:pointer;padding:.35rem .3rem;text-decoration:underline}
 .sent2{font-size:1.45rem;line-height:2.05}
 .defn{font-size:1rem;line-height:1.5;background:var(--paper);border-radius:12px;padding:12px 14px;text-align:center}
 .opts.col1{grid-template-columns:1fr}
@@ -268,22 +279,52 @@ function buildExam(s,studentKey){
 
 // ---------------- ÖĞRENCİ ----------------
 let S=null, exam=null, st=null, tick=null, poll=null;
+const tarih=t=>t?new Date(t).toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"}):"";
 function studentStart(){
   const me=LS.get("sinav-ogrenci",{ad:"",no:""});
   $("#app").innerHTML=`<section class="card">
     <p class="prompt">Sınava giriş</p>
-    <label class="fl">Ad Soyad<input id="ad" class="search" autocomplete="name" value="${esc(me.ad)}"></label>
     <label class="fl">Öğrenci numarası<input id="no" class="search" inputmode="numeric" value="${esc(me.no)}"></label>
-    <button class="next" id="gir">Sınava gir</button>
+    <label class="fl" id="adKutu" hidden>Ad Soyad<input id="ad" class="search" autocomplete="name" value="${esc(me.ad)}"></label>
+    <button class="next" id="gir">Devam</button>
     <div class="note" id="msg"></div></section>
     <div class="note">Sınav öğretmeniniz başlatınca açılır ve süre bitince kendiliğinden kapanır. Süre içinde cevaplarınızı değiştirebilirsiniz.</div>
     <div class="note"><a class="applink" href="#ogretmen">Öğretmen paneli</a></div>`;
-  $("#gir").onclick=()=>{const ad=$("#ad").value.trim(),no=$("#no").value.trim();
-    if(ad.length<3||!no){$("#msg").textContent="Ad soyad ve numaranızı yazın.";return;}
+  let adGerek=false,kayitli=false;
+  $("#no").oninput=()=>{adGerek=false;$("#adKutu").hidden=true;$("#msg").textContent="";};
+  $("#gir").onclick=async e=>{const no=$("#no").value.trim();
+    if(!no){$("#msg").textContent="Öğrenci numaranızı yazın.";return;}
+    if(!adGerek){e.target.disabled=true;$("#msg").textContent="Kontrol ediliyor…";let x;
+      try{x=await get({a:"ogrenci",no});}catch(err){$("#msg").textContent="Bağlantı kurulamadı, tekrar deneyin.";e.target.disabled=false;return;}
+      e.target.disabled=false;$("#msg").textContent="";
+      if(x.liste&&!x.kayitli){$("#msg").innerHTML="<b>Bu numara sınıf listesinde yok.</b> Numaranızı kontrol edin ya da öğretmeninize başvurun.";return;}
+      if(x.liste&&x.ad){LS.set("sinav-ogrenci",{ad:x.ad,no});return waitOpen(x.ad,no);}
+      kayitli=!!x.liste;adGerek=true;$("#adKutu").hidden=false;if(kayitli)$("#ad").value="";$("#ad").focus();$("#msg").textContent="Adınızı ve soyadınızı yazıp devam edin.";return;}
+    const ad=$("#ad").value.trim();
+    if(ad.length<3){$("#msg").textContent="Adınızı ve soyadınızı yazın.";return;}
+    if(kayitli){try{await post({a:"adYaz",no,ad});}catch(err){}}
     LS.set("sinav-ogrenci",{ad,no});waitOpen(ad,no);};
 }
+// Öğrencinin önceki sınavları
+function gecmisHtml(L){
+  L=(L||[]).slice().sort((a,b)=>b.t-a.t);if(!L.length)return "";
+  const ort=L.reduce((a,x)=>a+x.puan,0)/L.length;
+  return `<h3 class="sh">Önceki sınavlarınız</h3><div class="kpis"><div class="kpi"><b>${L.length}</b><span>sınav</span></div><div class="kpi"><b>${fmt1(ort)}</b><span>ortalama</span></div><div class="kpi"><b>${Math.max(...L.map(x=>x.puan))}</b><span>en yüksek</span></div></div>
+    ${cizgi(L.slice().reverse())}<table class="tbl" style="margin-top:8px"><thead><tr><th>Tarih</th><th>Konu</th><th>Puan</th><th>D/Y/B</th></tr></thead><tbody>${L.map(x=>`<tr><td>${tarih(x.t)}</td><td>${esc(konuAdi(x.konu))}</td><td><b>${x.puan}</b></td><td>${x.dogru}/${x.yanlis}/${x.bos}</td></tr>`).join("")}</tbody></table>`;}
+async function gecmisYukle(no){const el=$("#gecmis");if(!el)return;try{const x=await get({a:"gecmis",no});if($("#gecmis"))$("#gecmis").innerHTML=gecmisHtml(x.sinavlar);}catch(e){}}
+// Not gelişimi çizgisi: L eskiden yeniye sıralı [{t,puan}]
+function cizgi(L){
+  if(L.length<2)return "";
+  const W=320,H=120,l=26,r=10,t=14,b=18,n=L.length,X=i=>l+10+(W-l-r-20)*i/(n-1),Y=p=>t+(H-t-b)*(1-p/100);
+  const et=n<=12;
+  return `<svg class="cz" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sınav puanlarının zamana göre değişimi">
+    ${[0,50,100].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${l-5}" y="${Y(v)+3}" text-anchor="end" class="ax">${v}</text>`).join("")}
+    <polyline class="ln" points="${L.map((x,i)=>X(i).toFixed(1)+","+Y(x.puan).toFixed(1)).join(" ")}"/>
+    ${L.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.puan).toFixed(1)}" r="3.2" class="pt"><title>${tarih(x.t)} · ${x.puan}</title></circle>${et?`<text x="${X(i).toFixed(1)}" y="${(Y(x.puan)-6).toFixed(1)}" text-anchor="middle" class="vl">${x.puan}</text>`:""}`).join("")}
+    <text x="${l}" y="${H-3}" class="ax">${tarih(L[0].t)}</text><text x="${W-r}" y="${H-3}" text-anchor="end" class="ax">${tarih(L[n-1].t)}</text></svg>`;}
 async function waitOpen(ad,no){
-  $("#app").innerHTML=`<section class="card"><p class="prompt">Hoş geldiniz, ${esc(ad)}.</p><div class="note" id="w">Sınav durumu kontrol ediliyor…</div></section>`;
+  $("#app").innerHTML=`<section class="card"><p class="prompt">Hoş geldiniz, ${esc(ad)}.</p><div class="note" id="w">Sınav durumu kontrol ediliyor…</div></section><div id="gecmis"></div>`;
+  gecmisYukle(no);
   clearInterval(poll);
   const check=async()=>{try{S=await get({a:"durum"});}catch(e){$("#w").textContent="Bağlantı kurulamadı, tekrar deneniyor…";return;}
     if(S.gecersiz){clearInterval(poll);$("#w").textContent="Bu bağlantıdaki sınıf kodu ("+SK+") tanınmıyor. Öğretmeninizden bağlantıyı yeniden isteyin.";return;}
@@ -335,8 +376,8 @@ async function finish(auto){
   const puan=Math.round(100*d/exam.length);
   const res={oturum:S.oturum,ad:st.ad,numara:st.no,puan,dogru:d,yanlis:y,bos:b,sn:Math.round((Math.min(now(),S.bit)-st.t0)/1000),sekme:st.sekme,cevaplar:cev.join("")};
   $("#app").innerHTML=`<section class="card"><p class="prompt">${auto?"Süre doldu.":"Sınav bitti."} Cevaplarınız gönderiliyor…</p></section>`;
-  let ok=false;for(let k=0;k<4&&!ok;k++){try{const r=await post(Object.assign({a:"gonder"},res));ok=!!r.ok;}catch(e){await new Promise(z=>setTimeout(z,1500*(k+1)));}}
-  const done=Object.assign(res,{gonderildi:ok,detay:exam.map(it=>({s:it.key,soru:it.prompt,dogru:it.opts.find(o=>o.ok).t,ar:!!it.opts[0].ar,ver:st.ans[it.id]===undefined?null:it.opts[st.ans[it.id]].t,ok:st.ans[it.id]!==undefined&&it.opts[st.ans[it.id]].ok}))});
+  let ok=false,red=false;for(let k=0;k<4&&!ok&&!red;k++){try{const r=await post(Object.assign({a:"gonder"},res));ok=!!r.ok;red=r.hata==="kayitsiz";}catch(e){await new Promise(z=>setTimeout(z,1500*(k+1)));}}
+  const done=Object.assign(res,{gonderildi:ok,kayitsiz:red,detay:exam.map(it=>({s:it.key,soru:it.prompt,dogru:it.opts.find(o=>o.ok).t,ar:!!it.opts[0].ar,ver:st.ans[it.id]===undefined?null:it.opts[st.ans[it.id]].t,ok:st.ans[it.id]!==undefined&&it.opts[st.ans[it.id]].ok}))});
   LS.set("sinav-bitti-"+S.oturum,done);LS.del("sinav-durum-"+S.oturum);
   showDone(done);
 }
@@ -348,8 +389,8 @@ function showDone(r){
   $("#app").innerHTML=`<section class="card"><div class="kind">Sonucunuz</div>
     <div class="bignum">${r.puan}<small style="font-size:1rem"> puan</small></div>
     <div class="ref">${r.dogru} doğru · ${r.yanlis} yanlış · ${r.bos} boş</div>
-    <div class="note" style="text-align:center">${r.gonderildi===false?'<b style="color:var(--bad)">Sonuç gönderilemedi.</b> Bu ekranı öğretmeninize gösterin. <button class="btn" id="tekrar">Tekrar gönder</button>':"Sonucunuz öğretmeninize iletildi."}</div></section>
-    <div id="sinif"></div>
+    <div class="note" style="text-align:center">${r.kayitsiz?'<b style="color:var(--bad)">Numaranız sınıf listesinde olmadığı için sonuç kaydedilmedi.</b> Bu ekranı öğretmeninize gösterin.':r.gonderildi===false?'<b style="color:var(--bad)">Sonuç gönderilemedi.</b> Bu ekranı öğretmeninize gösterin. <button class="btn" id="tekrar">Tekrar gönder</button>':"Sonucunuz öğretmeninize iletildi."}</div></section>
+    <div id="sinif"></div><div id="gecmis"></div>
     <h3 class="sh">Cevap anahtarı</h3>
     <div class="list" id="key">${!S||S.acik&&S.oturum===r.oturum&&now()<S.bit?'<div class="note">Cevap anahtarı, sınav herkes için kapanınca burada görünecek.</div>':(r.detay||[]).map((x,i)=>`<div class="wrow col${x.ok?" ok":""}">${x.s.startsWith("<")?x.s:`<div class="ayah sent">${x.s}</div>`}<div class="m">${i+1}. ${esc(x.soru)}<small>Doğru: <b ${x.ar?'dir="rtl" class="arw"':""}>${x.dogru}</b>${x.ok?"":" · Sizin cevabınız: "+(x.ver===null?"boş":`<span ${x.ar?'dir="rtl" class="arw"':""}>${x.ver}</span>`)}</small></div></div>`).join("")}</div>`;
   if(S&&S.acik&&S.oturum===r.oturum&&now()<S.bit){clearInterval(poll);poll=setInterval(async()=>{try{const d=await get({a:"durum"});if(d.oturum!==r.oturum||!d.acik){S=d;clearInterval(poll);showDone(r);}}catch(e){}},5000);}
@@ -358,6 +399,7 @@ function showDone(r){
     const yukle=async(k)=>{try{const x=await get({a:"istatistik",oturum:r.oturum});if(x.bekle||x.katilimci===undefined){if(k<6)setTimeout(()=>yukle(k+1),5000);return;}
       if(!$("#sinif"))return;$("#sinif").innerHTML=x.katilimci?statBox(x,"Sınıfın sonuçları"):"";}catch(e){if(k<6)setTimeout(()=>yukle(k+1),5000);}};
     setTimeout(()=>yukle(0),2500);}
+  setTimeout(()=>gecmisYukle(r.numara),3000);
   const t=$("#tekrar");if(t)t.onclick=async()=>{t.disabled=true;try{const q=await post(Object.assign({a:"gonder"},r,{detay:undefined}));if(q.ok){r.gonderildi=true;LS.set("sinav-bitti-"+r.oturum,r);showDone(r);}else t.disabled=false;}catch(e){t.disabled=false;}};
 }
 
@@ -389,12 +431,61 @@ function renderAnaliz(r,L){
 function panel(r){
   const lastKonu=LS.get("sinav-ayar-2",{konu:109,n:20,sure:10});
   $("#top").innerHTML=`Öğretmen paneli · <a class="applink" href="#" id="cik">çıkış</a>`;
-  $("#app").innerHTML=`<section class="card" id="ctl"></section><div id="rh" class="sh"></div><div id="res"></div>
+  $("#app").innerHTML=`<div class="tabs" id="ptabs"><button class="on" data-t="sinav">Sınav</button><button data-t="gecmisT">Geçmiş</button><button data-t="ogrT">Öğrenciler</button><button data-t="alT">Alıştırma</button><button data-t="ayarT">Bağlantılar</button></div>
+    <div class="pn" id="sinav"><section class="card" id="ctl"></section><div id="rh" class="sh"></div><div id="res"></div><div id="yok"></div>
     <div id="analiz"></div>
-    <div class="row2"><button class="btn" id="csv">Excel'e aktar (CSV)</button><a class="btn" href="${location.pathname.split("/").pop()||"sinav.html"}${r.kod?"?s="+esc(r.kod):""}" id="ogr" style="text-align:center;text-decoration:none">Öğrenci ekranı</a></div><h3 class="sh">Alıştırma ilerlemesi</h3><button class="btn wide" id="alBtn">Öğrencilerin alıştırma ilerlemesini göster</button><div id="alis"></div>
-    <h3 class="sh">Öğrenci bağlantılarınız</h3><div class="note">${r.ad?esc(r.ad)+" · sınıf kodu <b>"+esc(r.kod)+"</b>. ":""}Öğrencilerinize bu bağlantıları verin; sonuçlar yalnızca sizin panelinizde görünür.</div><div class="list" id="lnk"></div>
+    <div class="row2"><button class="btn" id="csv">Excel'e aktar (CSV)</button><a class="btn" href="${location.pathname.split("/").pop()||"sinav.html"}${r.kod?"?s="+esc(r.kod):""}" id="ogr" style="text-align:center;text-decoration:none">Öğrenci ekranı</a></div></div>
+    <div class="pn" id="gecmisT" hidden><h3 class="sh">Geçmiş sınavlar</h3><div id="gecL"><div class="note">Yükleniyor…</div></div></div>
+    <div class="pn" id="ogrT" hidden><h3 class="sh">Sınıf listesi</h3><div id="ogrK"></div><div id="ogrL"><div class="note">Yükleniyor…</div></div>
+      <div class="row2"><button class="btn" id="cizBtn">Not çizelgesini göster</button><button class="btn" id="cizCsv">Not çizelgesi (Excel/CSV)</button></div><div id="ciz" style="overflow-x:auto"></div>
+      <h3 class="sh">Öğrenci ekle</h3><div class="note">Her satıra bir öğrenci: önce numara, sonra ad soyad. Excel'den iki sütunu kopyalayıp yapıştırabilirsiniz. Listede öğrenci varsa sınava yalnızca listedekiler girebilir, liste boşsa sınav herkese açıktır.</div>
+      <textarea id="ogrTxt" class="search" rows="6" placeholder="20231001 Ahmet Yılmaz&#10;20231002 Ayşe Demir" style="width:100%;font:inherit;min-height:120px"></textarea>
+      <button class="btn wide" id="ogrEkle">Listeye ekle</button><div class="note" id="ogrEkMsg"></div><div id="ogrTum"></div></div>
+    <div class="pn" id="alT" hidden><h3 class="sh">Alıştırma ilerlemesi</h3><button class="btn wide" id="alBtn">Öğrencilerin alıştırma ilerlemesini göster</button><div id="alis"></div></div>
+    <div class="pn" id="ayarT" hidden><h3 class="sh">Öğrenci bağlantılarınız</h3><div class="note">${r.ad?esc(r.ad)+" · sınıf kodu <b>"+esc(r.kod)+"</b>. ":""}Öğrencilerinize bu bağlantıları verin; sonuçlar yalnızca sizin panelinizde görünür.</div><div class="list" id="lnk"></div>
     ${r.admin?`<h3 class="sh">Diğer öğretmenler</h3><div class="note">Eklediğiniz her öğretmen kendi şifresiyle bu panele girer, kendi sınavını yapar ve yalnızca kendi öğrencilerini görür.</div><div id="ogrt"></div>
-    <div class="row2"><input id="yeniAd" class="search" placeholder="Öğretmenin adı soyadı" style="margin:0"><button class="btn" id="yeniBtn">Öğretmen ekle</button></div><div class="note" id="ogrMsg"></div>`:""}`;
+    <div class="row2"><input id="yeniAd" class="search" placeholder="Öğretmenin adı soyadı" style="margin:0"><button class="btn" id="yeniBtn">Öğretmen ekle</button></div><div class="note" id="ogrMsg"></div>`:""}</div>`;
+  // --- sekmeler, geçmiş sınavlar, sınıf listesi, karne ---
+  let VO="",KAY=null,IL=null,acikNo="";
+  const sekme=t=>{document.querySelectorAll("#ptabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll(".pn").forEach(d=>d.hidden=d.id!==t);
+    if(t==="gecmisT"||t==="ogrT")kayYukle();};
+  document.querySelectorAll("#ptabs button").forEach(b=>b.onclick=()=>sekme(b.dataset.t));
+  const nn=x=>String(x).trim().replace(/^0+/,"");
+  const oturumlar=()=>{const m=new Map();KAY.sonuclar.filter(x=>x.durum!=="tekrar").forEach(x=>{let o=m.get(x.oturum);if(!o)m.set(x.oturum,o={oturum:x.oturum,t:x.t,konu:x.konu,P:[],by:{}});o.t=Math.min(o.t,x.t);o.P.push(x.puan);o.by[nn(x.no)]=x;});
+    return [...m.values()].map(o=>Object.assign(o,{ort:o.P.reduce((a,b)=>a+b,0)/o.P.length})).sort((a,b)=>a.t-b.t);};
+  const kisiler=()=>{const m=new Map();KAY.ogrenciler.forEach(o=>m.set(nn(o.no),{no:o.no,ad:o.ad,kayitli:true}));
+    KAY.sonuclar.forEach(x=>{const k=nn(x.no);if(!m.has(k))m.set(k,{no:x.no,ad:x.ad,kayitli:false});});
+    return [...m.values()].sort((a,b)=>String(a.no).localeCompare(String(b.no),"tr",{numeric:true}));};
+  const kayYukle=async()=>{try{const x=await get({a:"kayitlar",pin:PIN});if(x.hata)throw 0;KAY=x;gecCiz();ogrCiz();}catch(e){$("#gecL").innerHTML=$("#ogrL").innerHTML='<div class="note">Kayıtlar yüklenemedi.</div>';}};
+  const gecCiz=()=>{const O=oturumlar().reverse();
+    $("#gecL").innerHTML=O.length?`<div class="note">${O.length} sınav. Birine dokununca o sınavın sonuçları ve soru analizi açılır.</div><table class="tbl"><thead><tr><th>Tarih</th><th>Konu</th><th>Katılımcı</th><th>Ortalama</th></tr></thead><tbody>${O.map(o=>`<tr class="gecr" data-o="${esc(o.oturum)}" style="cursor:pointer"><td>${tarih(o.t)}</td><td>${esc(konuAdi(o.konu))}</td><td>${o.P.length}</td><td><b>${fmt1(o.ort)}</b></td></tr>`).join("")}</tbody></table>`:'<div class="note">Henüz kayıtlı sınav yok.</div>';
+    document.querySelectorAll(".gecr").forEach(tr=>tr.onclick=async()=>{VO=tr.dataset.o;sekme("sinav");$("#res").innerHTML='<div class="note">Yükleniyor…</div>';try{const y=await get({a:"sonuclar",pin:PIN,oturum:VO});if(!y.hata){r=y;ctl();res();}}catch(e){}window.scrollTo({top:0});});};
+  const karne=k=>{const O=oturumlar(),kisi=kisiler().find(p=>nn(p.no)===k);const G=O.filter(o=>o.by[k]);
+    const P=G.map(o=>o.by[k].puan);const al=(IL||[]).filter(a=>nn(a.no)===k);
+    return `<div class="karne">${P.length?`<div class="kpis k4"><div class="kpi"><b>${P.length}/${O.length}</b><span>girdiği sınav</span></div><div class="kpi"><b>${fmt1(P.reduce((a,b)=>a+b,0)/P.length)}</b><span>ortalama</span></div><div class="kpi"><b>${Math.max(...P)}</b><span>en yüksek</span></div><div class="kpi"><b>${P[P.length-1]}</b><span>son sınav</span></div></div>${cizgi(G.map(o=>({t:o.t,puan:o.by[k].puan})))}`:'<div class="note">Bu öğrenci henüz sınava girmedi.</div>'}
+      ${O.length?`<table class="tbl"><thead><tr><th>Tarih</th><th>Konu</th><th>Puan</th><th>D/Y/B</th><th>Sınıf ort.</th></tr></thead><tbody>${O.slice().reverse().map(o=>{const x=o.by[k];return `<tr><td>${tarih(o.t)}</td><td>${esc(konuAdi(o.konu))}</td><td>${x?`<b>${x.puan}</b>`:'<span style="color:var(--bad)">girmedi</span>'}</td><td>${x?x.dogru+"/"+x.yanlis+"/"+x.bos:""}</td><td>${fmt1(o.ort)}</td></tr>`;}).join("")}</tbody></table>`:""}
+      <div class="note">${IL===null?"Alıştırma ilerlemesi yükleniyor…":al.length?al.map(a=>`<b>${esc(a.uyg)}</b>: ${a.soru} soru · %${a.yuzde} başarı · ${a.tamam}/${a.toplam} tamamlandı · ${a.gun} gün`).join("<br>"):"Alıştırma kaydı yok."}</div></div>`;};
+  const ogrCiz=()=>{const K=kisiler(),O=oturumlar(),kay=KAY.ogrenciler.length;
+    $("#ogrK").innerHTML=`<div class="kpis"><div class="kpi"><b>${kay}</b><span>kayıtlı öğrenci</span></div><div class="kpi"><b>${O.length}</b><span>sınav</span></div><div class="kpi"><b>${kay?"kapalı":"açık"}</b><span>${kay?"yalnız listedekiler girer":"sınava herkes girer"}</span></div></div>`;
+    $("#ogrL").innerHTML=K.length?`<div class="note">Bir öğrenciye dokununca karnesi açılır.</div><table class="tbl"><thead><tr><th>#</th><th>No</th><th>Ad Soyad</th><th>Sınav</th><th>Ort.</th><th></th></tr></thead><tbody>${K.map((p,i)=>{const k=nn(p.no),P=O.filter(o=>o.by[k]).map(o=>o.by[k].puan);
+      return `<tr class="ogr" data-k="${esc(k)}" style="cursor:pointer"><td>${i+1}</td><td>${esc(p.no)}</td><td>${esc(p.ad||"(adı girilmedi)")}${p.kayitli?"":' <small style="color:var(--muted)">(listede yok)</small>'}</td><td>${P.length}/${O.length}</td><td>${P.length?`<b>${fmt1(P.reduce((a,b)=>a+b,0)/P.length)}</b>`:"–"}</td><td>${p.kayitli?`<button class="del" data-k="k|${esc(p.no)}">sil</button>`:`<button class="lk ekle1" data-no="${esc(p.no)}" data-ad="${esc(p.ad)}" style="color:var(--lapis)">listeye ekle</button>`}</td></tr><tr${acikNo===k?"":" hidden"}><td colspan="6">${acikNo===k?karne(k):""}</td></tr>`;}).join("")}</tbody></table>`:'<div class="note">Henüz öğrenci yok. Aşağıdan sınıf listenizi ekleyin.</div>';
+    $("#ogrTum").innerHTML=kay?'<button class="del" data-k="k*">Sınıf listesinin tamamını sil</button>':"";
+    document.querySelectorAll("tr.ogr").forEach(tr=>tr.onclick=async ev=>{if(ev.target.closest(".del,.lk"))return;acikNo=acikNo===tr.dataset.k?"":tr.dataset.k;ogrCiz();
+      if(acikNo&&IL===null){try{const x=await get({a:"ilerleme",pin:PIN});IL=x.ogrenciler||[];}catch(e){IL=[];}ogrCiz();}});
+    document.querySelectorAll(".ekle1").forEach(b=>b.onclick=async ev=>{ev.stopPropagation();b.disabled=true;try{await post({a:"ogrenciEkle",pin:PIN,satirlar:[{no:b.dataset.no,ad:b.dataset.ad}]});await kayYukle();}catch(e){b.disabled=false;}});};
+  const satirOku=txt=>txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l).map(l=>{const m=l.match(/^["']?\s*(\d[\d.\-\/]*)["']?\s*(?:[\t;,|]+|\s+|$)\s*(.*)$/);if(!m)return null;return {no:m[1].replace(/[\s.]/g,""),ad:m[2].replace(/[\t;,|]+/g," ").replace(/^["'\s]+|["'\s]+$/g,"").replace(/\s+/g," ")};});
+  $("#ogrEkle").onclick=async e=>{const S=satirOku($("#ogrTxt").value),iyi=S.filter(x=>x),kotu=S.length-iyi.length;
+    if(!iyi.length){$("#ogrEkMsg").textContent="Eklenecek satır bulunamadı. Her satır numarayla başlamalı.";return;}
+    e.target.disabled=true;$("#ogrEkMsg").textContent="Ekleniyor…";
+    try{const x=await post({a:"ogrenciEkle",pin:PIN,satirlar:iyi});if(!x.ok)throw 0;$("#ogrTxt").value="";$("#ogrEkMsg").textContent=`${x.eklenen} öğrenci eklendi`+(x.guncellenen?`, ${x.guncellenen} öğrencinin adı güncellendi`:"")+(kotu?`, ${kotu} satır numarayla başlamadığı için atlandı`:"")+".";await kayYukle();}
+    catch(err){$("#ogrEkMsg").textContent="Eklenemedi, tekrar deneyin.";}e.target.disabled=false;};
+  const cizelge=()=>{const K=kisiler(),O=oturumlar();return {bas:["No","Ad Soyad",...O.map(o=>tarih(o.t)+" "+konuAdi(o.konu)),"Girdiği sınav","Ortalama"],
+    sat:K.map(p=>{const k=nn(p.no),P=O.map(o=>o.by[k]?o.by[k].puan:""),V=P.filter(v=>v!=="");return [p.no,p.ad,...P,V.length,V.length?fmt1(V.reduce((a,b)=>a+b,0)/V.length):""];}),
+    ort:["","Sınıf ortalaması",...O.map(o=>fmt1(o.ort)),"",""]};};
+  $("#cizBtn").onclick=()=>{if(!KAY)return;if($("#ciz").innerHTML){$("#ciz").innerHTML="";return;}const c=cizelge();
+    $("#ciz").innerHTML=c.bas.length>4?`<table class="tbl cizt"><thead><tr>${c.bas.map(b=>`<th>${esc(b)}</th>`).join("")}</tr></thead><tbody>${c.sat.map(s=>`<tr>${s.map((v,i)=>`<td>${i>1&&v===""?'<span style="color:var(--muted)">–</span>':esc(v)}</td>`).join("")}</tr>`).join("")}<tr>${c.ort.map(v=>`<td><b>${esc(v)}</b></td>`).join("")}</tr></tbody></table>`:'<div class="note">Henüz kayıtlı sınav yok.</div>';};
+  $("#cizCsv").onclick=()=>{if(!KAY)return;const c=cizelge();const csv="\ufeff"+[c.bas,...c.sat,c.ort].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="not-cizelgesi.csv";a.click();};
   const BASE=location.origin+location.pathname.replace(/[^/]*$/,""),qs=k=>k?"?s="+k:"";
   const lrow=(t,u)=>`<div class="wrow col"><div class="m">${t}<small style="word-break:break-all">${esc(u)}</small></div><button class="btn kop" data-u="${esc(u)}" style="min-height:36px;padding:6px 12px">Kopyala</button></div>`;
   const links=k=>lrow("Sınav",BASE+"sinav.html"+qs(k))+lrow("Belâgat Alıştırması",BASE+"belagat.html"+qs(k))+lrow("Dil Bilgisi Alıştırması",BASE+"dilbilgisi.html"+qs(k));
@@ -418,13 +509,16 @@ function panel(r){
   $("#app").addEventListener("click",async ev=>{const bt=ev.target.closest(".del");if(!bt)return;const k=bt.dataset.k;
     if(armed!==k){armed=k;document.querySelectorAll(".del").forEach(x=>{if(x!==bt&&x.dataset.t)x.textContent=x.dataset.t;});bt.dataset.t=bt.dataset.t||bt.textContent;bt.textContent=k.endsWith("*")?"Emin misiniz? Silmek için tekrar dokunun":"emin misiniz?";return;}
     armed="";bt.disabled=true;bt.textContent="siliniyor…";const p=k.split("|");
+    if(p[0]==="k"||k==="k*"){try{const x=await post(Object.assign({a:"ogrenciSil",pin:PIN},k==="k*"?{tum:true}:{no:p[1]}));if(x.hata)throw 0;await kayYukle();}catch(e){bt.disabled=false;bt.textContent="silinemedi";}return;}
     if(p[0]==="o"){try{const x=await post({a:"ogretmenSil",pin:PIN,kod:p[1]});if(x.hata)throw 0;await ogrYukle();}catch(e){bt.disabled=false;bt.textContent="silinemedi";}return;}
     try{const d=k==="s*"?{tur:"sonuc",oturum:r.oturum,tum:true}:k==="i*"?{tur:"ilerleme",tum:true}:p[0]==="s"?{tur:"sonuc",oturum:r.oturum,no:p[1]}:{tur:"ilerleme",no:p[1],uyg:p[2]};
       const x=await post(Object.assign({a:"sil",pin:PIN},d));if(x.hata)throw 0;
-      if(d.tur==="sonuc"){const y=await get({a:"sonuclar",pin:PIN});if(!y.hata){r=y;res();}}else $("#alBtn").click();
+      if(d.tur==="sonuc"){KAY=null;const y=await get(Object.assign({a:"sonuclar",pin:PIN},VO?{oturum:VO}:{}));if(!y.hata){r=y;res();}}else $("#alBtn").click();
     }catch(e){bt.disabled=false;bt.textContent="silinemedi, tekrar deneyin";}});
   $("#cik").onclick=e=>{e.preventDefault();sessionStorage.removeItem("sinav-pin");clearInterval(rpoll);location.hash="";};
   const ctl=()=>{
+    if(VO){$("#ctl").innerHTML=`<div class="kind">Geçmiş sınav · ${tarih(r.bas)} · oturum ${esc(r.oturum)}</div><p class="prompt">${esc(konuAdi(r.konu))} · ${r.n} soru</p><button class="btn wide" id="guncel">← Güncel sınava dön</button>`;
+      $("#guncel").onclick=async()=>{VO="";try{const y=await get({a:"sonuclar",pin:PIN});if(!y.hata)r=y;}catch(e){}ctl();res();};return;}
     if(r.acik){$("#ctl").innerHTML=`<div class="kind">Sınav açık · oturum ${esc(r.oturum)}</div><p class="prompt">${esc(konuAdi(r.konu))} · ${r.n} soru · ${r.sure} dk</p>
       <div class="bignum" id="kalan">${fmt(r.bit-now())}</div><div class="ref">kalan süre</div><button class="btn danger wide" id="kapat">Sınavı şimdi kapat</button>`;
       let armed=false;$("#kapat").onclick=async e=>{if(!armed){armed=true;e.target.textContent="Kapatmak için tekrar dokunun";return;}e.target.disabled=true;r=Object.assign(r,await post({a:"kapat",pin:PIN}));ctl();};}
@@ -448,6 +542,8 @@ function panel(r){
     $("#rh").innerHTML=r.oturum?(ist?statBox(ist,`Sonuçlar · ${esc(konuAdi(r.konu))} · oturum ${esc(r.oturum)}${r.acik?" · sınav sürüyor":""}`):`<h3 class="sh">Sonuçlar · oturum ${esc(r.oturum)}</h3>`):`<h3 class="sh">Henüz sınav yapılmadı</h3>`;
     $("#res").innerHTML=L.length?`<table class="tbl"><thead><tr><th>#</th><th>Ad Soyad</th><th>No</th><th>Puan</th><th>D/Y/B</th><th>Süre</th><th>Not</th><th></th></tr></thead><tbody>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.ad)}</td><td>${esc(x.no)}</td><td><b>${x.puan}</b></td><td>${x.dogru}/${x.yanlis}/${x.bos}</td><td>${fmt(x.sn*1000)}</td><td>${x.durum!=="zamanında"?esc(x.durum):""}${x.sekme?` sekme:${x.sekme}`:""}</td><td><button class="del" data-k="s|${esc(x.no)}">${armed==="s|"+x.no?"emin misiniz?":"sil"}</button></td></tr>`).join("")}</tbody></table><button class="del" data-k="s*">${armed==="s*"?"Emin misiniz? Silmek için tekrar dokunun":"Bu oturumun bütün sonuçlarını sil"}</button>`:`<div class="note">${r.acik?"Gönderen öğrenci olunca burada görünecek.":""}</div>`;
     renderAnaliz(r,L);
+    const gir=new Set(L.map(x=>nn(x.no))),Y=(r.kayitli||[]).filter(o=>!gir.has(nn(o.no)));
+    $("#yok").innerHTML=r.oturum&&(r.kayitli||[]).length&&L.length?`<h3 class="sh">Girmeyenler (${Y.length})</h3><div class="note">${Y.length?Y.map(o=>esc(o.no+" "+o.ad)).join(" · "):"Listedeki bütün öğrenciler girdi."}</div>`:"";
     $("#csv").onclick=()=>{const rows=[...(ist?[["Katılımcı",ist.katilimci,"Ortalama",fmt1(ist.ortalama),"En yüksek",ist.enYuksek,"En düşük",ist.enDusuk],[]]:[]),["Sıra","Ad Soyad","Numara","Puan","Doğru","Yanlış","Boş","Süre (sn)","Sekme değiştirme","Durum"],...L.map((x,i)=>[i+1,x.ad,x.no,x.puan,x.dogru,x.yanlis,x.bos,x.sn,x.sekme,x.durum])];
       const csv="﻿"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\r\n");
       const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`irab-sinavi-${r.oturum||"sonuc"}.csv`;a.click();};};
@@ -455,7 +551,7 @@ function panel(r){
   clearInterval(rpoll);rpoll=setInterval(async()=>{
     if(r.acik){const k=$("#kalan");if(k)k.textContent=fmt(r.bit-now());if(r.bit-now()<=0){r.acik=false;ctl();}}
   },500);
-  let busy=false;setInterval(async()=>{if(busy||location.hash!=="#ogretmen")return;busy=true;try{const x=await get({a:"sonuclar",pin:PIN});if(!x.hata){const was=r.acik;r=x;if(was!==r.acik)ctl();res();}}catch(e){}busy=false;},5000);
+  let busy=false;setInterval(async()=>{if(busy||location.hash!=="#ogretmen")return;busy=true;try{const vo=VO;const x=await get(Object.assign({a:"sonuclar",pin:PIN},vo?{oturum:vo}:{}));if(!x.hata&&vo===VO){const was=r.acik;r=x;if(was!==r.acik)ctl();res();}}catch(e){}busy=false;},5000);
 }
 
 function route(){if(location.hash==="#ogretmen")teacher();else{clearInterval(rpoll);studentStart();}}
