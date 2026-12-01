@@ -182,7 +182,7 @@ const SK=(new URLSearchParams(location.search).get("s")||"").toUpperCase().repla
 const WHO={get(){try{const w=JSON.parse(localStorage.getItem("sinav-ogrenci")||"null");return w&&w.ad&&w.no?w:null;}catch(e){return null;}},set(w){try{localStorage.setItem("sinav-ogrenci",JSON.stringify(w));}catch(e){}}};
 let dirty=0;
 function payload(){const w=WHO.get();if(!w)return null;const t=st.right+st.wrong;
-  return JSON.stringify({a:"ilerleme",k:SK,uyg:"Araştırma Yöntemleri",ad:w.ad,numara:w.no,soru:t,dogru:st.right,yanlis:st.wrong,yuzde:t?Math.round(100*st.right/t):0,
+  return JSON.stringify({a:"ilerleme",k:SK,uyg:"Araştırma Yöntemleri",ad:w.ad,numara:String(w.no).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06f0-\u06f9]/g,d=>d.charCodeAt(0)-0x6f0),soru:t,dogru:st.right,yanlis:st.wrong,yuzde:t?Math.round(100*st.right/t):0,
     tamam:D.T.filter(learnedS).length,toplam:D.T.length,gun:Object.keys(st.days).length,
     konular:Object.keys(KN).map(k=>{const a=D.T.filter(s=>s.k==k);return a.filter(learnedS).length+"/"+a.length;}).join(",")});}
 function sync(beacon,force){if(API.startsWith("__")||(!dirty&&!force))return;const body=payload();if(!body)return;const n=dirty;dirty=0;

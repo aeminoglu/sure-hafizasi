@@ -232,8 +232,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 let off=0; // sunucu saati farkı
 const now=()=>Date.now()+off;
-async function get(params){if(SK&&!params.pin)params.k=SK;const u=API+"?"+new URLSearchParams(params);const r=await fetch(u,{cache:"no-store"});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
-async function post(body){if(SK&&!body.pin)body.k=SK;const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
+const rk=s=>String(s==null?"":s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06f0-\u06f9]/g,d=>d.charCodeAt(0)-0x6f0);
+async function get(params){for(const k of ["pin","no"])if(params[k]!=null)params[k]=rk(params[k]);if(SK&&!params.pin)params.k=SK;const u=API+"?"+new URLSearchParams(params);const r=await fetch(u,{cache:"no-store"});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
+async function post(body){for(const k of ["pin","no","numara","eski","yeni"])if(typeof body[k]==="string")body[k]=rk(body[k]);if(SK&&!body.pin)body.k=SK;const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
 const fmt=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 
 // --- Tohumlu rastgelelik: aynı oturumda herkese aynı sorular ---
@@ -294,7 +295,7 @@ function studentStart(){
     <div class="note"><a class="applink" href="#ogretmen">Öğretmen paneli</a></div>`;
   let adGerek=false,kayitli=false;
   $("#no").oninput=()=>{adGerek=false;$("#adKutu").hidden=true;$("#msg").textContent="";};
-  $("#gir").onclick=async e=>{const no=$("#no").value.trim();
+  $("#gir").onclick=async e=>{const no=rk($("#no").value.trim());
     if(!no){$("#msg").textContent="Öğrenci numaranızı yazın.";return;}
     if(!adGerek){e.target.disabled=true;$("#msg").textContent="Kontrol ediliyor…";let x;
       try{x=await get({a:"ogrenci",no});}catch(err){$("#msg").textContent="Bağlantı kurulamadı, tekrar deneyin.";e.target.disabled=false;return;}
@@ -414,7 +415,7 @@ function teacher(){
   if(!PIN){$("#top").textContent="Öğretmen paneli";
     $("#app").innerHTML=`<section class="card"><p class="prompt">Öğretmen girişi</p><label class="fl">Şifre<input id="pin" type="password" class="search"></label><button class="next" id="pg">Giriş</button><div class="note" id="msg"></div></section>
     <div class="note"><a class="applink" href="#">← Öğrenci ekranı</a></div>`;
-    $("#pg").onclick=async()=>{const p=$("#pin").value.trim();try{const r=await get({a:"sonuclar",pin:p});if(r.hata){$("#msg").textContent="Şifre yanlış.";return;}PIN=p;sessionStorage.setItem("sinav-pin",p);panel(r);}catch(e){$("#msg").textContent="Bağlantı kurulamadı.";}};
+    $("#pg").onclick=async()=>{const p=rk($("#pin").value.trim());try{const r=await get({a:"sonuclar",pin:p});if(r.hata){$("#msg").textContent="Şifre yanlış.";return;}PIN=p;sessionStorage.setItem("sinav-pin",p);panel(r);}catch(e){$("#msg").textContent="Bağlantı kurulamadı.";}};
     return;}
   get({a:"sonuclar",pin:PIN}).then(r=>{if(r.hata){sessionStorage.removeItem("sinav-pin");return teacher();}panel(r);}).catch(()=>{$("#app").innerHTML='<div class="note">Bağlantı kurulamadı.</div>';});
 }

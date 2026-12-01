@@ -175,8 +175,8 @@ function mkBEL(D){
   // 3) Tanımı göster, terimi sor
   function tanim(t,r){const same=D.T.filter(x=>x.t!==t.t&&x.k===t.k),rest=D.T.filter(x=>x.t!==t.t&&x.k!==t.k);
     const cat=t.c?shuf(D.T.filter(x=>x.t!==t.t&&x.c===t.c),r):[];
-    const opts=[t.t];for(const x of [...cat,...shuf(same,r),...shuf(rest,r)]){if(opts.length>=4)break;if(!opts.includes(x.t))opts.push(x.t);}
-    return {kind:"tanim",prompt:"Bu tanım hangi terime aittir?",def:t.d,defAr:/[؀-ۿ]/.test(t.d),opts:shuf(opts,r).map(x=>({t:x,ok:x===t.t,ar:/[؀-ۿ]/.test(x)&&!/[a-zçğıöşüâîû]/i.test(x)})),item:t};}
+    const opts=[t.t];if(t.o)opts.push(...t.o);else for(const x of [...cat,...shuf(same,r),...shuf(rest,r)]){if(opts.length>=4)break;if(!opts.includes(x.t))opts.push(x.t);}
+    return {kind:"tanim",prompt:D.TP||"Bu tanım hangi terime aittir?",def:t.d,defAr:/[؀-ۿ]/.test(t.d),opts:shuf(opts,r).map(x=>({t:x,ok:x===t.t,ar:/[؀-ۿ]/.test(x)&&!/[a-zçğıöşüâîû]/i.test(x)})),item:t};}
   return {D,tani,hangi,tanim,shuf};
 }
 const BEL=mkBEL(BEL_DATA);
@@ -188,7 +188,7 @@ const SK=(new URLSearchParams(location.search).get("s")||"").toUpperCase().repla
 const WHO={get(){try{const w=JSON.parse(localStorage.getItem("sinav-ogrenci")||"null");return w&&w.ad&&w.no?w:null;}catch(e){return null;}},set(w){try{localStorage.setItem("sinav-ogrenci",JSON.stringify(w));}catch(e){}}};
 let dirty=0;
 function payload(){const w=WHO.get();if(!w)return null;const t=st.right+st.wrong;
-  return JSON.stringify({a:"ilerleme",k:SK,uyg:"Dil Bilgisi",ad:w.ad,numara:w.no,soru:t,dogru:st.right,yanlis:st.wrong,yuzde:t?Math.round(100*st.right/t):0,
+  return JSON.stringify({a:"ilerleme",k:SK,uyg:"Dil Bilgisi",ad:w.ad,numara:String(w.no).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06f0-\u06f9]/g,d=>d.charCodeAt(0)-0x6f0),soru:t,dogru:st.right,yanlis:st.wrong,yuzde:t?Math.round(100*st.right/t):0,
     tamam:D.S.filter(learnedS).length,toplam:D.S.length,gun:Object.keys(st.days).length,
     konular:Object.keys(KN).map(k=>D.S.filter(s=>s.k==k).filter(learnedS).length).join(",")});}
 function sync(beacon,force){if(API.startsWith("__")||(!dirty&&!force))return;const body=payload();if(!body)return;const n=dirty;dirty=0;
