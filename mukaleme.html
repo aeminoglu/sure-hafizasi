@@ -85,7 +85,6 @@ select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);bor
   <label class="tog"><input type="checkbox" id="listen"> Yalnızca dinle</label>
 </div>
 <div class="score"><div><b id="sOk">0</b><span>doğru</span></div><div><b id="sNo">0</b><span>yanlış</span></div><div><b id="sDone">0</b><span>öğrenilen / <i id="sAll">0</i></span></div></div>
-<div id="voiceWarn" class="warn" hidden>Bu cihazda Arapça ses bulunamadı, cümleler yazılı gösterilecek. Android telefonlarda ve Chrome'da genellikle Arapça ses vardır.</div>
 <section class="card" id="q"></section>
 <div class="note">Dört tür soru var: dinleyip anlamını seçmek, söylenene uygun cevabı seçmek, diyaloğu tamamlamak ve kelimelerden cümle kurmak. Yanlış yapılan sorular birkaç soru sonra yeniden gelir, iki kez üst üste doğru bilinen soru öğrenilmiş sayılır. 🔊 düğmesi cümleyi okur, <b>½</b> düğmesi yavaş okur.</div>
 <div class="note">Bu sayfa bir örnektir. Cümleler ders kitabından değil, örnek olarak hazırlanmıştır.</div>
@@ -170,24 +169,34 @@ const save=()=>LS.set(KEY,st);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const bare=t=>t.replace(/[.؟،!?]/g,"").trim();
 const learned=q=>(st.streak[q.id]||0)>=2;
-// --- ses
+// --- ses: önce hazır ses dosyası, yoksa cihazın Arapça sesi
+const SES={"كَيْفَ حَالُكَ؟":"0605021321","تَشَرَّفْنَا.":"99bb8a6e79","مِنْ أَيْنَ أَنْتَ؟":"ad82da916d","السَّلَامُ عَلَيْكُمْ.":"438187d99b","وَعَلَيْكُمُ السَّلَامُ.":"a1405b6cf0","بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.":"46ca46e3c7","مَا اسْمُكَ؟":"73ae15973f","اسْمِي مُحَمَّدٌ.":"4ceeb88619","صَبَاحَ الْخَيْرِ.":"2e34eebd37","صَبَاحَ النُّورِ.":"d82b5a98fa","أَنَا طَالِبٌ فِي كُلِّيَّةِ الْإِلَهِيَّاتِ.":"288aca3e24","اسْمِي أَحْمَدُ وَأَنَا مِنْ تُرْكِيَا.":"01f1c9b39d","أَهْلًا يَا يُوسُفُ، كَيْفَ حَالُكَ؟":"bad60f8f31","الْحَمْدُ لِلَّهِ، أَنَا بِخَيْرٍ أَيْضًا.":"fb807608b4","بِخَيْرٍ وَالْحَمْدُ لِلَّهِ، وَأَنْتَ؟":"bd5bd40d55","مَتَى تَبْدَأُ الْمُحَاضَرَةُ؟":"7a663fa4dd","أَيْنَ الْمَكْتَبَةُ؟":"92409d7aa2","عِنْدِي امْتِحَانٌ غَدًا.":"38f33d7f1a","مَا تَخَصُّصُكَ؟":"bdfcf400e1","أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ.":"db81310747","فِي أَيِّ سَنَةٍ أَنْتَ؟":"1f34a37e71","أَنَا فِي السَّنَةِ الثَّانِيَةِ.":"5953c5e47b","هَلْ فَهِمْتَ الدَّرْسَ؟":"0348e8eb1a","نَعَمْ، فَهِمْتُهُ جَيِّدًا.":"1082e977bb","أَذْهَبُ إِلَى الْجَامِعَةِ كُلَّ يَوْمٍ.":"05ce5d8518","الْمُحَاضَرَةُ فِي الْقَاعَةِ الْكَبِيرَةِ.":"a8825a3a49","يَا أُسْتَاذُ، عِنْدِي سُؤَالٌ.":"c28d6cb466","مَا مَعْنَى هَذِهِ الْكَلِمَةِ؟":"c69102ca02","تَفَضَّلْ، اسْأَلْ.":"af2321d2fe","كَمْ أَخًا لَكَ؟":"74798b6cd7","أَسْكُنُ مَعَ أُسْرَتِي.":"36ac19e335","أَبِي مُعَلِّمٌ فِي مَدْرَسَةٍ.":"65a8b18f30","أَيْنَ تَسْكُنُ؟":"6ed23119fa","أَسْكُنُ فِي السَّكَنِ الْجَامِعِيِّ.":"ce54801128","مَاذَا يَعْمَلُ أَبُوكَ؟":"7720c77525","أَبِي طَبِيبٌ.":"4f9adc97f4","كَمْ فَرْدًا فِي أُسْرَتِكَ؟":"f732725e77","نَحْنُ خَمْسَةُ أَفْرَادٍ.":"9d437c5888","بَيْتُنَا قَرِيبٌ مِنَ الْجَامِعَةِ.":"112f52055e","لِي أَخٌ وَأُخْتَانِ.":"b21be52494","هَلْ تَسْكُنُ مَعَ أُسْرَتِكَ؟":"06f605414f","إِذَنْ تَشْتَاقُ إِلَيْهِمْ كَثِيرًا.":"16e6e0d824","نَعَمْ، أَزُورُهُمْ فِي الْعُطْلَةِ.":"0f66f3762c","لَا، أُسْرَتِي فِي مَدِينَةٍ أُخْرَى.":"23911d74ab","كَمِ السَّاعَةُ الْآنَ؟":"1bf12f0d64","السَّاعَةُ الْعَاشِرَةُ وَالنِّصْفُ.":"3bac105f33","أَيُّ يَوْمٍ الْيَوْمَ؟":"7234fa6cd1","مَتَى تَسْتَيْقِظُ؟":"0cacd6383f","أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ.":"9a7a476ae4","مَتَى الِامْتِحَانُ؟":"6cdd96773e","يَوْمَ الْخَمِيسِ الْقَادِمِ.":"a0b0e0f4f9","كَمْ سَاعَةً تَدْرُسُ فِي الْيَوْمِ؟":"6de8cee5d3","أَدْرُسُ ثَلَاثَ سَاعَاتٍ.":"99a860e1eb","أَتَنَاوَلُ الْفُطُورَ فِي السَّابِعَةِ صَبَاحًا.":"2419f5cf0e","الْعُطْلَةُ تَبْدَأُ يَوْمَ السَّبْتِ.":"6abc02cc0c","هَلْ نَلْتَقِي غَدًا؟":"f1bf81b0d5","فِي السَّاعَةِ الرَّابِعَةِ أَمَامَ الْمَكْتَبَةِ.":"61b57a1018","نَعَمْ، إِنْ شَاءَ اللَّهُ. مَتَى وَأَيْنَ؟":"0423c0add3","بِكَمْ هَذَا الْقَمِيصُ؟":"e14279d951","أُرِيدُ كُوبًا مِنَ الشَّايِ، مِنْ فَضْلِكَ.":"92a6974dd2","الْحِسَابُ، مِنْ فَضْلِكَ.":"b7e0ddd6d8","مَاذَا تُرِيدُ أَنْ تَأْكُلَ؟":"adc3450a9d","أُرِيدُ دَجَاجًا مَعَ أَرُزٍّ.":"d78e1ef554","بِكَمْ هَذَا؟":"a0ccf8a2cf","بِخَمْسِينَ لِيرَةً.":"06e09e040c","هَلْ تُرِيدُ شَيْئًا آخَرَ؟":"16ddc4838c","لَا، شُكْرًا. هَذَا يَكْفِي.":"7414f40938","هَذَا الْمَطْعَمُ نَظِيفٌ وَرَخِيصٌ.":"7ea4d9d7f5","أَيْنَ أَجِدُ الْخُبْزَ؟":"527966cb76","أَهْلًا وَسَهْلًا، مَاذَا تَطْلُبُ؟":"c4f3f2af61","حَاضِرٌ، دَقِيقَتَانِ فَقَطْ.":"fb627b88f3","صَحْنَ شُورْبَةٍ وَكُوبَ عَصِيرٍ، مِنْ فَضْلِكَ.":"4e575e63d2","كَيْفَ أَصِلُ إِلَى الْمَسْجِدِ؟":"9f8e29d4ea","اذْهَبْ مُسْتَقِيمًا ثُمَّ خُذْ أَوَّلَ شَارِعٍ عَلَى الْيَمِينِ.":"cb844205f7","الْمَحَطَّةُ بَعِيدَةٌ عَنْ هُنَا.":"3c3bf401a1","هَلِ الْمُسْتَشْفَى قَرِيبٌ؟":"fede69ea5e","نَعَمْ، عَلَى بُعْدِ خَمْسِ دَقَائِقَ مَشْيًا.":"7c02f247bc","عَفْوًا، أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟":"2fc39ee949","هُنَاكَ، أَمَامَ الْبَنْكِ.":"438a570f85","شُكْرًا جَزِيلًا.":"29636c84ee","عَفْوًا.":"f16d3560d8","الْبَنْكُ بِجَانِبِ مَكْتَبِ الْبَرِيدِ.":"1a1a7cba3f","انْعَطِفْ يَسَارًا عِنْدَ الْإِشَارَةِ.":"ab7d1c7447","عَفْوًا، هَلْ تَعْرِفُ أَيْنَ الْجَامِعَةُ؟":"276986eff7","نَعَمْ، اذْهَبْ مُسْتَقِيمًا، وَهِيَ عَلَى الْيَسَارِ.":"9d678368d4","لَا، قَرِيبَةٌ جِدًّا، عَشْرُ دَقَائِقَ مَشْيًا.":"4974340be1","هَلْ هِيَ بَعِيدَةٌ؟":"5aad6b7626"},SESDIR="mukaleme-ses/";
 let VOICE=null;const synth=window.speechSynthesis;
-function pickVoice(){if(!synth)return;const v=synth.getVoices();VOICE=v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;
-  $("#voiceWarn").hidden=!!VOICE||!v.length;document.querySelectorAll(".play").forEach(b=>b.disabled=!VOICE);if(!VOICE&&st.listen){$("#listen").checked=false;}}
-if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(()=>{pickVoice();if(!VOICE)$("#voiceWarn").hidden=false;},1500);}else $("#voiceWarn").hidden=false;
-function speak(texts,rate){if(!synth||!VOICE)return;synth.cancel();(Array.isArray(texts)?texts:[texts]).forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.voice=VOICE;u.lang=VOICE.lang;u.rate=rate||.9;synth.speak(u);});}
+const hasFile=t=>!t||t==="…"||!!SES[t];
+const canSay=texts=>texts.every(hasFile)||!!VOICE;
+function pickVoice(){if(synth){const v=synth.getVoices();VOICE=v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;}
+  document.querySelectorAll(".play").forEach(b=>b.disabled=!(cur&&canSay(sayTexts(cur))));}
+if(synth){setTimeout(pickVoice,0);synth.onvoiceschanged=pickVoice;}
+let playing=null,token=0;
+function stopAll(){token++;if(playing){playing.pause();playing=null;}if(synth)synth.cancel();}
+async function speak(texts,rate){texts=Array.isArray(texts)?texts:[texts];stopAll();const my=token;
+  for(const t of texts){if(my!==token)return;
+    if(t==="…"){await new Promise(r=>setTimeout(r,700));continue;}
+    if(SES[t]){await new Promise(res=>{const a=new Audio(SESDIR+SES[t]+".mp3");a.playbackRate=rate<.9?.75:1;a.preservesPitch=true;playing=a;a.onended=a.onerror=()=>res();a.play().catch(()=>res());});
+      await new Promise(r=>setTimeout(r,250));}
+    else if(VOICE){await new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.voice=VOICE;u.lang=VOICE.lang;u.rate=rate||.9;u.onend=u.onerror=()=>res();synth.speak(u);});}}}
 const playBtns=(id)=>`<button class="play" data-say="${id}" aria-label="Dinle">🔊</button><button class="play slow" data-say="${id}" data-slow="1" aria-label="Yavaş dinle">½</button>`;
 // --- sıra
 let queue=[],cur=null,answered=false,since=0;
 const pool=()=>ALL.filter(q=>st.unit<0||q.u===st.unit);
-function next(){
+function next(){stopAll();
   const P=pool();let c=queue.find(x=>x.due<=since);
   if(c){queue=queue.filter(x=>x!==c);c=c.q;}
   else{const fresh=P.filter(q=>!learned(q)&&q!==cur);const src=fresh.length?fresh:P.filter(q=>q!==cur);c=src[Math.floor(Math.random()*src.length)]||P[0];}
   cur=c;answered=false;since++;render();}
 function sayTexts(q){if(q.t==="d")return q.l.map(x=>x[1]||"…");return [q.ar];}
 function render(){
-  const q=cur,u=U[q.u],hide=st.listen&&VOICE&&(q.t==="m"||q.t==="c");
+  const q=cur,u=U[q.u],ses=canSay(sayTexts(q)),hide=st.listen&&ses&&(q.t==="m"||q.t==="c");
   let h=`<div class="kind">${KIND[q.t]}<small>${esc(u.tr)}</small></div>`;
   if(q.t==="m"||q.t==="c"){
     h+=`<div class="say"><div class="ar${hide?" hid":""}" id="prompt">${esc(q.ar)}</div>${playBtns("p")}</div>`;
@@ -204,10 +213,10 @@ function render(){
   }
   h+=`<div id="fb"></div>`;
   $("#q").innerHTML=h;
-  document.querySelectorAll(".play").forEach(b=>{b.disabled=!VOICE;b.onclick=()=>speak(sayTexts(q),b.dataset.slow?.6:.9);});
+  document.querySelectorAll(".play").forEach(b=>{b.disabled=!ses;b.onclick=()=>speak(sayTexts(q),b.dataset.slow?.6:1);});
   if(q.t==="s")bindBuild(q);else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(b));
   stats();
-  if(VOICE&&(q.t==="m"||(q.t==="c"&&st.listen)))setTimeout(()=>speak(q.ar,.9),250);
+  if(ses&&(q.t==="m"||(q.t==="c"&&st.listen)))setTimeout(()=>speak(q.ar,1),250);
 }
 function bindBuild(q){
   const words=bare(q.ar).split(" "),seq=[];
@@ -233,7 +242,7 @@ function grade(ok,ex){answered=true;const q=cur;
   save();stats();
   $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Doğru!":"Yanlış."}</b>${ex}</div><button class="btn" id="nx">Sonraki soru</button>`;
   $("#nx").onclick=next;$("#nx").focus({preventScroll:true});
-  if(VOICE&&ok&&(cur.t==="c"||cur.t==="d"))speak(cur.a,.9);}
+  if(ok&&(cur.t==="c"||cur.t==="d"||cur.t==="s")&&canSay([cur.t==="s"?cur.ar:cur.a]))speak(cur.t==="s"?cur.ar:cur.a,1);}
 function stats(){const P=pool();$("#sOk").textContent=st.ok;$("#sNo").textContent=st.no;$("#sDone").textContent=P.filter(learned).length;$("#sAll").textContent=P.length;}
 // --- ayarlar
 $("#unit").innerHTML=`<option value="-1">Bütün üniteler (${ALL.length} soru)</option>`+U.map((u,i)=>`<option value="${i}">${i+1}. ${esc(u.tr)} · ${u.ad}</option>`).join("");
