@@ -1,0 +1,244 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mükâleme Alıştırması</title>
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#f6f4ee; --card:#fffdf8; --ink:#1d2a44; --muted:#5e6577; --line:#dcd8cc;
+  --lapis:#2747a0; --lapis-soft:#e4e9f7; --gold:#a8781c; --gold-soft:#f5ead3;
+  --ok:#1f7a4d; --ok-soft:#dcf0e4; --bad:#b03a2e; --bad-soft:#f7e1de;
+  --f-ar:"Amiri","Noto Naskh Arabic","Scheherazade New","Traditional Arabic",serif;
+  --f-disp:"Literata",Georgia,serif;
+  --f-ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12161f; --card:#1a2030; --ink:#e8e4d8; --muted:#a3a8b6; --line:#2d3446;
+  --lapis:#8fa8ec; --lapis-soft:#25305a; --gold:#d8aa52; --gold-soft:#3a3020;
+  --ok:#6fcf9c; --ok-soft:#173a2a; --bad:#ec8a7e; --bad-soft:#41211e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12161f; --card:#1a2030; --ink:#e8e4d8; --muted:#a3a8b6; --line:#2d3446;
+  --lapis:#8fa8ec; --lapis-soft:#25305a; --gold:#d8aa52; --gold-soft:#3a3020;
+  --ok:#6fcf9c; --ok-soft:#173a2a; --bad:#ec8a7e; --bad-soft:#41211e; color-scheme:dark}
+html,body{background:var(--paper);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:6px}
+h1{font-family:var(--f-disp);font-size:1.45rem;margin:0;font-weight:600}
+h1 span{font-family:var(--f-ar);color:var(--gold);font-weight:400;margin-inline-start:8px}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;flex:1 1 200px;max-width:100%;min-height:44px}
+.tog{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;user-select:none}
+.tog input{accent-color:var(--lapis);width:18px;height:18px;margin:0}
+.score{display:flex;gap:8px}
+.score div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center}
+.score b{display:block;font-size:1.25rem;color:var(--lapis);font-variant-numeric:tabular-nums}
+.score span{font-size:.78rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.kind{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.kind small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+.ar{font-family:var(--f-ar);direction:rtl;text-align:right;line-height:1.9}
+.say{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.say .ar{font-size:1.75rem;flex:1}
+.hid{color:transparent;text-shadow:0 0 14px var(--muted);user-select:none}
+.play{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;background:var(--lapis);color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+.play.slow{width:40px;height:40px;font-size:.85rem;background:var(--lapis-soft);color:var(--lapis);font-weight:700}
+.play:disabled{opacity:.35;cursor:default}
+.dlg{display:flex;flex-direction:column;gap:8px}
+.ln{display:flex;gap:10px;align-items:flex-start;direction:rtl}
+.who{flex:0 0 auto;font-family:var(--f-ar);font-size:1.05rem;font-weight:700;color:#fff;background:var(--gold);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;margin-top:6px}
+.ln.b .who{background:var(--lapis)}
+.bub{font-family:var(--f-ar);font-size:1.4rem;line-height:1.8;background:var(--paper);border-radius:14px;padding:4px 14px;text-align:right}
+.bub.gap{border:2px dashed var(--gold);color:var(--gold);min-width:90px;text-align:center}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{font:inherit;text-align:start;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt.arx{font-family:var(--f-ar);font-size:1.4rem;line-height:1.7;direction:rtl;text-align:right;padding:6px 14px}
+.opt:hover:not(:disabled){border-color:var(--lapis)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.no{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.build{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;direction:rtl;align-content:flex-start;margin-top:14px}
+.build.ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.build.no{border-style:solid;border-color:var(--bad);background:var(--bad-soft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;margin-top:12px;justify-content:center}
+.chip{font-family:var(--f-ar);font-size:1.4rem;line-height:1.5;background:var(--lapis-soft);color:var(--ink);border:1px solid transparent;border-radius:12px;padding:4px 12px;cursor:pointer}
+.chip.used{visibility:hidden}
+.build .chip{background:var(--card);border-color:var(--line)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:.95rem}
+.fb.ok{background:var(--ok-soft)}.fb.no{background:var(--bad-soft)}
+.fb b{display:block;margin-bottom:4px}
+.fb .ar{font-size:1.3rem}
+.tr{color:var(--muted);font-size:.92rem}
+.btn{font:inherit;font-weight:600;border:0;border-radius:14px;padding:13px 16px;min-height:50px;cursor:pointer;width:100%;margin-top:14px;background:var(--lapis);color:#fff}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:.84rem;color:var(--muted)}
+.warn{font-size:.86rem;background:var(--gold-soft);border-radius:12px;padding:10px 12px}
+</style></head><body><div class="wrap">
+<header><h1>Mükâleme<span>المحادثة</span></h1><span class="tag">Örnek</span></header>
+<div class="bar">
+  <select id="unit" aria-label="Ünite"></select>
+  <label class="tog"><input type="checkbox" id="listen"> Yalnızca dinle</label>
+</div>
+<div class="score"><div><b id="sOk">0</b><span>doğru</span></div><div><b id="sNo">0</b><span>yanlış</span></div><div><b id="sDone">0</b><span>öğrenilen / <i id="sAll">0</i></span></div></div>
+<div id="voiceWarn" class="warn" hidden>Bu cihazda Arapça ses bulunamadı, cümleler yazılı gösterilecek. Android telefonlarda ve Chrome'da genellikle Arapça ses vardır.</div>
+<section class="card" id="q"></section>
+<div class="note">Dört tür soru var: dinleyip anlamını seçmek, söylenene uygun cevabı seçmek, diyaloğu tamamlamak ve kelimelerden cümle kurmak. Yanlış yapılan sorular birkaç soru sonra yeniden gelir, iki kez üst üste doğru bilinen soru öğrenilmiş sayılır. 🔊 düğmesi cümleyi okur, <b>½</b> düğmesi yavaş okur.</div>
+<div class="note">Bu sayfa bir örnektir. Cümleler ders kitabından değil, örnek olarak hazırlanmıştır.</div>
+<button class="btn sec" id="reset" style="margin-top:0">İlerlemeyi sıfırla</button>
+</div>
+<script>
+const U=[
+{ad:"التَّحِيَّةُ وَالتَّعَارُفُ",tr:"Selamlaşma ve tanışma",q:[
+ {t:"m",ar:"كَيْفَ حَالُكَ؟",a:"Nasılsın?",o:["Adın ne?","Nerelisin?","Kaç yaşındasın?"]},
+ {t:"m",ar:"تَشَرَّفْنَا.",a:"Tanıştığımıza memnun oldum.",o:["Hoş geldiniz.","Görüşmek üzere.","Çok teşekkür ederim."]},
+ {t:"m",ar:"مِنْ أَيْنَ أَنْتَ؟",a:"Nerelisin?",o:["Nereye gidiyorsun?","Nerede oturuyorsun?","Ne zaman geldin?"]},
+ {t:"c",ar:"السَّلَامُ عَلَيْكُمْ.",tr:"Selamün aleyküm.",a:"وَعَلَيْكُمُ السَّلَامُ.",atr:"Ve aleyküm selam.",o:["مَعَ السَّلَامَةِ.","صَبَاحَ النُّورِ.","عَفْوًا."]},
+ {t:"c",ar:"كَيْفَ حَالُكَ؟",tr:"Nasılsın?",a:"بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.",atr:"İyiyim, Allah'a hamdolsun.",o:["اسْمِي أَحْمَدُ.","أَنَا مِنْ تُرْكِيَا.","شُكْرًا جَزِيلًا."]},
+ {t:"c",ar:"مَا اسْمُكَ؟",tr:"Adın ne?",a:"اسْمِي مُحَمَّدٌ.",atr:"Adım Muhammed.",o:["أَنَا طَالِبٌ.","أَنَا بِخَيْرٍ.","أَسْكُنُ فِي قُونِيَةَ."]},
+ {t:"c",ar:"صَبَاحَ الْخَيْرِ.",tr:"Günaydın.",a:"صَبَاحَ النُّورِ.",atr:"Günaydın (cevap olarak).",o:["مَسَاءَ النُّورِ.","تُصْبِحُ عَلَى خَيْرٍ.","مَعَ السَّلَامَةِ."]},
+ {t:"s",ar:"أَنَا طَالِبٌ فِي كُلِّيَّةِ الْإِلَهِيَّاتِ.",tr:"Ben İlahiyat Fakültesinde öğrenciyim."},
+ {t:"s",ar:"اسْمِي أَحْمَدُ وَأَنَا مِنْ تُرْكِيَا.",tr:"Adım Ahmed ve Türkiye'denim."},
+ {t:"d",l:[["أ","أَهْلًا يَا يُوسُفُ، كَيْفَ حَالُكَ؟"],["ب",null],["أ","الْحَمْدُ لِلَّهِ، أَنَا بِخَيْرٍ أَيْضًا."]],a:"بِخَيْرٍ وَالْحَمْدُ لِلَّهِ، وَأَنْتَ؟",atr:"İyiyim, Allah'a hamdolsun, ya sen?",o:["اسْمِي يُوسُفُ، وَأَنْتَ؟","أَنَا مِنْ قُونِيَةَ، وَأَنْتَ؟","شُكْرًا، إِلَى اللِّقَاءِ."],tr:"A: Merhaba Yusuf, nasılsın? … A: Hamdolsun, ben de iyiyim."}
+]},
+{ad:"فِي الْجَامِعَةِ",tr:"Üniversitede",q:[
+ {t:"m",ar:"مَتَى تَبْدَأُ الْمُحَاضَرَةُ؟",a:"Ders ne zaman başlıyor?",o:["Ders nerede yapılıyor?","Ders ne kadar sürüyor?","Hoca derse geldi mi?"]},
+ {t:"m",ar:"أَيْنَ الْمَكْتَبَةُ؟",a:"Kütüphane nerede?",o:["Kantin nerede?","Sınıf nerede?","Kitap nerede?"]},
+ {t:"m",ar:"عِنْدِي امْتِحَانٌ غَدًا.",a:"Yarın sınavım var.",o:["Dün sınavım vardı.","Bugün dersim yok.","Yarın tatilim var."]},
+ {t:"c",ar:"مَا تَخَصُّصُكَ؟",tr:"Bölümün (uzmanlık alanın) ne?",a:"أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ.",atr:"Arap dili okuyorum.",o:["أَدْرُسُ فِي الْمَكْتَبَةِ.","فِي السَّنَةِ الثَّانِيَةِ.","بَعْدَ الظُّهْرِ."]},
+ {t:"c",ar:"فِي أَيِّ سَنَةٍ أَنْتَ؟",tr:"Kaçıncı sınıftasın?",a:"أَنَا فِي السَّنَةِ الثَّانِيَةِ.",atr:"İkinci sınıftayım.",o:["أَنَا فِي الْمَكْتَبَةِ.","عُمْرِي عِشْرُونَ سَنَةً.","أَدْرُسُ مُنْذُ الصَّبَاحِ."]},
+ {t:"c",ar:"هَلْ فَهِمْتَ الدَّرْسَ؟",tr:"Dersi anladın mı?",a:"نَعَمْ، فَهِمْتُهُ جَيِّدًا.",atr:"Evet, iyi anladım.",o:["نَعَمْ، الدَّرْسُ فِي الْقَاعَةِ.","لَا، لَيْسَ عِنْدِي قَلَمٌ.","نَعَمْ، أَنَا طَالِبٌ."]},
+ {t:"s",ar:"أَذْهَبُ إِلَى الْجَامِعَةِ كُلَّ يَوْمٍ.",alt:["كُلَّ يَوْمٍ أَذْهَبُ إِلَى الْجَامِعَةِ."],tr:"Her gün üniversiteye giderim."},
+ {t:"s",ar:"الْمُحَاضَرَةُ فِي الْقَاعَةِ الْكَبِيرَةِ.",tr:"Ders büyük salonda."},
+ {t:"d",l:[["أ","يَا أُسْتَاذُ، عِنْدِي سُؤَالٌ."],["ب",null],["أ","مَا مَعْنَى هَذِهِ الْكَلِمَةِ؟"]],a:"تَفَضَّلْ، اسْأَلْ.",atr:"Buyur, sor.",o:["عَفْوًا، لَا شُكْرَ عَلَى وَاجِبٍ.","الْمُحَاضَرَةُ بَعْدَ الظُّهْرِ.","مَعَ السَّلَامَةِ يَا بُنَيَّ."],tr:"A: Hocam, bir sorum var. … A: Bu kelimenin anlamı ne?"}
+]},
+{ad:"الْأُسْرَةُ وَالسَّكَنُ",tr:"Aile ve ev",q:[
+ {t:"m",ar:"كَمْ أَخًا لَكَ؟",a:"Kaç erkek kardeşin var?",o:["Kaç kız kardeşin var?","Kaç çocuğun var?","Kaç yaşındasın?"]},
+ {t:"m",ar:"أَسْكُنُ مَعَ أُسْرَتِي.",a:"Ailemle birlikte oturuyorum.",o:["Arkadaşlarımla oturuyorum.","Yurtta kalıyorum.","Ailemi özledim."]},
+ {t:"m",ar:"أَبِي مُعَلِّمٌ فِي مَدْرَسَةٍ.",a:"Babam bir okulda öğretmen.",o:["Annem bir okulda öğretmen.","Babam bir hastanede doktor.","Kardeşim okulda öğrenci."]},
+ {t:"c",ar:"أَيْنَ تَسْكُنُ؟",tr:"Nerede oturuyorsun?",a:"أَسْكُنُ فِي السَّكَنِ الْجَامِعِيِّ.",atr:"Üniversite yurdunda kalıyorum.",o:["أَدْرُسُ فِي الْجَامِعَةِ.","أَسْكُنُ هُنَا مُنْذُ سَنَتَيْنِ.","أَنَا مِنْ أُسْرَةٍ كَبِيرَةٍ."]},
+ {t:"c",ar:"مَاذَا يَعْمَلُ أَبُوكَ؟",tr:"Baban ne iş yapıyor?",a:"أَبِي طَبِيبٌ.",atr:"Babam doktor.",o:["أَبِي فِي الْبَيْتِ الْآنَ.","اسْمُ أَبِي عَلِيٌّ.","أَبِي بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ."]},
+ {t:"c",ar:"كَمْ فَرْدًا فِي أُسْرَتِكَ؟",tr:"Ailen kaç kişi?",a:"نَحْنُ خَمْسَةُ أَفْرَادٍ.",atr:"Beş kişiyiz.",o:["بَيْتُنَا كَبِيرٌ وَجَمِيلٌ.","نَحْنُ بِخَيْرٍ.","أُسْرَتِي فِي إِسْطَنْبُولَ."]},
+ {t:"s",ar:"بَيْتُنَا قَرِيبٌ مِنَ الْجَامِعَةِ.",tr:"Evimiz üniversiteye yakın."},
+ {t:"s",ar:"لِي أَخٌ وَأُخْتَانِ.",tr:"Bir erkek ve iki kız kardeşim var."},
+ {t:"d",l:[["أ","هَلْ تَسْكُنُ مَعَ أُسْرَتِكَ؟"],["ب",null],["أ","إِذَنْ تَشْتَاقُ إِلَيْهِمْ كَثِيرًا."],["ب","نَعَمْ، أَزُورُهُمْ فِي الْعُطْلَةِ."]],a:"لَا، أُسْرَتِي فِي مَدِينَةٍ أُخْرَى.",atr:"Hayır, ailem başka bir şehirde.",o:["نَعَمْ، أَسْكُنُ مَعَ أَبِي وَأُمِّي.","أُسْرَتِي كَبِيرَةٌ وَالْحَمْدُ لِلَّهِ.","بَيْتُنَا فِي الطَّابَقِ الثَّالِثِ."],tr:"A: Ailenle mi oturuyorsun? … A: O hâlde onları çok özlüyorsundur. B: Evet, tatilde ziyaret ediyorum."}
+]},
+{ad:"الْوَقْتُ وَالْأَيَّامُ",tr:"Saat ve günler",q:[
+ {t:"m",ar:"كَمِ السَّاعَةُ الْآنَ؟",a:"Saat şimdi kaç?",o:["Kaç saat dersin var?","Şimdi nereye gidiyorsun?","Bugün günlerden ne?"]},
+ {t:"m",ar:"السَّاعَةُ الْعَاشِرَةُ وَالنِّصْفُ.",a:"Saat on buçuk.",o:["Saat ona çeyrek var.","Saat on biri çeyrek geçiyor.","Saat tam on."]},
+ {t:"m",ar:"أَيُّ يَوْمٍ الْيَوْمَ؟",a:"Bugün günlerden ne?",o:["Bugün hava nasıl?","Hangi gün geleceksin?","Ders hangi gün?"]},
+ {t:"c",ar:"مَتَى تَسْتَيْقِظُ؟",tr:"Ne zaman uyanırsın?",a:"أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ.",atr:"Saat altıda uyanırım.",o:["أَنَامُ فِي السَّاعَةِ الْحَادِيَةَ عَشْرَةَ.","أَسْتَيْقِظُ فِي غُرْفَتِي.","أَسْتَيْقِظُ وَحْدِي."]},
+ {t:"c",ar:"مَتَى الِامْتِحَانُ؟",tr:"Sınav ne zaman?",a:"يَوْمَ الْخَمِيسِ الْقَادِمِ.",atr:"Gelecek perşembe.",o:["فِي الْقَاعَةِ الْكَبِيرَةِ.","الِامْتِحَانُ سَهْلٌ.","سَاعَتَانِ فَقَطْ."]},
+ {t:"c",ar:"كَمْ سَاعَةً تَدْرُسُ فِي الْيَوْمِ؟",tr:"Günde kaç saat ders çalışırsın?",a:"أَدْرُسُ ثَلَاثَ سَاعَاتٍ.",atr:"Üç saat çalışırım.",o:["أَدْرُسُ فِي السَّاعَةِ الثَّالِثَةِ.","أَدْرُسُ فِي الْمَكْتَبَةِ.","أَدْرُسُ مَعَ صَدِيقِي."]},
+ {t:"s",ar:"أَتَنَاوَلُ الْفُطُورَ فِي السَّابِعَةِ صَبَاحًا.",tr:"Sabah yedide kahvaltı yaparım."},
+ {t:"s",ar:"الْعُطْلَةُ تَبْدَأُ يَوْمَ السَّبْتِ.",alt:["تَبْدَأُ الْعُطْلَةُ يَوْمَ السَّبْتِ."],tr:"Tatil cumartesi başlıyor."},
+ {t:"d",l:[["أ","هَلْ نَلْتَقِي غَدًا؟"],["ب",null],["أ","فِي السَّاعَةِ الرَّابِعَةِ أَمَامَ الْمَكْتَبَةِ."]],a:"نَعَمْ، إِنْ شَاءَ اللَّهُ. مَتَى وَأَيْنَ؟",atr:"Evet, inşallah. Ne zaman ve nerede?",o:["لَا، أَنَا مَشْغُولٌ غَدًا.","نَعَمْ، الْتَقَيْنَا أَمْسِ.","الْمَكْتَبَةُ مُغْلَقَةٌ الْيَوْمَ."],tr:"A: Yarın buluşalım mı? … A: Saat dörtte kütüphanenin önünde."}
+]},
+{ad:"فِي السُّوقِ وَالْمَطْعَمِ",tr:"Çarşıda ve lokantada",q:[
+ {t:"m",ar:"بِكَمْ هَذَا الْقَمِيصُ؟",a:"Bu gömlek kaça?",o:["Bu gömlek kimin?","Bu gömlek kaç beden?","Bu gömleği beğendin mi?"]},
+ {t:"m",ar:"أُرِيدُ كُوبًا مِنَ الشَّايِ، مِنْ فَضْلِكَ.",a:"Bir bardak çay istiyorum, lütfen.",o:["Bir fincan kahve istiyorum, lütfen.","Bir bardak su istiyorum, lütfen.","Çay istemiyorum, teşekkürler."]},
+ {t:"m",ar:"الْحِسَابُ، مِنْ فَضْلِكَ.",a:"Hesap, lütfen.",o:["Menü, lütfen.","Ekmek, lütfen.","Kahvaltı, lütfen."]},
+ {t:"c",ar:"مَاذَا تُرِيدُ أَنْ تَأْكُلَ؟",tr:"Ne yemek istersin?",a:"أُرِيدُ دَجَاجًا مَعَ أَرُزٍّ.",atr:"Pilavla tavuk istiyorum.",o:["أُرِيدُ أَنْ أَشْرَبَ مَاءً.","آكُلُ فِي الْمَطْعَمِ.","أَكَلْتُ فِي الصَّبَاحِ."]},
+ {t:"c",ar:"بِكَمْ هَذَا؟",tr:"Bu kaça?",a:"بِخَمْسِينَ لِيرَةً.",atr:"Elli liraya.",o:["هَذَا كِتَابٌ جَدِيدٌ.","هَذَا لِأَخِي.","هَذَا مِنْ تُرْكِيَا."]},
+ {t:"c",ar:"هَلْ تُرِيدُ شَيْئًا آخَرَ؟",tr:"Başka bir şey ister misin?",a:"لَا، شُكْرًا. هَذَا يَكْفِي.",atr:"Hayır, teşekkürler. Bu kadarı yeter.",o:["الْمَطْعَمُ قَرِيبٌ مِنْ هُنَا.","أَكَلْتُ أَمْسِ.","الشَّايُ سَاخِنٌ."]},
+ {t:"s",ar:"هَذَا الْمَطْعَمُ نَظِيفٌ وَرَخِيصٌ.",tr:"Bu lokanta temiz ve ucuz."},
+ {t:"s",ar:"أَيْنَ أَجِدُ الْخُبْزَ؟",tr:"Ekmeği nerede bulabilirim?"},
+ {t:"d",l:[["أ","أَهْلًا وَسَهْلًا، مَاذَا تَطْلُبُ؟"],["ب",null],["أ","حَاضِرٌ، دَقِيقَتَانِ فَقَطْ."]],a:"صَحْنَ شُورْبَةٍ وَكُوبَ عَصِيرٍ، مِنْ فَضْلِكَ.",atr:"Bir tabak çorba ve bir bardak meyve suyu, lütfen.",o:["الْحِسَابُ، مِنْ فَضْلِكَ.","شُكْرًا، الطَّعَامُ كَانَ لَذِيذًا.","أَيْنَ الْمَطْعَمُ؟"],tr:"A: Hoş geldiniz, ne alırsınız? … A: Hemen, sadece iki dakika."}
+]},
+{ad:"السُّؤَالُ عَنِ الطَّرِيقِ",tr:"Yol sorma",q:[
+ {t:"m",ar:"كَيْفَ أَصِلُ إِلَى الْمَسْجِدِ؟",a:"Camiye nasıl giderim?",o:["Cami ne zaman açılır?","Cami burada mı?","Camiye kim gidiyor?"]},
+ {t:"m",ar:"اذْهَبْ مُسْتَقِيمًا ثُمَّ خُذْ أَوَّلَ شَارِعٍ عَلَى الْيَمِينِ.",a:"Dümdüz git, sonra sağdaki ilk sokağa sap.",o:["Dümdüz git, sonra soldaki ilk sokağa sap.","Dümdüz git, sonra sağdaki ikinci sokağa sap.","Sağa dön, sonra dümdüz git."]},
+ {t:"m",ar:"الْمَحَطَّةُ بَعِيدَةٌ عَنْ هُنَا.",a:"İstasyon buraya uzak.",o:["İstasyon buraya yakın.","Hastane buraya uzak.","Otobüs buradan geçmez."]},
+ {t:"c",ar:"هَلِ الْمُسْتَشْفَى قَرِيبٌ؟",tr:"Hastane yakın mı?",a:"نَعَمْ، عَلَى بُعْدِ خَمْسِ دَقَائِقَ مَشْيًا.",atr:"Evet, yürüyerek beş dakika.",o:["نَعَمْ، أَنَا مَرِيضٌ قَلِيلًا.","الْمُسْتَشْفَى كَبِيرٌ وَجَدِيدٌ.","لَا، أَنَا لَسْتُ طَبِيبًا."]},
+ {t:"c",ar:"عَفْوًا، أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟",tr:"Affedersiniz, otobüs durağı nerede?",a:"هُنَاكَ، أَمَامَ الْبَنْكِ.",atr:"Orada, bankanın önünde.",o:["الْحَافِلَةُ تَأْتِي بَعْدَ قَلِيلٍ.","أَرْكَبُ الْحَافِلَةَ كُلَّ يَوْمٍ.","التَّذْكِرَةُ بِعَشْرِ لِيرَاتٍ."]},
+ {t:"c",ar:"شُكْرًا جَزِيلًا.",tr:"Çok teşekkür ederim.",a:"عَفْوًا.",atr:"Rica ederim.",o:["وَعَلَيْكُمُ السَّلَامُ.","صَبَاحَ النُّورِ.","بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ."]},
+ {t:"s",ar:"الْبَنْكُ بِجَانِبِ مَكْتَبِ الْبَرِيدِ.",tr:"Banka postanenin yanında."},
+ {t:"s",ar:"انْعَطِفْ يَسَارًا عِنْدَ الْإِشَارَةِ.",alt:["عِنْدَ الْإِشَارَةِ انْعَطِفْ يَسَارًا."],tr:"Işıkta sola dön."},
+ {t:"d",l:[["أ","عَفْوًا، هَلْ تَعْرِفُ أَيْنَ الْجَامِعَةُ؟"],["ب","نَعَمْ، اذْهَبْ مُسْتَقِيمًا، وَهِيَ عَلَى الْيَسَارِ."],["أ",null],["ب","لَا، قَرِيبَةٌ جِدًّا، عَشْرُ دَقَائِقَ مَشْيًا."]],a:"هَلْ هِيَ بَعِيدَةٌ؟",atr:"Uzak mı?",o:["هَلْ هِيَ كَبِيرَةٌ؟","مَتَى تُفْتَحُ؟","مَنْ رَئِيسُ الْجَامِعَةِ؟"],tr:"A: Affedersiniz, üniversitenin nerede olduğunu biliyor musunuz? B: Evet, dümdüz gidin, solda kalıyor. … B: Hayır, çok yakın, yürüyerek on dakika."}
+]}];
+const KIND={m:"Dinle ve anlamını seç",c:"Uygun cevabı seç",d:"Diyaloğu tamamla",s:"Cümleyi kur"};
+const ALL=[];U.forEach((u,ui)=>u.q.forEach((q,qi)=>{q.u=ui;q.id=ui+"-"+qi;ALL.push(q);}));
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="mukaleme-ornek-v1";
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let st=LS.get(KEY,null)||{ok:0,no:0,streak:{},unit:-1,listen:false};
+const save=()=>LS.set(KEY,st);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const bare=t=>t.replace(/[.؟،!?]/g,"").trim();
+const learned=q=>(st.streak[q.id]||0)>=2;
+// --- ses
+let VOICE=null;const synth=window.speechSynthesis;
+function pickVoice(){if(!synth)return;const v=synth.getVoices();VOICE=v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;
+  $("#voiceWarn").hidden=!!VOICE||!v.length;document.querySelectorAll(".play").forEach(b=>b.disabled=!VOICE);if(!VOICE&&st.listen){$("#listen").checked=false;}}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(()=>{pickVoice();if(!VOICE)$("#voiceWarn").hidden=false;},1500);}else $("#voiceWarn").hidden=false;
+function speak(texts,rate){if(!synth||!VOICE)return;synth.cancel();(Array.isArray(texts)?texts:[texts]).forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.voice=VOICE;u.lang=VOICE.lang;u.rate=rate||.9;synth.speak(u);});}
+const playBtns=(id)=>`<button class="play" data-say="${id}" aria-label="Dinle">🔊</button><button class="play slow" data-say="${id}" data-slow="1" aria-label="Yavaş dinle">½</button>`;
+// --- sıra
+let queue=[],cur=null,answered=false,since=0;
+const pool=()=>ALL.filter(q=>st.unit<0||q.u===st.unit);
+function next(){
+  const P=pool();let c=queue.find(x=>x.due<=since);
+  if(c){queue=queue.filter(x=>x!==c);c=c.q;}
+  else{const fresh=P.filter(q=>!learned(q)&&q!==cur);const src=fresh.length?fresh:P.filter(q=>q!==cur);c=src[Math.floor(Math.random()*src.length)]||P[0];}
+  cur=c;answered=false;since++;render();}
+function sayTexts(q){if(q.t==="d")return q.l.map(x=>x[1]||"…");return [q.ar];}
+function render(){
+  const q=cur,u=U[q.u],hide=st.listen&&VOICE&&(q.t==="m"||q.t==="c");
+  let h=`<div class="kind">${KIND[q.t]}<small>${esc(u.tr)}</small></div>`;
+  if(q.t==="m"||q.t==="c"){
+    h+=`<div class="say"><div class="ar${hide?" hid":""}" id="prompt">${esc(q.ar)}</div>${playBtns("p")}</div>`;
+    const opts=shuf([q.a,...q.o]);
+    h+=`<div class="opts">${opts.map(o=>`<button class="opt${q.t==="c"?" arx":""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  }else if(q.t==="d"){
+    h+=`<div class="dlg">${q.l.map(([w,t])=>`<div class="ln${w==="ب"?" b":""}"><span class="who">${w}</span><div class="bub${t?"":" gap"}">${t?esc(t):"؟"}</div></div>`).join("")}</div><div class="say" style="margin-top:8px">${playBtns("p")}</div>`;
+    const opts=shuf([q.a,...q.o]);
+    h+=`<div class="opts">${opts.map(o=>`<button class="opt arx" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  }else{
+    const words=bare(q.ar).split(" ");let order=shuf(words.map((w,i)=>i));if(order.every((v,i)=>v===i)&&words.length>1)order=order.reverse();
+    h+=`<p class="tr" style="margin:0">${esc(q.tr)}</p><div class="build" id="build"></div><div class="pool" id="pool">${order.map(i=>`<button class="chip" data-i="${i}">${esc(words[i])}</button>`).join("")}</div>
+      <button class="btn" id="check" disabled>Kontrol et</button>`;
+  }
+  h+=`<div id="fb"></div>`;
+  $("#q").innerHTML=h;
+  document.querySelectorAll(".play").forEach(b=>{b.disabled=!VOICE;b.onclick=()=>speak(sayTexts(q),b.dataset.slow?.6:.9);});
+  if(q.t==="s")bindBuild(q);else document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>choose(b));
+  stats();
+  if(VOICE&&(q.t==="m"||(q.t==="c"&&st.listen)))setTimeout(()=>speak(q.ar,.9),250);
+}
+function bindBuild(q){
+  const words=bare(q.ar).split(" "),seq=[];
+  const draw=()=>{$("#build").innerHTML=seq.map((i,k)=>`<button class="chip" data-k="${k}">${esc(words[i])}</button>`).join("");
+    document.querySelectorAll("#pool .chip").forEach(c=>c.classList.toggle("used",seq.includes(+c.dataset.i)));
+    $("#check").disabled=answered||seq.length!==words.length;
+    if(!answered)document.querySelectorAll("#build .chip").forEach(c=>c.onclick=()=>{seq.splice(+c.dataset.k,1);draw();});};
+  document.querySelectorAll("#pool .chip").forEach(c=>c.onclick=()=>{if(answered)return;const i=+c.dataset.i;if(!seq.includes(i)){seq.push(i);draw();}});
+  $("#check").onclick=()=>{const s=seq.map(i=>words[i]).join(" "),ok=s===bare(q.ar)||(q.alt||[]).some(a=>bare(a)===s);
+    $("#build").classList.add(ok?"ok":"no");grade(ok,`<div class="ar">${esc(q.ar)}</div>${q.alt?`<div class="tr">Şu sıra da doğrudur: <span class="ar" style="display:inline">${esc(q.alt[0])}</span></div>`:""}<div class="tr">${esc(q.tr)}</div>`);draw();};
+  draw();
+}
+function choose(b){if(answered)return;const q=cur,ok=b.dataset.v===q.a;
+  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.v===q.a)x.classList.add("ok");});if(!ok)b.classList.add("no");
+  const p=$("#prompt");if(p)p.classList.remove("hid");
+  let ex="";
+  if(q.t==="m")ex=`<div class="ar">${esc(q.ar)}</div><div class="tr">${esc(q.a)}</div>`;
+  else if(q.t==="c")ex=`<div class="tr">— ${esc(q.tr)}</div><div class="tr">— ${esc(q.atr)}</div>`;
+  else ex=`<div class="ar">${esc(q.a)}</div><div class="tr">${esc(q.atr)}</div><div class="tr" style="margin-top:6px">${esc(q.tr)}</div>`;
+  grade(ok,ex);}
+function grade(ok,ex){answered=true;const q=cur;
+  if(ok){st.ok++;st.streak[q.id]=(st.streak[q.id]||0)+1;}else{st.no++;st.streak[q.id]=0;queue.push({q,due:since+3});}
+  save();stats();
+  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Doğru!":"Yanlış."}</b>${ex}</div><button class="btn" id="nx">Sonraki soru</button>`;
+  $("#nx").onclick=next;$("#nx").focus({preventScroll:true});
+  if(VOICE&&ok&&(cur.t==="c"||cur.t==="d"))speak(cur.a,.9);}
+function stats(){const P=pool();$("#sOk").textContent=st.ok;$("#sNo").textContent=st.no;$("#sDone").textContent=P.filter(learned).length;$("#sAll").textContent=P.length;}
+// --- ayarlar
+$("#unit").innerHTML=`<option value="-1">Bütün üniteler (${ALL.length} soru)</option>`+U.map((u,i)=>`<option value="${i}">${i+1}. ${esc(u.tr)} · ${u.ad}</option>`).join("");
+$("#unit").value=String(st.unit);$("#unit").onchange=e=>{st.unit=+e.target.value;queue=[];save();next();};
+$("#listen").checked=!!st.listen;$("#listen").onchange=e=>{st.listen=e.target.checked;save();render();};
+$("#reset").onclick=()=>{if(confirm("Bütün ilerleme silinsin mi?")){st={ok:0,no:0,streak:{},unit:st.unit,listen:st.listen};queue=[];save();next();}};
+next();
+</script></body></html>
