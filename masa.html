@@ -54,6 +54,14 @@ h2 small{font-family:var(--f-ui);font-weight:500;font-size:.82rem;color:var(--mu
 .list a:hover{color:var(--lapis)}
 .list a small{color:var(--muted);white-space:nowrap}
 .note{color:var(--muted);font-size:.84rem}
+.sifreler table{width:100%;border-collapse:collapse;font-size:.95rem}
+.sifreler th{text-align:start;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:4px 8px;border-bottom:1px solid var(--line)}
+.sifreler td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.sifreler tr:last-child td{border-bottom:0}
+.sifreler td.pwc{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem;letter-spacing:.06em;color:var(--lapis)}
+.sifreler td.kd{color:var(--muted);font-variant-numeric:tabular-nums}
+.sifreler .ekle{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sifreler input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;width:180px}
 .install{background:var(--gold-soft);border-radius:14px;padding:12px 16px;font-size:.9rem;margin-top:8px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:.88rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -63,9 +71,11 @@ h2 small{font-family:var(--f-ui);font-weight:500;font-size:.82rem;color:var(--mu
   <input class="search" id="ara" type="search" placeholder="Ara: belâgat, sınav, kapak…" aria-label="Ara">
 </header>
 
-<h2>Sınıflarım<small>panel şifreleri ve öğrencilere verilecek bağlantılar</small></h2>
+<h2>Şifrelerim<small>öğretmen paneline giriş şifreleri</small></h2>
+<div class="card sifreler" id="sifreler"></div>
+
+<h2>Sınıflarım<small>öğretmen paneli ve öğrencilere verilecek bağlantılar</small></h2>
 <div class="grid wide" id="siniflar"></div>
-<div class="note" id="sifreNot" style="margin-top:8px"></div>
 
 <h2>Öğrenci uygulamaları<small>internette açık, öğrencilerle paylaşılabilir</small></h2>
 <div class="grid" id="uygulamalar"></div>
@@ -147,16 +157,39 @@ const h=new URLSearchParams(location.hash.slice(1)).get("sifre");
 if(h){h.split(",").forEach(p=>{const[k,v]=p.split(":");if(k&&v)SIF[k]=v;});LS.set("masa-sifreler",SIF);history.replaceState(null,"",location.pathname);}
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600);};
 async function kopya(t){try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(_){}a.remove();}toast("Kopyalandı");}
+// Şifreler sayfanın kaynağında yazılı değildir (kaynak GitHub'da herkese açık). Yönetici şifresi bir kez girilince
+// diğer sınıfların şifreleri sunucudan alınır ve yalnızca bu bilgisayarın tarayıcısında saklanır.
+const API="https://script.google.com/macros/s/AKfycbxDSbv4KTviDVBrOeHAYDvv8gdbPnZJmC2I2mU1tlg6Fv30Q2G3fQTE06roNh5wzJ0/exec";
+const rk=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
+async function sifreAl(pin){
+  const r=await fetch(API+"?"+new URLSearchParams({a:"ogretmenler",pin})).then(x=>x.json());
+  if(r.hata||!r.ogretmenler)throw new Error("sifre");
+  const yeni={belagat:pin,diger:[]};
+  r.ogretmenler.forEach(o=>{const s=SINIF.find(x=>x.kod===o.kod);if(s)yeni[s.id]=o.sifre;else yeni.diger.push({ad:o.ad,kod:o.kod,sifre:o.sifre});});
+  SIF=yeni;LS.set("masa-sifreler",SIF);
+}
+function sifreCiz(){
+  const el=$("#sifreler"),var_=SINIF.some(s=>SIF[s.id]);
+  const satir=(ad,kod,pw)=>`<tr><td>${esc(ad)}</td><td class="pwc">${pw?esc(pw):"—"}</td><td class="kd">${kod?esc(kod):"—"}</td><td>${pw?`<button class="btn" data-kop="${esc(pw)}">Kopyala</button>`:""}</td></tr>`;
+  el.innerHTML=(var_?`<table><thead><tr><th>Sınıf</th><th>Panel şifresi</th><th>Sınıf kodu</th><th></th></tr></thead><tbody>
+    ${SINIF.map(s=>satir(s.ad+(s.kod?"":" (yönetici)"),s.kod,SIF[s.id])).join("")}
+    ${(SIF.diger||[]).map(o=>satir(o.ad+" (diğer öğretmen)",o.kod,o.sifre)).join("")}</tbody></table>`:"")+
+    `<div class="ekle">${var_?`<span class="note">Yeni sınıf ya da öğretmen eklendiyse listeyi yenileyin.</span><button class="btn" id="yenile">Yenile</button>`:
+      `<span class="note">Şifreleri burada görmek için yönetici (Belâgat) şifrenizi bir kez yazın.</span><input id="admPin" type="password" inputmode="numeric" placeholder="Yönetici şifresi" aria-label="Yönetici şifresi"><button class="btn pri" id="admGir">Şifreleri getir</button>`}
+      <span class="note" id="sifMsg"></span></div>`;
+  const yap=async pin=>{$("#sifMsg").textContent="Getiriliyor…";try{await sifreAl(pin);location.reload();}catch(e){$("#sifMsg").textContent=e.message==="sifre"?"Şifre yanlış.":"Bağlantı kurulamadı.";}};
+  if(var_)$("#yenile").onclick=()=>yap(SIF.belagat);
+  else{$("#admGir").onclick=()=>yap(rk($("#admPin").value));$("#admPin").onkeydown=e=>{if(e.key==="Enter")yap(rk(e.target.value));};}
+}
 const sinifLink=(s,f,kodsuz)=>B+f+(s.kod&&!kodsuz?"?s="+s.kod:"");
 $("#siniflar").innerHTML=SINIF.map(s=>`<div class="card cls" data-q="${esc((s.ad+" "+s.ar+" sınıf sınav "+s.linkler.map(l=>l[0]).join(" ")).toLowerCase())}">
   <h3>${esc(s.ad)}<span class="ar">${esc(s.ar)}</span></h3>
   ${s.not?`<p>${esc(s.not)}${s.kod?" · sınıf kodu "+s.kod:""}</p>`:`<p>Sınıf kodu ${s.kod}</p>`}
-  <div class="pw">Panel şifresi: <b data-pw="${s.id}">${SIF[s.id]?"••••••":"kayıtlı değil"}</b>
-    ${SIF[s.id]?`<button class="btn" data-goster="${s.id}">Göster</button><button class="btn" data-kop="${esc(SIF[s.id])}">Kopyala</button>`:""}</div>
-  <div class="row" style="padding-top:0"><a class="btn pri" href="${B}sinav.html?sinif=${s.kod}#ogretmen" target="_blank" rel="noopener">Öğretmen panelini aç</a></div>
+  ${SIF[s.id]?`<div class="pw">Panel şifresi: <b>${esc(SIF[s.id])}</b><button class="btn" data-kop="${esc(SIF[s.id])}">Kopyala</button></div>`:""}
+  <div class="row" style="padding-top:0"><a class="btn pri" href="${B}sinav.html#ogretmen" target="_blank" rel="noopener">Öğretmen panelini aç</a></div>
   <div class="links">${s.linkler.map(([ad,f,kodsuz])=>{const u=sinifLink(s,f,kodsuz);return `<div class="lnk"><span>${esc(ad)}<small>${esc(u.replace("https://",""))}</small></span><a class="btn" href="${u}" target="_blank" rel="noopener">Aç</a><button class="btn" data-kop="${esc(u)}">Kopyala</button></div>`;}).join("")}</div>
 </div>`).join("");
-$("#sifreNot").textContent=Object.keys(SIF).length?"Şifreler yalnızca bu bilgisayarda saklanır, sayfanın kendisinde yazılı değildir.":"Panel şifreleri bu bilgisayarda henüz kayıtlı değil. Size verilen özel bağlantıyla bir kez açtığınızda burada görünür.";
+sifreCiz();
 $("#uygulamalar").innerHTML=UYG.map(([ad,ar,f,ac])=>`<div class="card" data-q="${esc((ad+" "+ar+" "+ac).toLowerCase())}"><h3>${esc(ad)}<span class="ar">${esc(ar)}</span></h3><p>${esc(ac)}</p>
   <div class="row"><a class="btn pri" href="${B+f}" target="_blank" rel="noopener">Aç</a><button class="btn" data-kop="${B+f}">Bağlantıyı kopyala</button></div></div>`).join("");
 $("#claude").innerHTML=CLA.map(([ad,ar,id,ac])=>`<div class="card" data-q="${esc((ad+" "+ar+" "+ac).toLowerCase())}"><h3>${esc(ad)}${ar?`<span class="ar">${esc(ar)}</span>`:""}</h3>${ac?`<p>${esc(ac)}</p>`:""}
@@ -164,7 +197,7 @@ $("#claude").innerHTML=CLA.map(([ad,ar,id,ac])=>`<div class="card" data-q="${esc
 const liste=(A,base)=>A.map(([ad,u,t])=>`<a href="${base?base+u:u}" target="_blank" rel="noopener" data-q="${esc((ad+" "+t).toLowerCase())}"><span>${esc(ad)}</span><small>${esc(t)}</small></a>`).join("");
 $("#dosyalar").innerHTML=liste(DOS,C);$("#belgeler").innerHTML=liste(BEL,C);$("#yonetim").innerHTML=liste(YON,"");
 document.addEventListener("click",e=>{const k=e.target.closest("[data-kop]");if(k){kopya(k.dataset.kop);return;}
-  const g=e.target.closest("[data-goster]");if(g){const b=document.querySelector(`[data-pw="${g.dataset.goster}"]`);const acik=b.textContent!=="••••••";b.textContent=acik?"••••••":SIF[g.dataset.goster];g.textContent=acik?"Göster":"Gizle";}});
+});
 $("#ara").addEventListener("input",e=>{const q=e.target.value.trim().toLocaleLowerCase("tr");
   document.querySelectorAll("[data-q]").forEach(x=>x.hidden=q&&!x.dataset.q.toLocaleLowerCase("tr").includes(q));});
 if(matchMedia("(display-mode: standalone)").matches)$("#kur").hidden=true;
