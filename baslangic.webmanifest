@@ -1,0 +1,31 @@
+{
+ "name": "Arapçaya İlk Adım",
+ "short_name": "İlk Adım",
+ "lang": "tr",
+ "id": "/sure-hafizasi/baslangic.html",
+ "start_url": "/sure-hafizasi/baslangic.html",
+ "scope": "/sure-hafizasi/",
+ "display": "standalone",
+ "background_color": "#f6f4ee",
+ "theme_color": "#2747a0",
+ "icons": [
+  {
+   "src": "icons/baslangic-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/baslangic-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/baslangic-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
