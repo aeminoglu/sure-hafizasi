@@ -108,10 +108,25 @@ const karistir=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
 // ---- ses
+// Ses kaynağı: telefonun/tarayıcının Arapça seslendirmesi (daha anlaşılır) ya da uygulamadaki kayıtlı ses.
 const au=new Audio();au.preload="auto";
-function cal(h,btn){try{au.pause();au.src=SES_DIZIN+h+".mp3";au.currentTime=0;
-  if(btn){btn.classList.add("on");au.onended=au.onpause=()=>btn.classList.remove("on");}
-  const p=au.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+let SESK=LS.get("ilkadim-ses","cihaz");
+const AS=()=>{try{return window.AndroidSes&&window.AndroidSes.var()?window.AndroidSes:null;}catch(e){return null;}};
+let arSes=null;
+function sesBul(){try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));arSes=v.find(x=>/google/i.test(x.name))||v.find(x=>x.localService)||v[0]||null;}catch(e){arSes=null;}}
+try{if("speechSynthesis" in window){sesBul();speechSynthesis.onvoiceschanged=sesBul;}}catch(e){}
+const cihazVar=()=>!!(AS()||arSes);
+const okunacak=o=>o.a.replace(/\s*–\s*/g,"، ");
+let tik=null;
+function cal(o,btn){
+  try{au.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}const A=AS();if(A)try{A.dur();}catch(e){}
+  clearInterval(tik);document.querySelectorAll(".spk.on").forEach(b=>b.classList.remove("on"));
+  if(btn)btn.classList.add("on");const bitti=()=>{if(btn)btn.classList.remove("on");clearInterval(tik);};
+  const hiz=o.a.split(" ").length>2?0.85:0.75;
+  if(SESK==="cihaz"&&A){try{A.oku(okunacak(o),hiz);let n=0;tik=setInterval(()=>{n++;if(n>3&&!A.konusuyor()||n>60)bitti();},200);return;}catch(e){}}
+  if(SESK==="cihaz"&&arSes){try{const u=new SpeechSynthesisUtterance(okunacak(o));u.voice=arSes;u.lang=arSes.lang;u.rate=hiz;u.onend=u.onerror=bitti;speechSynthesis.speak(u);return;}catch(e){}}
+  try{au.src=SES_DIZIN+o.h+".mp3";au.currentTime=0;au.onended=au.onpause=bitti;const p=au.play();if(p&&p.catch)p.catch(bitti);}catch(e){bitti();}
+}
 function onyukle(h){try{const a=new Audio();a.preload="auto";a.src=SES_DIZIN+h+".mp3";}catch(e){}}
 
 // ---- ana ekran
@@ -123,7 +138,12 @@ function ana(){
   <div class="units">${birim.map(([u,i])=>{const n=u.o.length,m=u.o.filter(o=>ok(o.h)).length;
     return `<button class="unit" data-u="${i}"><span class="ar">${esc(u.ar)}</span><b>${esc(u.tr)}</b><small>${m} / ${n} öğrenildi</small><div class="bar"><i style="width:${Math.round(100*m/n)}%"></i></div></button>`;}).join("")}</div>
   <div class="mix"><button class="btn wide" id="karisik">Karışık tekrar · ${SEKME==="K"?"bütün kelimeler":"bütün cümleler"}</button></div>
-  <footer>Hazırlayan: Doç. Dr. Ali Eminoğlu · Sesler yapay sesle üretilmiştir.<br><button id="sifirla">İlerlemeyi sıfırla</button></footer>`;
+  <div class="seg" role="group" aria-label="Ses" style="margin-top:18px"><button data-ses="cihaz" aria-pressed="${SESK==="cihaz"}">Telefonun Arapça sesi</button><button data-ses="kayit" aria-pressed="${SESK==="kayit"}">Uygulamanın sesi</button></div>
+  <p class="note" id="sesNot" style="text-align:center;margin:-6px 0 0"></p>
+  <footer>Hazırlayan: Doç. Dr. Ali Eminoğlu<br><button id="sifirla">İlerlemeyi sıfırla</button></footer>`;
+  const sesNot=()=>{const n=$("#sesNot");if(!n)return;n.textContent=SESK==="cihaz"&&!cihazVar()?"Bu cihazda Arapça seslendirme bulunamadı, uygulamanın sesi kullanılıyor. Telefon ayarlarında Google metin okuma için Arapça ses verisini indirebilirsiniz.":"";};
+  sesNot();setTimeout(sesNot,1500);
+  app.querySelectorAll("[data-ses]").forEach(b=>b.onclick=()=>{SESK=b.dataset.ses;LS.set("ilkadim-ses",SESK);app.querySelectorAll("[data-ses]").forEach(x=>x.setAttribute("aria-pressed",x===b));sesNot();cal(U[1].o[1]);});
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{SEKME=b.dataset.s;LS.set("ilkadim-sekme",SEKME);ana();});
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unite(+b.dataset.u));
   $("#karisik").onclick=()=>{const hav=[];U.forEach((u,i)=>{if(u.t===SEKME)u.o.forEach(o=>hav.push([i,o]));});
@@ -142,7 +162,7 @@ function unite(i){
   $("#geri").onclick=ana;
   $("#kart").onclick=()=>kartlar(i,0);
   $("#alis").onclick=()=>sinav(u.o.map(o=>[i,o]),i);
-  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>cal(u.o[+b.dataset.j].h));
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>cal(u.o[+b.dataset.j]));
   window.scrollTo(0,0);
 }
 
@@ -156,12 +176,12 @@ function kartlar(i,j){
     <button class="btn" id="goster">Anlamını göster</button></div>
   <div class="nav2"><button class="btn" id="onceki" ${j===0?"disabled":""}>‹ Önceki</button><button class="btn pri" id="sonraki">${j===n-1?"Alıştırmaya geç":"Sonraki ›"}</button></div>`;
   $("#geri").onclick=()=>unite(i);
-  $("#dinle").onclick=e=>cal(o.h,e.currentTarget);
+  $("#dinle").onclick=e=>cal(o,e.currentTarget);
   $("#goster").onclick=e=>{$("#anlam").hidden=false;e.currentTarget.hidden=true;};
   $("#onceki").onclick=()=>kartlar(i,j-1);
   $("#sonraki").onclick=()=>j===n-1?sinav(u.o.map(x=>[i,x]),i):kartlar(i,j+1);
   if(j+1<n)onyukle(u.o[j+1].h);
-  cal(o.h,$("#dinle"));
+  cal(o,$("#dinle"));
 }
 
 // ---- alıştırma
@@ -197,8 +217,8 @@ function sinav(liste,donus){
     app.innerHTML=`<div class="top"><button class="back" aria-label="Çık" id="geri">‹</button><div class="prog"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><span>${Math.min(k+1,Q.length)} / ${Q.length}</span></div></div>
     <div class="stage"><div class="q">${baslik}</div>${govde}</div><div id="cvp"></div><div id="fb"></div>`;
     $("#geri").onclick=()=>donus==null?ana():unite(donus);
-    const dn=$("#dinle");if(dn)dn.onclick=e=>cal(o.h,e.currentTarget);
-    if(tur!=="tr2ar")cal(o.h,dn);
+    const dn=$("#dinle");if(dn)dn.onclick=e=>cal(o,e.currentTarget);
+    if(tur!=="tr2ar")cal(o,dn);
     if(k+1<Q.length)onyukle(Q[k+1].o.h);
     if(tur==="sirala"){
       const parca=kelimeler(yalin(o.a));let kalan=karistir(parca.map((w,x)=>({w,x})));
@@ -219,7 +239,7 @@ function sinav(liste,donus){
     app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const x=S[+b.dataset.n],d=x===o;
       app.querySelectorAll(".opt").forEach((c,n)=>{c.disabled=true;if(S[n]===o)c.classList.add("dogru");});
       if(!d)b.classList.add("yanlis");
-      if(tur==="tr2ar"||!d)cal(o.h);
+      if(tur==="tr2ar"||!d)cal(o);
       sonuc(d);});
   }
   function sonuc(d){
