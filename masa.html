@@ -153,7 +153,7 @@ $("#siniflar").innerHTML=SINIF.map(s=>`<div class="card cls" data-q="${esc((s.ad
   ${s.not?`<p>${esc(s.not)}${s.kod?" · sınıf kodu "+s.kod:""}</p>`:`<p>Sınıf kodu ${s.kod}</p>`}
   <div class="pw">Panel şifresi: <b data-pw="${s.id}">${SIF[s.id]?"••••••":"kayıtlı değil"}</b>
     ${SIF[s.id]?`<button class="btn" data-goster="${s.id}">Göster</button><button class="btn" data-kop="${esc(SIF[s.id])}">Kopyala</button>`:""}</div>
-  <div class="row" style="padding-top:0"><a class="btn pri" href="${B}sinav.html#ogretmen" target="_blank" rel="noopener">Öğretmen panelini aç</a></div>
+  <div class="row" style="padding-top:0"><a class="btn pri" href="${B}sinav.html?sinif=${s.kod}#ogretmen" target="_blank" rel="noopener">Öğretmen panelini aç</a></div>
   <div class="links">${s.linkler.map(([ad,f,kodsuz])=>{const u=sinifLink(s,f,kodsuz);return `<div class="lnk"><span>${esc(ad)}<small>${esc(u.replace("https://",""))}</small></span><a class="btn" href="${u}" target="_blank" rel="noopener">Aç</a><button class="btn" data-kop="${esc(u)}">Kopyala</button></div>`;}).join("")}</div>
 </div>`).join("");
 $("#sifreNot").textContent=Object.keys(SIF).length?"Şifreler yalnızca bu bilgisayarda saklanır, sayfanın kendisinde yazılı değildir.":"Panel şifreleri bu bilgisayarda henüz kayıtlı değil. Size verilen özel bağlantıyla bir kez açtığınızda burada görünür.";

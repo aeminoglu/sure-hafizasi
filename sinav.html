@@ -166,6 +166,8 @@ nav.tabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--
 textarea.search{resize:vertical}
 .lk{border:0;background:none;color:var(--lapis);font:inherit;font-size:.8rem;cursor:pointer;padding:.35rem .3rem;text-decoration:underline}
 .kisiler{display:flex;flex-wrap:wrap;gap:6px}.kisi{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.85rem;color:var(--ink)}.kisi small{color:var(--muted)}
+
+.sinifSec{font:inherit;font-size:.95em;color:var(--ink);background:var(--card,#fff);border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:34px;max-width:60vw}
 .sent2{font-size:1.45rem;line-height:2.05}
 .defn{font-size:1rem;line-height:1.5;background:var(--paper);border-radius:12px;padding:12px 14px;text-align:center}
 .opts.col1{grid-template-columns:1fr}
@@ -233,8 +235,8 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;
 let off=0; // sunucu saati farkı
 const now=()=>Date.now()+off;
 const rk=s=>String(s==null?"":s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06f0-\u06f9]/g,d=>d.charCodeAt(0)-0x6f0);
-async function get(params){for(const k of ["pin","no"])if(params[k]!=null)params[k]=rk(params[k]);if(SK&&!params.pin)params.k=SK;const u=API+"?"+new URLSearchParams(params);const r=await fetch(u,{cache:"no-store"});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
-async function post(body){for(const k of ["pin","no","numara","eski","yeni"])if(typeof body[k]==="string")body[k]=rk(body[k]);if(SK&&!body.pin)body.k=SK;const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
+async function get(params){for(const k of ["pin","no"])if(params[k]!=null)params[k]=rk(params[k]);if(params.pin&&AS)params.as=AS;if(SK&&!params.pin)params.k=SK;const u=API+"?"+new URLSearchParams(params);const r=await fetch(u,{cache:"no-store"});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
+async function post(body){for(const k of ["pin","no","numara","eski","yeni"])if(typeof body[k]==="string")body[k]=rk(body[k]);if(body.pin&&AS)body.as=AS;if(SK&&!body.pin)body.k=SK;const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();if(j.simdi)off=j.simdi-Date.now();return j;}
 const fmt=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 
 // --- Tohumlu rastgelelik: aynı oturumda herkese aynı sorular ---
@@ -409,6 +411,10 @@ function showDone(r){
 
 // ---------------- ÖĞRETMEN ----------------
 let PIN=null, rpoll=null;
+function ssGet(k){try{return sessionStorage.getItem(k)||"";}catch(e){return "";}}
+function ssSet(k,v){try{v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k);}catch(e){}}
+// Yönetici şifresiyle girilince hangi sınıfın paneline bakıldığı (boş = Belâgat).
+let AS=(()=>{const q=new URLSearchParams(location.search).get("sinif");if(q!==null)ssSet("sinav-as",q.toUpperCase());return ssGet("sinav-as");})();
 function teacher(){
   clearInterval(poll);clearInterval(tick);$("#timer").hidden=true;
   PIN=sessionStorage.getItem("sinav-pin");
@@ -432,9 +438,12 @@ function renderAnaliz(r,L){
      return `<div class="wrow col"><div class="m"><b style="color:${x.p<50?"var(--bad)":x.p<75?"var(--gold)":"var(--ok)"}">%${x.p} doğru</b> · ${x.d} D / ${x.y} Y / ${x.bo} B<small>${x.it.prompt}</small></div>${x.it.key.startsWith("<")&&!ok.ln?x.it.key:""}<div class="m"><small>Doğru cevap: <b ${ok.ar||ok.ln?'dir="rtl" class="arw"':""}>${ok.t}</b></small></div></div>`;}).join("")}</div>`:""}`;
   $("#anBtn").onclick=()=>{el.dataset.acik=acik?"0":"1";renderAnaliz(r,L);};
 }
+const sinifAdi=ad=>{const m=String(ad).match(/\(([^)]+)\)\s*$/);return m?m[1]:String(ad);};
 function panel(r){
   const lastKonu=LS.get("sinav-ayar-2",{konu:109,n:20,sure:10});
-  $("#top").innerHTML=`Öğretmen paneli · <a class="applink" href="#" id="cik">çıkış</a>`;
+  $("#top").innerHTML=`Öğretmen paneli${r.admin?` · <select id="sinifSec" class="sinifSec" aria-label="Sınıf"><option value="">Belâgat</option></select>`:r.ad?" · "+esc(sinifAdi(r.ad)):""} · <a class="applink" href="#" id="cik">çıkış</a>`;
+  if(r.admin){const sel=$("#sinifSec");get({a:"ogretmenler",pin:PIN}).then(x=>{(x.ogretmenler||[]).forEach(o=>{const op=document.createElement("option");op.value=o.kod;op.textContent=sinifAdi(o.ad);sel.appendChild(op);});sel.value=r.kod||"";}).catch(()=>{});
+    sel.onchange=()=>{AS=sel.value;ssSet("sinav-as",AS);const u=new URL(location.href);u.searchParams.delete("sinif");history.replaceState(null,"",u.pathname+u.search+"#ogretmen");location.reload();};}
   $("#app").innerHTML=`<div class="tabs" id="ptabs"><button class="on" data-t="sinav">Sınav</button><button data-t="gecmisT">Geçmiş</button><button data-t="ogrT">Öğrenciler</button><button data-t="alT">Alıştırma</button><button data-t="ayarT">Bağlantılar</button></div>
     <div class="pn" id="sinav"><section class="card" id="ctl"></section><div id="yok"></div><div id="rh" class="sh"></div><div id="res"></div>
     <div id="analiz"></div>
@@ -519,7 +528,7 @@ function panel(r){
       const x=await post(Object.assign({a:"sil",pin:PIN},d));if(x.hata)throw 0;
       if(d.tur==="sonuc"){KAY=null;const y=await get(Object.assign({a:"sonuclar",pin:PIN},VO?{oturum:VO}:{}));if(!y.hata){r=y;res();}}else $("#alBtn").click();
     }catch(e){bt.disabled=false;bt.textContent="silinemedi, tekrar deneyin";}});
-  $("#cik").onclick=e=>{e.preventDefault();sessionStorage.removeItem("sinav-pin");clearInterval(rpoll);location.hash="";};
+  $("#cik").onclick=e=>{e.preventDefault();sessionStorage.removeItem("sinav-pin");ssSet("sinav-as","");AS="";clearInterval(rpoll);location.hash="";};
   const ctl=()=>{
     if(VO){$("#ctl").innerHTML=`<div class="kind">Geçmiş sınav · ${tarih(r.bas)} · oturum ${esc(r.oturum)}</div><p class="prompt">${esc(konuAdi(r.konu))} · ${r.n} soru</p><button class="btn wide" id="guncel">← Güncel sınava dön</button>`;
       $("#guncel").onclick=async()=>{VO="";try{const y=await get({a:"sonuclar",pin:PIN});if(!y.hata)r=y;}catch(e){}ctl();res();};return;}
