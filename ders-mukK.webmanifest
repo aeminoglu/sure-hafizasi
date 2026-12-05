@@ -1,0 +1,32 @@
+{
+ "name": "Mükâleme K",
+ "short_name": "Mükâleme K",
+ "lang": "tr",
+ "dir": "ltr",
+ "id": "/sure-hafizasi/ders.html?d=mukK",
+ "start_url": "/sure-hafizasi/ders.html?d=mukK",
+ "scope": "/sure-hafizasi/",
+ "display": "standalone",
+ "background_color": "#f6f4ee",
+ "theme_color": "#2747a0",
+ "icons": [
+  {
+   "src": "icons/ders-mukK-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/ders-mukK-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/ders-mukK-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
