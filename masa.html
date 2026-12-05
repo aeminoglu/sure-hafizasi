@@ -1,0 +1,172 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Öğretmen Masası</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2747a0">
+<link rel="manifest" href="masa.webmanifest">
+<link rel="icon" href="icons/masa-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/masa-192.png">
+<link rel="stylesheet" href="fonts.css">
+<style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#f6f4ee; --card:#fffdf8; --ink:#1d2a44; --muted:#5e6577; --line:#dcd8cc;
+  --lapis:#2747a0; --lapis-soft:#e4e9f7; --gold:#a8781c; --gold-soft:#f5ead3;
+  --ok:#1f7a4d; --ok-soft:#dcf0e4;
+  --f-ar:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+  --f-disp:"Literata",Georgia,serif;
+  --f-ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12161f; --card:#1a2030; --ink:#e8e4d8; --muted:#a3a8b6; --line:#2d3446;
+  --lapis:#8fa8ec; --lapis-soft:#25305a; --gold:#d8aa52; --gold-soft:#3a3020; --ok:#6fcf9c; --ok-soft:#173a2a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12161f; --card:#1a2030; --ink:#e8e4d8; --muted:#a3a8b6; --line:#2d3446;
+  --lapis:#8fa8ec; --lapis-soft:#25305a; --gold:#d8aa52; --gold-soft:#3a3020; --ok:#6fcf9c; --ok-soft:#173a2a; color-scheme:dark}
+html,body{background:var(--paper);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:15px;line-height:1.45;padding:18px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-family:var(--f-disp);font-weight:600;font-size:1.8rem;margin:0;line-height:1.15}
+h1 span{font-family:var(--f-ar);color:var(--gold);font-weight:400;margin-inline-start:10px;font-size:1.6rem}
+.sub{color:var(--muted);font-size:.92rem;margin-top:4px}
+.search{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;width:min(320px,100%)}
+h2{font-family:var(--f-disp);font-weight:600;font-size:1.2rem;margin:28px 0 10px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-family:var(--f-ui);font-weight:500;font-size:.82rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{margin:0;font-size:1.02rem;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 .ar{font-family:var(--f-ar);font-weight:400;color:var(--gold);font-size:1.15rem;white-space:nowrap}
+.card p{margin:0;color:var(--muted);font-size:.88rem}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.btn{font:inherit;font-weight:600;font-size:.86rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.btn:hover{border-color:var(--lapis)}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:2px 8px;align-self:flex-start}
+.cls .row{margin-top:0}
+.cls .links{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.lnk{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.lnk span{flex:1;min-width:0;font-size:.86rem}
+.lnk small{display:block;color:var(--muted);font-size:.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw{display:flex;align-items:center;gap:8px;background:var(--lapis-soft);border-radius:10px;padding:6px 10px;font-size:.88rem}
+.pw b{font-variant-numeric:tabular-nums;letter-spacing:.08em;flex:1}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 16px}
+.list a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:7px 2px;display:flex;justify-content:space-between;gap:10px;font-size:.9rem}
+.list a:hover{color:var(--lapis)}
+.list a small{color:var(--muted);white-space:nowrap}
+.note{color:var(--muted);font-size:.84rem}
+.install{background:var(--gold-soft);border-radius:14px;padding:12px 16px;font-size:.9rem;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:.88rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style></head><body><div class="wrap">
+<header>
+  <div><h1>Öğretmen Masası<span>مكتب الأستاذ</span></h1><div class="sub">Bütün uygulamalarınız, sınıflarınız ve çalışmalarınız tek ekranda</div></div>
+  <input class="search" id="ara" type="search" placeholder="Ara: belâgat, sınav, kapak…" aria-label="Ara">
+</header>
+
+<h2>Sınıflarım<small>panel şifreleri ve öğrencilere verilecek bağlantılar</small></h2>
+<div class="grid wide" id="siniflar"></div>
+<div class="note" id="sifreNot" style="margin-top:8px"></div>
+
+<h2>Öğrenci uygulamaları<small>internette açık, öğrencilerle paylaşılabilir</small></h2>
+<div class="grid" id="uygulamalar"></div>
+
+<h2>Claude'daki uygulamalar<small>yalnızca sizin hesabınızda açılır</small></h2>
+<div class="grid" id="claude"></div>
+
+<h2>Çalışma dosyaları ve tasarımlar</h2>
+<div class="list" id="dosyalar"></div>
+
+<h2>Belgeler, sunumlar ve tablolar</h2>
+<div class="list" id="belgeler"></div>
+
+<h2>Yönetim</h2>
+<div class="list" id="yonetim"></div>
+
+<div class="install" id="kur">Bu sayfayı masaüstünüzde ayrı bir program gibi açmak için Chrome'da sağ üstteki <b>⋮</b> menüsünden <b>Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle</b> (bazı sürümlerde <b>Kaydet ve paylaş → Uygulama olarak yükle</b>) seçeneğini kullanın. Masaüstünüze ve Başlat menüsüne “Öğretmen Masası” simgesi eklenir.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const B="https://aeminoglu.github.io/sure-hafizasi/",C="https://claude.ai/artifact/";
+const SINIF=[
+ {id:"belagat",ad:"Belâgat",ar:"البلاغة",kod:"",not:"36 kişilik sınıf listesi yüklü",linkler:[["Sınav","sinav.html"],["Belâgat Alıştırması","belagat.html"],["Dil Bilgisi Alıştırması","dilbilgisi.html"]]},
+ {id:"arastirma",ad:"Araştırma Yöntemleri",ar:"أصول البحث العلمي",kod:"VDAJ",not:"Arap öğrenciler",linkler:[["Sınav","sinav.html"],["Araştırma Yöntemleri Alıştırması","bahs.html"]]},
+ {id:"mukA",ad:"Mükâleme A",ar:"المحادثة",kod:"SPGF",linkler:[["Sınav","sinav.html"],["Mükâleme Alıştırması","mukaleme.html"],["Dil Bilgisi Alıştırması","dilbilgisi.html"],["İ'râb Alıştırması","irab.html",1]]},
+ {id:"mukK",ad:"Mükâleme K",ar:"المحادثة",kod:"ZJAC",linkler:[["Sınav","sinav.html"],["Mükâleme Alıştırması","mukaleme.html"],["Dil Bilgisi Alıştırması","dilbilgisi.html"],["İ'râb Alıştırması","irab.html",1]]}
+];
+const UYG=[
+ ["Sınıf Sınavı","امتحان","sinav.html","Süreli sınav, öğretmen paneli, sonuçlar, karneler. Dört ders: İ'râb, Belâgat, Dil Bilgisi, Araştırma Yöntemleri."],
+ ["Belâgat Alıştırması","البلاغة","belagat.html","Anlatımlı Belâgat kitabının bütün konuları, ilerleme panele gider."],
+ ["Dil Bilgisi Alıştırması","النحو والصرف","dilbilgisi.html","Anlatımlı Arapça Dil Bilgisi, 108 ders."],
+ ["Araştırma Yöntemleri","أصول البحث العلمي","bahs.html","Ahmed Bedr'in kitabından 342 Arapça soru."],
+ ["Mükâleme Alıştırması","المحادثة","mukaleme.html","Dinleme, cevap seçme, diyalog, cümle kurma ve sesli cevap. Örnek sürüm."],
+ ["İ'râb Alıştırması","الإعراب","irab.html","İ'râb soruları, 11 konu."],
+ ["Sesli Cevap Denemesi","أجب بصوتك","konusma.html","Mikrofonla cevap verilen 7 soruluk deneme."],
+ ["Sûre Hafızası","حفظ السور","index.html","Sûre adları, sırası, âyet sayıları, Mekkî-Medenî."],
+ ["Kur'an Kelimeleri","مفردات القرآن","kelime.html","Kur'an kelimelerinin anlamları."],
+ ["Tahrîr ile Belâgat","التحرير والتنوير","tahrir-belagat.html","İbn Âşûr'un Tahrîr'inden belâgat örnekleri."],
+ ["Evrâd-ı Şerîf","الأوراد","evrad.html","Her gün okunacak evrâd."]
+];
+const CLA=[
+ ["Aded, Ma'dûd ve Uyum","العدد","BfxqsFEy5XeLdBVRoPTgEU","Dil bilgisi 21–23. dersler, haftalık alıştırma."],
+ ["Belâgat Kütüphanesi","مكتبة البلاغة","A4YNE5vg5ZcNygQP4S21ey","Belâgat kaynakları."],
+ ["Belâgat İlmine Giriş","مدخل إلى البلاغة","UaGB7DUQz9hjkmz1Aonmg6","Giriş sayfası."],
+ ["Namaz Hadisleri","أحاديث الصلاة","FniE9hDzYpjc9NhyCWyums","Buhârî namaz hadisleri soru-cevap."],
+ ["Bereket Bahçesi","","UtCGbBMxNuAorpZb7pUNue","Claude uygulaması."]
+];
+const DOS=[
+ ["Tarsîʿ Tahkik Dosyası","MTG2ta3a7bXsMmrRCe2GKp","dosya"],["Qalamos Nüsha Taraması","SYamLnva5PNMZP8hgErPmM","dosya"],
+ ["İbn Râzike İngilizce Baskı Dosyası","UbWQxQsYSWpaTefTkiXuCs","dosya"],["Mahmud Derviş İkinci Baskı Dosyası","MAg9WPxwZFtBFFfDozCHyW","dosya"],
+ ["Mahmud Derviş Kapak Yönleri","HKWJtkwZzhczwMTRbwgZK9","kapak"],["Tahrîr Belâgat Kapak","5DprNtpaPjyBPAM3C6QYjF","tasarım"],
+ ["Questions in Verse — Kapak","4VxZQ7cTWW9U9dWBf6ZV7Q","kapak"],["Muallakât Kasideleri Kitap Kapağı","EL2TvFBtD4H1Sky2tTGBbg","kapak"],
+ ["Adsız tasarım","YKXbmqzwD8u1AHaxa7fQtQ","tasarım"]
+];
+const BEL=[
+ ["İbn Âşûr Tahrîr Belâgat Haritası — Kitap Planı","6md4BCgNTrhTHjT7TXxdbL","belge"],
+ ["Bir İmgenin Terime Dönüşümü (Hüzelî makalesi)","WujUEA6ugwViD4YKcQSXsc","belge"],
+ ["Tefsirde Bir İstişhâd Malzemesi Olarak Emsâlü'l-Arab","7cpoGR5hZZ898da8P8BG78","belge"],
+ ["Tahrîr'de Emsâlü'l-Arab: Literatür ve Plan","RdZhxb2yxsWcpEtZJfbN6Y","belge"],
+ ["Tûkân Makalesi: Taslak","QzGbeo2pmp2AXd2uqbwSvb","belge"],["Tûkân Makalesi: Plan","4Sid93JZX4e2bejVDZmhLe","belge"],
+ ["Hakem Değerlendirme Raporu (İkinci Tur)","QJ8UxYFb5qmgomBKCSka53","belge"],
+ ["Yüksek Lisans Tezi Jüri Raporu — Almushiki","BB8vURNKXediv84KaqkLDB","belge"],
+ ["ملاحظات عضو لجنة المناقشة","5zP6qtLcCucdNRErhmyuZT","belge"],
+ ["Eserlerime Yapılan Atıflar","4w9fFGFd6UttMYzReoBTXV","belge"],
+ ["Belâgat, Fesâhat, Haber ve İnşâ","WXspLJL4RKp5cLBEyWuDFY","sunum"],["Haber Çeşitleri ve İnşâ Çeşitleri","Qid9u4rERchQbFjSvu1gev","sunum"],
+ ["5 Trilyon TL – 120 Aylık Artan Ödeme Planı","FpFRgcSSGCeLSMutQGxkyn","tablo"]
+];
+const YON=[
+ ["Sınav sonuçları ve sınıf listeleri (Google Tablo)","https://docs.google.com/spreadsheets/d/1YsCmPHgF3yq0zPHcqrGuapdDykp72DXglYeSR99BczE/edit","Google"],
+ ["Sınav sunucusu (Apps Script)","https://script.google.com/home/projects/1sLC_SZHEG3l6EBGq5yUPRDRsttZDAEpHPjASGnA18GSp30P57V-6mJN0/edit","Google"],
+ ["Uygulamaların kaynak dosyaları (GitHub)","https://github.com/aeminoglu/sure-hafizasi","GitHub"],
+ ["Bütün Claude çalışmalarım","https://claude.ai/code/artifacts","Claude"]
+];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+// Şifreler yalnızca bu bilgisayarın tarayıcısında saklanır; bağlantıdaki #sifre=... bir kez okunup adres çubuğundan silinir.
+let SIF=LS.get("masa-sifreler",{});
+const h=new URLSearchParams(location.hash.slice(1)).get("sifre");
+if(h){h.split(",").forEach(p=>{const[k,v]=p.split(":");if(k&&v)SIF[k]=v;});LS.set("masa-sifreler",SIF);history.replaceState(null,"",location.pathname);}
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600);};
+async function kopya(t){try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(_){}a.remove();}toast("Kopyalandı");}
+const sinifLink=(s,f,kodsuz)=>B+f+(s.kod&&!kodsuz?"?s="+s.kod:"");
+$("#siniflar").innerHTML=SINIF.map(s=>`<div class="card cls" data-q="${esc((s.ad+" "+s.ar+" sınıf sınav "+s.linkler.map(l=>l[0]).join(" ")).toLowerCase())}">
+  <h3>${esc(s.ad)}<span class="ar">${esc(s.ar)}</span></h3>
+  ${s.not?`<p>${esc(s.not)}${s.kod?" · sınıf kodu "+s.kod:""}</p>`:`<p>Sınıf kodu ${s.kod}</p>`}
+  <div class="pw">Panel şifresi: <b data-pw="${s.id}">${SIF[s.id]?"••••••":"kayıtlı değil"}</b>
+    ${SIF[s.id]?`<button class="btn" data-goster="${s.id}">Göster</button><button class="btn" data-kop="${esc(SIF[s.id])}">Kopyala</button>`:""}</div>
+  <div class="row" style="padding-top:0"><a class="btn pri" href="${B}sinav.html#ogretmen" target="_blank" rel="noopener">Öğretmen panelini aç</a></div>
+  <div class="links">${s.linkler.map(([ad,f,kodsuz])=>{const u=sinifLink(s,f,kodsuz);return `<div class="lnk"><span>${esc(ad)}<small>${esc(u.replace("https://",""))}</small></span><a class="btn" href="${u}" target="_blank" rel="noopener">Aç</a><button class="btn" data-kop="${esc(u)}">Kopyala</button></div>`;}).join("")}</div>
+</div>`).join("");
+$("#sifreNot").textContent=Object.keys(SIF).length?"Şifreler yalnızca bu bilgisayarda saklanır, sayfanın kendisinde yazılı değildir.":"Panel şifreleri bu bilgisayarda henüz kayıtlı değil. Size verilen özel bağlantıyla bir kez açtığınızda burada görünür.";
+$("#uygulamalar").innerHTML=UYG.map(([ad,ar,f,ac])=>`<div class="card" data-q="${esc((ad+" "+ar+" "+ac).toLowerCase())}"><h3>${esc(ad)}<span class="ar">${esc(ar)}</span></h3><p>${esc(ac)}</p>
+  <div class="row"><a class="btn pri" href="${B+f}" target="_blank" rel="noopener">Aç</a><button class="btn" data-kop="${B+f}">Bağlantıyı kopyala</button></div></div>`).join("");
+$("#claude").innerHTML=CLA.map(([ad,ar,id,ac])=>`<div class="card" data-q="${esc((ad+" "+ar+" "+ac).toLowerCase())}"><h3>${esc(ad)}${ar?`<span class="ar">${esc(ar)}</span>`:""}</h3>${ac?`<p>${esc(ac)}</p>`:""}
+  <div class="row"><a class="btn pri" href="${C+id}" target="_blank" rel="noopener">Aç</a></div></div>`).join("");
+const liste=(A,base)=>A.map(([ad,u,t])=>`<a href="${base?base+u:u}" target="_blank" rel="noopener" data-q="${esc((ad+" "+t).toLowerCase())}"><span>${esc(ad)}</span><small>${esc(t)}</small></a>`).join("");
+$("#dosyalar").innerHTML=liste(DOS,C);$("#belgeler").innerHTML=liste(BEL,C);$("#yonetim").innerHTML=liste(YON,"");
+document.addEventListener("click",e=>{const k=e.target.closest("[data-kop]");if(k){kopya(k.dataset.kop);return;}
+  const g=e.target.closest("[data-goster]");if(g){const b=document.querySelector(`[data-pw="${g.dataset.goster}"]`);const acik=b.textContent!=="••••••";b.textContent=acik?"••••••":SIF[g.dataset.goster];g.textContent=acik?"Göster":"Gizle";}});
+$("#ara").addEventListener("input",e=>{const q=e.target.value.trim().toLocaleLowerCase("tr");
+  document.querySelectorAll("[data-q]").forEach(x=>x.hidden=q&&!x.dataset.q.toLocaleLowerCase("tr").includes(q));});
+if(matchMedia("(display-mode: standalone)").matches)$("#kur").hidden=true;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>

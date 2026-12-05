@@ -1,0 +1,16 @@
+{
+  "name": "Öğretmen Masası",
+  "short_name": "Öğretmen Masası",
+  "description": "Ali Eminoğlu'nun bütün ders uygulamaları, sınıfları ve çalışmaları tek ekranda.",
+  "lang": "tr",
+  "id": "/sure-hafizasi/masa.html",
+  "start_url": "/sure-hafizasi/masa.html",
+  "scope": "/sure-hafizasi/masa.html",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#2747a0",
+  "icons": [
+    {"src": "icons/masa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/masa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
