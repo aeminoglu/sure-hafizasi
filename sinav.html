@@ -432,6 +432,7 @@ function renderAnaliz(r,L){
      return `<div class="wrow col"><div class="m"><b style="color:${x.p<50?"var(--bad)":x.p<75?"var(--gold)":"var(--ok)"}">%${x.p} doğru</b> · ${x.d} D / ${x.y} Y / ${x.bo} B<small>${x.it.prompt}</small></div>${x.it.key.startsWith("<")&&!ok.ln?x.it.key:""}<div class="m"><small>Doğru cevap: <b ${ok.ar||ok.ln?'dir="rtl" class="arw"':""}>${ok.t}</b></small></div></div>`;}).join("")}</div>`:""}`;
   $("#anBtn").onclick=()=>{el.dataset.acik=acik?"0":"1";renderAnaliz(r,L);};
 }
+const dersTaban=k=>{k=Number(k)||0;return k>=300?300:k>=200?200:k>=100?100:0;};
 function panel(r){
   const lastKonu=LS.get("sinav-ayar-2",{konu:109,n:20,sure:10});
   $("#top").innerHTML=`Öğretmen paneli · <a class="applink" href="#" id="cik">çıkış</a>`;
@@ -492,7 +493,8 @@ function panel(r){
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="not-cizelgesi.csv";a.click();};
   const BASE=location.origin+location.pathname.replace(/[^/]*$/,""),qs=k=>k?"?s="+k:"";
   const lrow=(t,u)=>`<div class="wrow col"><div class="m">${t}<small style="word-break:break-all">${esc(u)}</small></div><button class="btn kop" data-u="${esc(u)}" style="min-height:36px;padding:6px 12px">Kopyala</button></div>`;
-  const links=k=>lrow("Sınav",BASE+"sinav.html"+qs(k))+lrow("Belâgat Alıştırması",BASE+"belagat.html"+qs(k))+lrow("Dil Bilgisi Alıştırması",BASE+"dilbilgisi.html"+qs(k))+lrow("Araştırma Yöntemleri Alıştırması",BASE+"bahs.html"+qs(k));
+  const izinli=d=>!(r.dersler&&r.dersler.length)||r.dersler.indexOf(d)>=0;
+  const links=k=>lrow("Sınav",BASE+"sinav.html"+qs(k))+(izinli(100)?lrow("Belâgat Alıştırması",BASE+"belagat.html"+qs(k)):"")+(izinli(200)?lrow("Dil Bilgisi Alıştırması",BASE+"dilbilgisi.html"+qs(k)):"")+(izinli(300)?lrow("Araştırma Yöntemleri Alıştırması",BASE+"bahs.html"+qs(k)):"");
   $("#lnk").innerHTML=links(r.kod||"");
   const kopya=async t=>{try{await navigator.clipboard.writeText(t);return true;}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}ta.remove();return ok;}};
   const ogrYukle=async()=>{if(!r.admin)return;try{const x=await get({a:"ogretmenler",pin:PIN});const L=x.ogretmenler||[];
@@ -526,8 +528,9 @@ function panel(r){
     if(r.acik){$("#ctl").innerHTML=`<div class="kind">Sınav açık · oturum ${esc(r.oturum)}</div><p class="prompt">${esc(konuAdi(r.konu))} · ${r.n} soru · ${r.sure} dk</p>
       <div class="bignum" id="kalan">${fmt(r.bit-now())}</div><div class="ref">kalan süre</div><button class="btn danger wide" id="kapat">Sınavı şimdi kapat</button>`;
       let armed=false;$("#kapat").onclick=async e=>{if(!armed){armed=true;e.target.textContent="Kapatmak için tekrar dokunun";return;}e.target.disabled=true;r=Object.assign(r,await post({a:"kapat",pin:PIN}));ctl();};}
-    else{$("#ctl").innerHTML=`<div class="kind">Yeni sınav</div>
-      <div class="fl">Ders<div class="row2" style="margin:0" id="dersSec"><button class="btn${(lastKonu.konu||0)<100?" on":""}" data-d="0">İ'râb</button><button class="btn${(lastKonu.konu||0)>=100&&lastKonu.konu<200?" on":""}" data-d="100">Belâgat</button><button class="btn${(lastKonu.konu||0)>=200&&lastKonu.konu<300?" on":""}" data-d="200">Dil Bilgisi</button><button class="btn${(lastKonu.konu||0)>=300?" on":""}" data-d="300">Araştırma Y.</button></div></div>
+    else{const IZIN=(r.dersler&&r.dersler.length)?r.dersler:[0,100,200,300];const ilkDers=IZIN.indexOf(dersTaban(lastKonu.konu))>=0?dersTaban(lastKonu.konu):IZIN[0];
+      $("#ctl").innerHTML=`<div class="kind">Yeni sınav</div>
+      <div class="fl">Ders<div class="row2" style="margin:0" id="dersSec">${[[0,"İ'râb"],[100,"Belâgat"],[200,"Dil Bilgisi"],[300,"Araştırma Y."]].filter(([d])=>IZIN.indexOf(d)>=0).map(([d,ad])=>`<button class="btn${d===ilkDers?" on":""}" data-d="${d}">${ad}</button>`).join("")}</div></div>
       <label class="fl">Konu<select id="konu"></select></label>
       <div class="row2"><label class="fl">Soru sayısı<select id="n">${[10,15,20,25,30].map(x=>`<option${x==lastKonu.n?" selected":""}>${x}</option>`).join("")}</select></label>
       <label class="fl">Süre (dk)<select id="sure">${[3,5,7,10,15,20,30].map(x=>`<option${x==lastKonu.sure?" selected":""}>${x}</option>`).join("")}</select></label></div>
@@ -536,9 +539,9 @@ function panel(r){
         $("#konu").innerHTML=opts.map(([v,t])=>`<option value="${v}"${v==sel?" selected":""}>${t}</option>`).join("");if(!opts.some(o=>o[0]==sel))$("#konu").value=String(opts[0][0]);showSel();};
       const showSel=()=>{$("#secim").textContent="Seçilen: "+konuAdi(+$("#konu").value)+" · "+$("#n").value+" soru · "+$("#sure").value+" dk";};
       document.querySelectorAll("#dersSec button").forEach(bt=>bt.onclick=()=>{document.querySelectorAll("#dersSec button").forEach(x=>x.classList.toggle("on",x===bt));fillKonu(+bt.dataset.d,-1);});
-      fillKonu((lastKonu.konu||0)>=300?300:(lastKonu.konu||0)>=200?200:(lastKonu.konu||0)>=100?100:0,lastKonu.konu||0);["#konu","#n","#sure"].forEach(s=>$(s).onchange=showSel);
+      fillKonu(ilkDers,dersTaban(lastKonu.konu)===ilkDers?lastKonu.konu||0:ilkDers);["#konu","#n","#sure"].forEach(s=>$(s).onchange=showSel);
       $("#bas").onclick=async e=>{e.target.disabled=true;const a={konu:+$("#konu").value,n:+$("#n").value,sure:+$("#sure").value};LS.set("sinav-ayar-2",a);
-        const x=await post(Object.assign({a:"baslat",pin:PIN},a));if(x.hata){alert("Başlatılamadı");e.target.disabled=false;return;}r=Object.assign(x,{sonuclar:[]});ctl();res();};}
+        const x=await post(Object.assign({a:"baslat",pin:PIN},a));if(x.hata){alert("Başlatılamadı");e.target.disabled=false;return;}r=Object.assign(r,x,{sonuclar:[],girenler:[]});ctl();res();};}
   };
   const res=()=>{const L=(r.sonuclar||[]).slice().sort((a,b)=>b.puan-a.puan||a.sn-b.sn);
     const P=L.filter(x=>x.durum!=="tekrar").map(x=>Number(x.puan)||0);
