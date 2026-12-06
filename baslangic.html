@@ -110,7 +110,7 @@ const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 // ---- ses
 // Ses kaynağı: telefonun/tarayıcının Arapça seslendirmesi (daha anlaşılır) ya da uygulamadaki kayıtlı ses.
 const au=new Audio();au.preload="auto";
-let SESK=LS.get("ilkadim-ses2","kayit");
+let SESK=LS.get("ilkadim-ses3","cihaz");
 const AS=()=>{try{return window.AndroidSes&&window.AndroidSes.var()?window.AndroidSes:null;}catch(e){return null;}};
 let arSes=null;
 function sesBul(){try{const v=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));arSes=v.find(x=>/google/i.test(x.name))||v.find(x=>x.localService)||v[0]||null;}catch(e){arSes=null;}}
@@ -138,12 +138,12 @@ function ana(){
   <div class="units">${birim.map(([u,i])=>{const n=u.o.length,m=u.o.filter(o=>ok(o.h)).length;
     return `<button class="unit" data-u="${i}"><span class="ar">${esc(u.ar)}</span><b>${esc(u.tr)}</b><small>${m} / ${n} öğrenildi</small><div class="bar"><i style="width:${Math.round(100*m/n)}%"></i></div></button>`;}).join("")}</div>
   <div class="mix"><button class="btn wide" id="karisik">Karışık tekrar · ${SEKME==="K"?"bütün kelimeler":"bütün cümleler"}</button></div>
-  <div class="seg" role="group" aria-label="Ses" style="margin-top:18px"><button data-ses="kayit" aria-pressed="${SESK==="kayit"}">Uygulamanın sesi</button><button data-ses="cihaz" aria-pressed="${SESK==="cihaz"}">Telefonun sesi</button></div>
+  <div class="seg" role="group" aria-label="Ses" style="margin-top:18px"><button data-ses="cihaz" aria-pressed="${SESK==="cihaz"}">Telefonun sesi</button><button data-ses="kayit" aria-pressed="${SESK==="kayit"}">Uygulamanın sesi</button></div>
   <p class="note" id="sesNot" style="text-align:center;margin:-6px 0 0"></p>
   <footer>Hazırlayan: Doç. Dr. Ali Eminoğlu<br><button id="sifirla">İlerlemeyi sıfırla</button></footer>`;
   const sesNot=()=>{const n=$("#sesNot");if(!n)return;n.textContent=SESK==="cihaz"&&!cihazVar()?"Bu cihazda Arapça seslendirme bulunamadı, uygulamanın sesi kullanılıyor. Telefon ayarlarında Google metin okuma için Arapça ses verisini indirebilirsiniz.":"";};
   sesNot();setTimeout(sesNot,1500);
-  app.querySelectorAll("[data-ses]").forEach(b=>b.onclick=()=>{SESK=b.dataset.ses;LS.set("ilkadim-ses2",SESK);app.querySelectorAll("[data-ses]").forEach(x=>x.setAttribute("aria-pressed",x===b));sesNot();cal(U[1].o[1]);});
+  app.querySelectorAll("[data-ses]").forEach(b=>b.onclick=()=>{SESK=b.dataset.ses;LS.set("ilkadim-ses3",SESK);app.querySelectorAll("[data-ses]").forEach(x=>x.setAttribute("aria-pressed",x===b));sesNot();cal(U[1].o[1]);});
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{SEKME=b.dataset.s;LS.set("ilkadim-sekme",SEKME);ana();});
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unite(+b.dataset.u));
   $("#karisik").onclick=()=>{const hav=[];U.forEach((u,i)=>{if(u.t===SEKME)u.o.forEach(o=>hav.push([i,o]));});
