@@ -128,7 +128,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;
 const karistir=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 let P=LS.get("kisasure-ilerleme",{});      // sûre -> {y: yıldız, s: tekrar basamağı, n: sonraki tekrar (ms)}
-let A=Object.assign({ses:true,oto:true,boy:0},LS.get("kisasure-ayar",{}));
+let A=Object.assign({ses:true,oto:true,boy:0,kaynak:"tel"},LS.get("kisasure-ayar",{}));
 const kaydet=()=>LS.set("kisasure-ilerleme",P);
 const ayarKaydet=()=>{LS.set("kisasure-ayar",A);boyut();};
 const boyut=()=>{document.documentElement.classList.toggle("b1",A.boy===1);document.documentElement.classList.toggle("b2",A.boy===2);};
@@ -151,11 +151,21 @@ function sesBul(){try{const v=speechSynthesis.getVoices().filter(x=>/^tr/i.test(
 try{if("speechSynthesis" in window){sesBul();speechSynthesis.onvoiceschanged=sesBul;}}catch(e){}
 const sesVar=()=>!!(AS()||trSes);
 let tik=null;
-function sus(){try{speechSynthesis.cancel();}catch(e){}const a=AS();if(a)try{a.dur();}catch(e){}clearInterval(tik);document.querySelectorAll(".spk.on").forEach(b=>b.classList.remove("on"));}
+function sus(){try{au.pause();au.onended=null;}catch(e){}try{speechSynthesis.cancel();}catch(e){}const a=AS();if(a)try{a.dur();}catch(e){}clearInterval(tik);document.querySelectorAll(".spk.on").forEach(b=>b.classList.remove("on"));}
+// Ses kaynağı: "tel" telefonun Türkçe sesi, "uyg" uygulamadaki kayıtlı ses. Telefonda Türkçe ses yoksa kayıtlı ses çalar.
+const SES={"Ana fikir.":"e9769fed31","Bu kelimenin anlamı nedir?":"cfad3787fd","Bu âyetin anlamı hangisi?":"b9ea6432aa","Hangi âyetin anlamı bu?":"54183b0a76","Doğru mu, yanlış mı?":"5ef1e24c80","Doğru! Aferin.":"37bb460339","Çok güzel, doğru.":"8b13e1ad9e","Evet, doğru!":"b6f1c314e6","Evet, doğrusu bu.":"cbe6f11e93","Olsun, öbürüne bakalım.":"6293d2bd5b","Harika! Hepsini ilk seferde bildiniz.":"165814f995","Çok güzel! Sûreyi öğrendiniz.":"f33cd7dbca","Aferin! Sûreyi bitirdiniz. Tekrar ettikçe daha iyi olacak.":"8491d1a554","Mükemmel! Hepsini hatırladınız.":"7eaf494ade","Güzel! Tekrar bitti.":"955efba670","Çok merhametli, çok esirgeyici Allah'ın adıyla. Ses böyle duyulacak.":"481473d5bd","Bu sûre Allah'ı anlatır. Allah birdir. O hiçbir şeye muhtaç değildir. Hiçbir şey O'na benzemez.":"fc8804ecfa","Allah birdir, hiçbir şey O'na benzemez.":"931a1a8308","De ki: O Allah birdir.":"3d5dc937e0","Allah hiçbir şeye muhtaç değildir; her şey O'na muhtaçtır.":"9d71bdb2f8","O doğurmamış ve doğurulmamıştır.":"9c79127fd9","Hiçbir şey O'na denk değildir.":"05d6335f28","De ki":"2709efa081","Bir, tek":"246b9bfb0d","Hiçbir şeye muhtaç olmayan":"fa81366f93","Bu sûre Allah'ın bir olduğunu anlatır.":"b2de51fea3","Bu sûre bir savaşı anlatır.":"d00401004d","Bu sûrede Allah, Peygamberimize çok büyük iyilikler verdiğini söyler. Ona namaz kılmasını ve kurban kesmesini emreder.":"3178021c21","Allah'ın verdiği nimete şükret: namaz kıl, kurban kes.":"9f9d9fdeb3","Biz sana Kevser'i, yani pek çok iyiliği verdik.":"9e8271b077","Öyleyse Rabbin için namaz kıl ve kurban kes.":"64eb22dfd8","Asıl soyu kesik olan, sana kin duyandır.":"5238b46958","Verdik":"85e6c8aa6d","Namaz kıl":"3f4b09e062","Rab, terbiye eden Allah":"8b0426bd42","Bu sûre namaz kılmayı ve kurban kesmeyi emreder.":"3c33298b0e","Bu sûre oruç tutmayı anlatır.":"2ab98070d9","Bu sûre zamanın değerini anlatır. İnsan zarar içindedir. Kurtulanlar şunlardır: iman edenler, iyi işler yapanlar, birbirine doğruyu ve sabrı tavsiye edenler.":"4189bafb13","İnsan zarardadır; iman eden, iyilik yapan, doğruyu ve sabrı tavsiye eden kurtulur.":"05642f7772","Zamana yemin olsun ki,":"3df2787ceb","insan gerçekten zarar içindedir.":"6d733425e9","Ancak iman edenler, iyi işler yapanlar, birbirine doğruyu ve sabrı tavsiye edenler zararda değildir.":"bcf9f2e6f3","Zaman":"0afd5bc376","İnsan":"f21b762096","Sabır":"7199f826ee","Bu sûreye göre iyi işler yapan zararda değildir.":"e9a20712e7","Bu sûreye göre bütün insanlar kurtulmuştur.":"d50e709436","Kur'an'ın ilk sûresidir. Her namazda okunur. Bu sûrede Allah'ı överiz, yalnız O'na ibadet ederiz ve O'ndan bizi doğru yola iletmesini isteriz.":"5e17d65121","Allah'ı överiz, yalnız O'na ibadet ederiz, O'ndan doğru yolu isteriz.":"5e81b3c15f","Çok merhametli, çok esirgeyici Allah'ın adıyla.":"a0bbba715e","Bütün övgüler, bütün varlıkların Rabbi olan Allah'adır.":"25b317ddde","O çok merhametlidir, çok esirgeyicidir.":"85c036ee48","Hesap gününün sahibidir.":"9790c9e45d","Yalnız sana ibadet ederiz ve yalnız senden yardım isteriz.":"76f518810f","Bizi doğru yola ilet.":"afa3b820e8","Nimet verdiğin kimselerin yoluna ilet; gazaba uğrayanların ve yolunu şaşıranların yoluna değil.":"156d10ea82","Övgü, hamd":"bc7a16c154","İbadet ederiz":"ac00a42bac","Yol":"463e2a3311","Bu sûrede Allah'tan doğru yolu isteriz.":"0e9a7b913c","Fâtiha sûresi namazda okunmaz.":"a299ed4003","Bu sûre Allah'ın yardımını ve zaferi müjdeler. İnsanlar bölük bölük Müslüman olur. Bu güzel nimet için Allah'ı övmek ve O'ndan bağışlanma dilemek gerekir.":"dd6fbc704e","Allah'ın yardımı gelince O'nu öv ve O'ndan bağışlanma dile.":"e664e16bcf","Allah'ın yardımı ve zafer geldiğinde,":"6dff93b289","ve insanların bölük bölük Allah'ın dinine girdiğini gördüğünde,":"6cc84e3d90","Rabbini överek an ve O'ndan bağışlanma dile. O, tövbeleri çok kabul edendir.":"753f086d2a","Yardım":"da857afc27","İnsanlar":"f3b17cde7e","Bağışlanma dile":"1dd0b899f9","Bu sûre Allah'ın yardımını müjdeler.":"40e35298b6","Bu sûreye göre zafer gelince Allah unutulabilir.":"98193a8784","Bu sûre kötülüklerden Allah'a sığınmayı öğretir: yaratılmışların kötülüğünden, gecenin karanlığından, büyüden ve kıskançlıktan.":"75e971d841","Her türlü kötülükten Allah'a sığınırız.":"0663c6a79d","De ki: Sabahın Rabbine sığınırım,":"97a1cabb57","yarattığı şeylerin kötülüğünden,":"9591619cde","karanlığı çöktüğünde gecenin kötülüğünden,":"27410d5895","düğümlere üfleyen büyücülerin kötülüğünden,":"9b09329cd1","ve kıskandığı zaman kıskancın kötülüğünden.":"d36ec09a7b","Sığınırım":"ad4a96a4bd","Kötülük":"ac2f292a44","Kıskanç":"d3b47a4d1c","Bu sûre kıskançlığın kötülüğünden Allah'a sığınmayı öğretir.":"1c18353972","Bu sûre büyü yapmayı öğretir.":"547ab079df","Bu sûre de Allah'a sığınmayı öğretir. İnsanın gönlüne kötü düşünceler fısıldayan şeytandan, insanların Rabbine sığınırız.":"7ef406566b","İçimize kötü düşünce fısıldayan şeytandan Allah'a sığınırız.":"b4502c7b7e","De ki: İnsanların Rabbine sığınırım,":"1e03deb9ef","insanların Hükümdarına,":"bc13a112f9","insanların İlâhına;":"db989e334c","sinsice fısıldayıp saklanan şeytanın kötülüğünden.":"bbb674b797","O, insanların gönüllerine kötü düşünceler fısıldar.":"24ffc0535b","O fısıldayan, cinlerden de olur, insanlardan da.":"1a09934618","Hükümdar":"6fd93e0eba","İlâh, ibadet edilen":"e8c5cf7c58","Bu sûrede insanların Rabbine sığınırız.":"52c2a7326a","Bu sûreye göre kötü fısıltı yalnız insanlardan gelir.":"018b165e31","Bu sûre Mekke'deki Kureyş kabilesine Allah'ın nimetlerini hatırlatır: güvenli yolculuk, yiyecek ve güven. Bu nimetler için Kâbe'nin Rabbine ibadet etmelidirler.":"05795c78ac","Allah yiyecek ve güven verdi; O'na ibadet edin.":"f603eda1a4","Kureyş'e kolaylık verildiği için,":"66d91f1f1c","kış ve yaz yolculuklarını onlara kolay kıldığı için,":"9a83717a4d","bu evin, yani Kâbe'nin Rabbine ibadet etsinler.":"8636dc30a3","O Rab ki onları açlıktan doyurdu, korkudan güvende kıldı.":"d9d39d81af","Ev (burada Kâbe)":"7fc4759ca4","Açlık":"e58347854b","Korku":"8e57dfade1","Bu sûre Allah'ın yiyecek ve güven verdiğini hatırlatır.":"c20fafc7a6","Bu sûre denizde yapılan bir yolculuğu anlatır.":"69343ab981","Bu sûre, Kâbe'yi yıkmak için fillerle gelen ordunun hikâyesini anlatır. Allah onlara sürü sürü kuşlar gönderdi ve onları yok etti.":"14d6ed972f","Allah, Kâbe'yi yıkmaya gelen fil ordusunu yok etti.":"a812eb000e","Rabbinin fil sahiplerine ne yaptığını görmedin mi?":"5e955a4d40","Onların kötü planını boşa çıkarmadı mı?":"4db8eac6e7","Üzerlerine sürü sürü kuşlar gönderdi.":"f422076792","O kuşlar onlara pişmiş çamurdan taşlar atıyordu.":"f38d6d88cb","Sonunda onları yenmiş ekin yaprağı gibi yaptı.":"d1c45808a2","Fil":"5a67bd1ec4","Kuşlar":"7ec1bfc0c1","Taşlar":"313feb870b","Bu sûrede Allah kuşlar göndererek orduyu yok eder.":"657bad0adf","Bu sûrede fil ordusu Kâbe'yi yıkar.":"30c44f4657","Bu sûre, inançta taviz verilmeyeceğini anlatır. Müslüman yalnız Allah'a ibadet eder. Sonunda şöyle der: Sizin dininiz size, benim dinim bana.":"e4773979e6","Müslüman yalnız Allah'a ibadet eder; herkesin dini kendine.":"a42e79e13f","De ki: Ey inkâr edenler!":"a1d2b06bd2","Ben sizin taptıklarınıza tapmam.":"e25139ef7f","Siz de benim ibadet ettiğime ibadet etmiyorsunuz.":"f10fad8b78","Ben de sizin taptıklarınıza asla tapacak değilim.":"20dca7b91a","Siz de benim ibadet ettiğime ibadet edecek değilsiniz.":"96174cd458","Sizin dininiz size, benim dinim bana.":"994e39a9b0","Din":"9da26ddde5","İbadet ederim":"98ae821a66","Hayır, değil":"6c23685b36","Bu sûrenin sonunda \"Sizin dininiz size, benim dinim bana\" denir.":"4b45480af3","Bu sûre başka dinlerin ilâhlarına tapmaya izin verir.":"8e2a26421a","Bu sûre, Peygamberimize çok düşmanlık eden Ebû Leheb'i ve karısını anlatır. Malları ve kazançları onları kurtaramadı. Sûrenin bir adı da Mesed'dir.":"a1ea25ee7d","Peygambere düşman olan Ebû Leheb'i malı kurtaramadı.":"41edb7e52f","Ebû Leheb'in elleri kurusun! Zaten kurudu da.":"ce8c8facd1","Ne malı ne de kazandıkları ona fayda verdi.":"283473b891","O, alevli bir ateşe girecek.":"b106e2775d","Odun taşıyıcısı karısı da girecek.":"9d4526dec1","Boynunda hurma lifinden bükülmüş bir ip olacak.":"f24ed26420","İki el":"5f0ff77251","Mal, servet":"0952bfa515","Ateş":"d8616dfa2b","Bu sûreye göre Ebû Leheb'i malı kurtaramadı.":"73e4dcbe55","Bu sûre Ebû Leheb'i över.":"e48fb0e6c8","Bu sûre gerçek dindarlığı anlatır: yetime iyi davranmak, yoksulu doyurmak, namazı ciddiye almak, gösteriş yapmamak ve küçük yardımları esirgememek.":"55ff90d76f","Gerçek dindar yetime ve yoksula iyi davranır, gösteriş yapmaz.":"120c46558d","Hesap gününü yalanlayanı gördün mü?":"23696797a9","İşte o, yetimi itip kakar.":"81832b25c1","Yoksulu doyurmaya kimseyi teşvik etmez.":"3ba3438416","Yazıklar olsun o namaz kılanlara ki,":"4a6aaba605","onlar namazlarını umursamazlar.":"cd08dc764d","Onlar gösteriş yaparlar.":"ace4569046","Ve küçük yardımları bile esirgerler.":"de6922a73d","Yetim":"8868e74002","Yoksul":"0c3e723726","Namaz":"e63480131b","Bu sûreye göre yetimi itip kakmak kötüdür.":"7ca933fccc","Bu sûreye göre gösteriş için namaz kılmak güzeldir.":"30d18108f9"}, SES_DIZIN="kisa-ses/";
+const SABIT=["Ana fikir.","Bu kelimenin anlamı nedir?","Bu âyetin anlamı hangisi?","Hangi âyetin anlamı bu?","Doğru mu, yanlış mı?","Doğru! Aferin.","Çok güzel, doğru.","Evet, doğru!","Evet, doğrusu bu.","Olsun, öbürüne bakalım.","Harika! Hepsini ilk seferde bildiniz.","Çok güzel! Sûreyi öğrendiniz.","Aferin! Sûreyi bitirdiniz. Tekrar ettikçe daha iyi olacak.","Mükemmel! Hepsini hatırladınız.","Güzel! Tekrar bitti.","Çok merhametli, çok esirgeyici Allah'ın adıyla. Ses böyle duyulacak."];
+const au=new Audio();au.preload="auto";
+const kayitli=()=>A.kaynak==="uyg"||!sesVar();
 function oku(metin,btn){
   sus();if(!A.ses||!metin)return;
+  const parca=Array.isArray(metin)?metin:[metin];
   if(btn)btn.classList.add("on");const bitti=()=>{if(btn)btn.classList.remove("on");clearInterval(tik);};
-  const t=metin.replace(/[“”"]/g,"");
+  if(kayitli()&&parca.every(p=>SES[p])){
+    let i=0;const sonraki=()=>{if(i>=parca.length)return bitti();au.src=SES_DIZIN+SES[parca[i++]]+".mp3";const p=au.play();if(p&&p.catch)p.catch(bitti);};
+    au.onended=sonraki;au.onerror=bitti;sonraki();return;
+  }
+  const t=parca.join(" ").replace(/[“”"]/g,"");
   const a=AS();
   if(a){try{a.oku(t,0.9);let n=0;tik=setInterval(()=>{n++;if(n>3&&!a.konusuyor()||n>300)bitti();},200);return;}catch(e){}}
   if(!trSes)sesBul();
@@ -205,7 +215,7 @@ function ders(i,adim,j){
       <div class="anafikir"><small>Ana fikir</small>${esc(s.ana)}</div>
       <div class="alt">${spkBtn("dinle","Dinle")}<button class="btn ana wide" id="ileri">Âyetlere geç</button></div></div>`;
     ustBagla("#");
-    const d=$("#dinle"),metin=s.giris+" Ana fikir: "+s.ana;if(d)d.onclick=()=>oku(metin,d);
+    const d=$("#dinle"),metin=[s.giris,"Ana fikir.",s.ana];if(d)d.onclick=()=>oku(metin,d);
     $("#ileri").onclick=()=>git(yol+"2/0");
     if(A.oto)oku(metin,d);
     return;
@@ -229,7 +239,7 @@ function ders(i,adim,j){
       <div class="kelimeler">${s.kel.map(([ar,ok,an],x)=>`<div class="card kelime"><span class="ar">${esc(ar)}</span><span class="okunus">${esc(ok)}</span><b>${esc(an)}</b></div>`).join("")}</div>
       <div class="alt">${spkBtn("dinle","Anlamları dinle")}<button class="btn ana wide" id="ileri">Sorulara geç</button></div></div>`;
     ustBagla(yol+"2/"+(s.a.length-1));
-    const d=$("#dinle"),metin=s.kel.map(k=>k[2]).join(". ");if(d)d.onclick=()=>oku(metin,d);
+    const d=$("#dinle"),metin=s.kel.map(k=>k[2]);if(d)d.onclick=()=>oku(metin,d);
     $("#ileri").onclick=()=>git(yol+"4");
     return;
   }
@@ -269,9 +279,9 @@ function soruUret(i,az){
   for(const x of ayetler){if(kac>=(az?1:2))break;const e=esi(x);if(!e)continue;kac++;
     Q.push({t:"anl",ne:"Bu âyetin anlamı hangisi?",ar:s.a[x][0],ok:s.a[x][1],d:s.a[x][2],y:e[2],oku:"Bu âyetin anlamı hangisi?"});}
   if(!az){const x=ayetler.find(x=>esi(x)&&!Q.some(q=>q.ar===s.a[x][0]))??ayetler[0],e=esi(x);
-    if(e)Q.push({t:"ter",ne:"Hangi âyetin anlamı bu?",metin:s.a[x][2],d:[s.a[x][0],s.a[x][1]],y:[e[0],e[1]],oku:"Hangi âyetin anlamı bu? "+s.a[x][2]});}
+    if(e)Q.push({t:"ter",ne:"Hangi âyetin anlamı bu?",metin:s.a[x][2],d:[s.a[x][0],s.a[x][1]],y:[e[0],e[1]],oku:["Hangi âyetin anlamı bu?",s.a[x][2]]});}
   const dy=az?[rnd(s.dy)]:karistir(s.dy);
-  dy.forEach(([m,v])=>Q.push({t:"dy",ne:"Doğru mu, yanlış mı?",metin:m,d:v,oku:m+" Doğru mu, yanlış mı?"}));
+  dy.forEach(([m,v])=>Q.push({t:"dy",ne:"Doğru mu, yanlış mı?",metin:m,d:v,oku:[m,"Doğru mu, yanlış mı?"]}));
   Q.forEach(q=>q.s=s.k);
   return Q;
 }
@@ -342,7 +352,7 @@ function tam(i){
     ${s.a.map(([ar,ok,an],x)=>`<div class="ayet"><div class="ayetno">${x+1}. âyet</div><div class="ar">${esc(ar)}</div><div class="okunus">${esc(ok)}</div><div class="anlam">${esc(an)}</div></div>`).join("")}
     <div class="alt">${spkBtn("dinle","Bütün anlamı dinle")}<button class="btn ana wide" id="bastan">Dersi baştan yap</button><button class="btn wide" id="evBtn">Ana sayfa</button></div></div>`;
   ustBagla("#");
-  const d=$("#dinle");if(d)d.onclick=()=>oku(s.a.map(a=>a[2]).join(" "),d);
+  const d=$("#dinle");if(d)d.onclick=()=>oku(s.a.map(a=>a[2]),d);
   $("#bastan").onclick=()=>git("#s/"+s.k+"/1");$("#evBtn").onclick=()=>git("#");
 }
 
@@ -351,6 +361,7 @@ function ayarlar(){
   const seg=(ad,deger,secenek)=>`<div class="seg" data-ad="${ad}">${secenek.map(([v,y])=>`<button class="btn" data-v="${v}" aria-pressed="${String(deger)===String(v)}">${y}</button>`).join("")}</div>`;
   app.innerHTML=ust("Ayarlar","#")+`<div class="card ayar">
     <div><h2>Sesli okuma</h2><div class="sub" style="margin-bottom:8px">Açıklamalar ve anlamlar Türkçe sesle okunur. Kur'an okuma sesi yoktur.</div>${seg("ses",A.ses,[[true,"Açık"],[false,"Kapalı"]])}</div>
+    <div><h2>Hangi ses?</h2><div class="sub" style="margin-bottom:8px">Telefon sesi anlaşılmazsa uygulama sesini seçin. Uygulama sesi internet ister; bir kez dinlenen ses sonra internetsiz de çalar.</div>${seg("kaynak",A.kaynak,[["tel","Telefon sesi"],["uyg","Uygulama sesi"]])}</div>
     <div><h2>Kendiliğinden okusun</h2><div class="sub" style="margin-bottom:8px">Âyet ekranı açılınca anlam hemen okunsun mu?</div>${seg("oto",A.oto,[[true,"Evet"],[false,"Hayır"]])}</div>
     <div><h2>Yazı büyüklüğü</h2>${seg("boy",A.boy,[[0,"Normal"],[1,"Büyük"],[2,"Çok büyük"]])}</div>
     <div class="sub" id="sesDurum"></div>
@@ -358,10 +369,10 @@ function ayarlar(){
     <button class="btn wide" id="sifirla">İlerlememi sil, baştan başla</button></div>`;
   ustBagla("#");
   app.querySelectorAll(".seg").forEach(g=>g.querySelectorAll(".btn").forEach(b=>b.onclick=()=>{
-    const ad=g.dataset.ad,v=b.dataset.v;A[ad]=ad==="boy"?+v:v==="true";ayarKaydet();ayarlar();}));
-  const durum=()=>{const e=$("#sesDurum");if(e)e.textContent=sesVar()?"":"Bu cihazda Türkçe ses bulunamadı. Telefonun ayarlarından Türkçe seslendirme (metin okuma) indirilebilir.";};
+    const ad=g.dataset.ad,v=b.dataset.v;A[ad]=ad==="boy"?+v:ad==="kaynak"?v:v==="true";ayarKaydet();ayarlar();}));
+  const durum=()=>{const e=$("#sesDurum");if(e)e.textContent=sesVar()?"":"Bu cihazda Türkçe telefon sesi bulunamadı; uygulama sesi kullanılıyor.";};
   durum();setTimeout(durum,800);
-  const d=$("#dene");d.onclick=()=>oku("Rahmân ve Rahîm olan Allah'ın adıyla. Ses böyle duyulacak.",d);
+  const d=$("#dene");d.onclick=()=>oku("Çok merhametli, çok esirgeyici Allah'ın adıyla. Ses böyle duyulacak.",d);
   $("#sifirla").onclick=()=>{const b=$("#sifirla");if(b.dataset.e){P={};kaydet();git("#");}else{b.dataset.e="1";b.textContent="Emin misiniz? Silmek için tekrar dokunun";}};
 }
 
