@@ -503,7 +503,7 @@ function panel(r){
   const BASE=location.origin+location.pathname.replace(/[^/]*$/,""),qs=k=>k?"?s="+k:"";
   const lrow=(t,u)=>`<div class="wrow col"><div class="m">${t}<small style="word-break:break-all">${esc(u)}</small></div><button class="btn kop" data-u="${esc(u)}" style="min-height:36px;padding:6px 12px">Kopyala</button></div>`;
   const izinli=d=>!(r.dersler&&r.dersler.length)||r.dersler.indexOf(d)>=0;
-  const links=k=>lrow("Sınav",BASE+"sinav.html"+qs(k))+(izinli(100)?lrow("Belâgat Alıştırması",BASE+"belagat.html"+qs(k)):"")+(izinli(200)?lrow("Dil Bilgisi Alıştırması",BASE+"dilbilgisi.html"+qs(k)):"")+(izinli(300)?lrow("Araştırma Yöntemleri Alıştırması",BASE+"bahs.html"+qs(k)):"");
+  const links=k=>lrow("Sınav",BASE+"sinav.html"+qs(k))+(izinli(100)?lrow("Belâgat Alıştırması",BASE+"belagat.html"+qs(k)):"")+(izinli(200)?lrow("Dil Bilgisi Alıştırması",BASE+"dilbilgisi.html"+qs(k)):"")+(izinli(300)?lrow("Araştırma Yöntemleri Alıştırması",BASE+"bahs.html"+qs(k)):"")+(izinli(400)?lrow("YDS Arapça Alıştırması",BASE+"yds.html"+qs(k)):"");
   $("#lnk").innerHTML=links(r.kod||"");
   const kopya=async t=>{try{await navigator.clipboard.writeText(t);return true;}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}ta.remove();return ok;}};
   const ogrYukle=async()=>{if(!r.admin)return;try{const x=await get({a:"ogretmenler",pin:PIN});const L=x.ogretmenler||[];
