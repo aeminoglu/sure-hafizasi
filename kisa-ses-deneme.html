@@ -1,0 +1,21 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Türkçe Ses Denemesi</title>
+<link rel="stylesheet" href="fonts.css"><style>
+body{margin:0;background:#f5f2ea;color:#1c2a26;font:18px/1.5 Figtree,system-ui,sans-serif;padding:16px}main{max-width:620px;margin:auto}
+h1{font:700 28px/1.2 Literata,serif;margin:4px 0 6px}.s{color:#55615c;margin:0 0 16px}
+.ust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+button{font:inherit;border:1px solid #d9d3c3;background:#fffdf7;border-radius:14px;padding:10px;min-height:52px;cursor:pointer;color:inherit}
+.hepsi{display:flex;flex-direction:column;align-items:center}.hepsi b{font-size:20px}.hepsi small{color:#55615c;font-size:13px}
+button.on{background:#1f5f4a;color:#fff;border-color:#1f5f4a}
+ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}li{background:#fffdf7;border:1px solid #d9d3c3;border-radius:16px;padding:12px 14px}
+li p{margin:0 0 8px;font-family:Literata,serif;font-size:19px}.b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.b button{min-height:46px;padding:6px;font-size:16px}
+.tel{border-style:dashed}
+</style></head><body><main><h1>Türkçe ses denemesi</h1><p class="s">Kısa Sûrelerin Anlamı için uygulama sesi seçimi. Her cümlede üç sesi ve kendi telefonunuzun sesini karşılaştırabilirsiniz.</p>
+<div class="ust"><button class="hepsi" data-v="dfki"><b>Ses 1</b><small>kadın sesi · hepsini dinle</small></button><button class="hepsi" data-v="fahrettin"><b>Ses 2</b><small>erkek sesi · hepsini dinle</small></button><button class="hepsi" data-v="fettah"><b>Ses 3</b><small>erkek sesi · hepsini dinle</small></button></div><ul><li><p>Bu sûre Allah&#x27;ı anlatır. Allah birdir. Hiçbir şey O&#x27;na benzemez.</p><div class="b"><button data-s="dfki-0">Ses 1</button><button data-s="fahrettin-0">Ses 2</button><button data-s="fettah-0">Ses 3</button><button class="tel" data-t="Bu sûre Allah&#x27;ı anlatır. Allah birdir. Hiçbir şey O&#x27;na benzemez.">Telefon</button></div></li><li><p>Çok merhametli, çok esirgeyici Allah&#x27;ın adıyla.</p><div class="b"><button data-s="dfki-1">Ses 1</button><button data-s="fahrettin-1">Ses 2</button><button data-s="fettah-1">Ses 3</button><button class="tel" data-t="Çok merhametli, çok esirgeyici Allah&#x27;ın adıyla.">Telefon</button></div></li><li><p>Rabbinin fil sahiplerine ne yaptığını görmedin mi?</p><div class="b"><button data-s="dfki-2">Ses 1</button><button data-s="fahrettin-2">Ses 2</button><button data-s="fettah-2">Ses 3</button><button class="tel" data-t="Rabbinin fil sahiplerine ne yaptığını görmedin mi?">Telefon</button></div></li><li><p>Bu evin, yani Kâbe&#x27;nin Rabbine ibadet etsinler.</p><div class="b"><button data-s="dfki-3">Ses 1</button><button data-s="fahrettin-3">Ses 2</button><button data-s="fettah-3">Ses 3</button><button class="tel" data-t="Bu evin, yani Kâbe&#x27;nin Rabbine ibadet etsinler.">Telefon</button></div></li><li><p>Doğru! Aferin.</p><div class="b"><button data-s="dfki-4">Ses 1</button><button data-s="fahrettin-4">Ses 2</button><button data-s="fettah-4">Ses 3</button><button class="tel" data-t="Doğru! Aferin.">Telefon</button></div></li></ul></main>
+<script>
+const au=new Audio();let kuyruk=[];
+function dur(){au.pause();kuyruk=[];try{speechSynthesis.cancel()}catch(e){};document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'))}
+function cal(s,b){au.src='kisa-ses-deneme/'+s+'.mp3';au.play().catch(()=>{});if(b)b.classList.add('on');au.onended=()=>{if(b)b.classList.remove('on');if(kuyruk.length)cal(kuyruk.shift(),b)}}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{dur();cal(b.dataset.s,b)});
+document.querySelectorAll('.hepsi').forEach(b=>b.onclick=()=>{dur();kuyruk=[1,2,3,4].map(i=>b.dataset.v+'-'+i);cal(b.dataset.v+'-0',b)});
+document.querySelectorAll('.tel').forEach(b=>b.onclick=()=>{dur();try{const u=new SpeechSynthesisUtterance(b.dataset.t);const v=speechSynthesis.getVoices().filter(x=>/^tr/i.test(x.lang));if(v.length)u.voice=v.find(x=>/google/i.test(x.name))||v[0];u.lang='tr-TR';u.rate=.9;b.classList.add('on');u.onend=u.onerror=()=>b.classList.remove('on');speechSynthesis.speak(u)}catch(e){}});
+</script></body></html>
