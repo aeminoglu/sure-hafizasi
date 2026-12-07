@@ -63,6 +63,17 @@ h2 small{font-family:var(--f-ui);font-weight:500;font-size:.82rem;color:var(--mu
 .sifreler .ekle{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sifreler input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px;width:180px}
 .install{background:var(--gold-soft);border-radius:14px;padding:12px 16px;font-size:.9rem;margin-top:8px}
+.kullanim .ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:12px}
+.kullanim .ks div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kullanim .ks b{display:block;font-size:1.6rem;line-height:1.1;color:var(--lapis);font-variant-numeric:tabular-nums}
+.kullanim .ks small{color:var(--muted);font-size:.85rem}
+.kullanim .ksx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px}
+.kullanim table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+.kullanim th,.kullanim td{text-align:start;padding:5px 6px;border-bottom:1px solid var(--line)}
+.kullanim th{color:var(--muted);font-weight:600}
+.kullanim .bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.92rem}
+.kullanim .bar span:first-child{width:5.5em;flex:none}
+.kullanim .bar i{display:block;height:10px;background:var(--lapis);border-radius:99px;min-width:2px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:.88rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style></head><body><div class="wrap">
@@ -79,6 +90,9 @@ h2 small{font-family:var(--f-ui);font-weight:500;font-size:.82rem;color:var(--mu
 
 <h2>Öğrenci uygulamaları<small>internette açık, öğrencilerle paylaşılabilir</small></h2>
 <div class="grid" id="uygulamalar"></div>
+
+<h2>Kısa Sûreler kullanımı<small>isimsiz sayılar; kimin girdiği tutulmaz</small></h2>
+<div class="card kullanim" id="kullanim"></div>
 
 <h2>Claude'daki uygulamalar<small>yalnızca sizin hesabınızda açılır</small></h2>
 <div class="grid" id="claude"></div>
@@ -194,6 +208,33 @@ $("#siniflar").innerHTML=SINIF.map(s=>`<div class="card cls" data-q="${esc((s.ad
   <div class="links">${s.linkler.map(([ad,f,kodsuz])=>{const u=sinifLink(s,f,kodsuz);return `<div class="lnk"><span>${esc(ad)}<small>${esc(u.replace("https://",""))}</small></span><a class="btn" href="${u}" target="_blank" rel="noopener">Aç</a><button class="btn" data-kop="${esc(u)}">Kopyala</button></div>`;}).join("")}</div>
 </div>`).join("");
 sifreCiz();
+const KS_AD={ihlas:"İhlâs",kevser:"Kevser",asr:"Asr",fatiha:"Fâtiha",nasr:"Nasr",felak:"Felak",nas:"Nâs",kureys:"Kureyş",fil:"Fîl",kafirun:"Kâfirûn",tebbet:"Tebbet",maun:"Mâûn"};
+async function kullanim(){
+  const el=$("#kullanim");
+  if(!SIF.belagat){el.innerHTML='<span class="note">Görmek için yukarıdaki “Şifrelerim” bölümünden yönetici şifrenizi bir kez girin.</span>';return;}
+  el.innerHTML='<span class="note">Getiriliyor…</span>';
+  try{
+    const r=await fetch(API+"?"+new URLSearchParams({a:"kisaSayac",pin:SIF.belagat})).then(x=>x.json());
+    if(r.hata||!r.gunler)throw new Error("veri");
+    const G=r.gunler,bugun=new Date().toLocaleDateString("sv"),gunFark=g=>Math.round((Date.parse(bugun)-Date.parse(g))/864e5);
+    const t=G.find(g=>g.g===bugun)||{ac:0,kisi:0,bitir:0,tekrar:0},son7=G.filter(g=>gunFark(g.g)<7),top=(A,k)=>A.reduce((a,g)=>a+(g[k]||0),0);
+    const sure={};G.forEach(g=>Object.entries(g.s||{}).forEach(([k,n])=>sure[k]=(sure[k]||0)+n));
+    const S=Object.entries(sure).sort((a,b)=>b[1]-a[1]),mx=S.length?S[0][1]:1;
+    const tarih=g=>new Date(g+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"});
+    el.innerHTML=`<div class="ks">
+      <div><b>${t.kisi}</b><small>kişi bugün açtı</small></div>
+      <div><b>${t.ac}</b><small>açılış bugün</small></div>
+      <div><b>${top(son7,"ac")}</b><small>açılış son 7 gün</small></div>
+      <div><b>${top(G,"yeni")}</b><small>yeni cihaz (90 gün)</small></div>
+      <div><b>${top(G,"bitir")}</b><small>bitirilen ders</small></div>
+      <div><b>${top(G,"tekrar")}</b><small>yapılan tekrar</small></div></div>
+      <div class="ksx"><div><h3 style="margin:4px 0 6px">En çok bitirilen sûreler</h3>${S.length?S.map(([k,n])=>`<div class="bar"><span>${esc(KS_AD[k]||k)}</span><i style="width:${Math.max(2,Math.round(70*n/mx))}%"></i><span>${n}</span></div>`).join(""):'<span class="note">Henüz bitirilen ders yok.</span>'}</div>
+      <div><h3 style="margin:4px 0 6px">Son günler</h3>${G.length?`<table><thead><tr><th>Gün</th><th>Kişi</th><th>Açılış</th><th>Ders</th><th>Tekrar</th></tr></thead><tbody>${G.slice(-14).reverse().map(g=>`<tr><td>${esc(tarih(g.g))}</td><td>${g.kisi}</td><td>${g.ac}</td><td>${g.bitir}</td><td>${g.tekrar}</td></tr>`).join("")}</tbody></table>`:'<span class="note">Henüz kayıt yok.</span>'}</div></div>
+      <div class="row" style="padding:10px 0 0"><button class="btn" id="ksYenile">Yenile</button><span class="note">“Kişi”, o gün uygulamayı açan farklı cihaz sayısıdır. Ad ya da cihaz bilgisi tutulmaz.</span></div>`;
+    $("#ksYenile").onclick=kullanim;
+  }catch(e){el.innerHTML='<span class="note">Kullanım bilgisi alınamadı.</span> <button class="btn" id="ksYenile">Tekrar dene</button>';$("#ksYenile").onclick=kullanim;}
+}
+kullanim();
 $("#uygulamalar").innerHTML=UYG.map(([ad,ar,f,ac])=>`<div class="card" data-q="${esc((ad+" "+ar+" "+ac).toLowerCase())}"><h3>${esc(ad)}<span class="ar">${esc(ar)}</span></h3><p>${esc(ac)}</p>
   <div class="row"><a class="btn pri" href="${B+f}" target="_blank" rel="noopener">Aç</a><button class="btn" data-kop="${B+f}">Bağlantıyı kopyala</button></div></div>`).join("");
 $("#claude").innerHTML=CLA.map(([ad,ar,id,ac])=>`<div class="card" data-q="${esc((ad+" "+ar+" "+ac).toLowerCase())}"><h3>${esc(ad)}${ar?`<span class="ar">${esc(ar)}</span>`:""}</h3>${ac?`<p>${esc(ac)}</p>`:""}

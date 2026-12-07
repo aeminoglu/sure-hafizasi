@@ -174,6 +174,20 @@ function oku(metin,btn){
 const kelimeMetni=s=>s.kel.map((k,i)=>["Birinci","İkinci","Üçüncü"][i]+" kelime: "+k[2].replace(/\s*\((.*)\)/,", $1")+".").join(" ");
 const spkBtn=(id,yazi)=>A.ses?`<button class="btn wide spk" id="${id}">${SPK}${yazi}</button>`:"";
 
+// ---- isimsiz kullanım sayacı: yalnız "açıldı / bugün ilk açılış / yeni cihaz / ders bitti / tekrar yapıldı" sayılır.
+// Kişi, cihaz ya da cevap bilgisi gönderilmez.
+const SAYAC_API="https://script.google.com/macros/s/AKfycbxDSbv4KTviDVBrOeHAYDvv8gdbPnZJmC2I2mU1tlg6Fv30Q2G3fQTE06roNh5wzJ0/exec";
+function sayac(o,s){
+  if(!/github\.io$/.test(location.hostname)&&!/^file|^content/.test(location.protocol))return;
+  try{fetch(SAYAC_API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({a:"kisaSayac",o,s})}).catch(()=>{});}catch(e){}
+}
+(function(){
+  const o=["ac"],bugun=new Date().toLocaleDateString("sv");
+  if(LS.get("kisasure-gun","")!==bugun){o.push("gun");LS.set("kisasure-gun",bugun);}
+  if(!LS.get("kisasure-cihaz",false)){o.push("yeni");LS.set("kisasure-cihaz",true);}
+  sayac(o);
+})();
+
 // ---- yönlendirme (geri tuşu çalışsın diye adres #… ile değişir)
 function git(h){if(location.hash===h)ciz();else location.hash=h;}
 window.addEventListener("hashchange",ciz);
@@ -248,7 +262,7 @@ function ders(i,adim,j){
     sorular(soruUret(i),`${esc(s.tr)} · Sorular`,yol+"3",4,(dogru,toplam)=>{
       const y=dogru===toplam?3:dogru>=Math.ceil(toplam*2/3)?2:1, eski=P[s.k];
       P[s.k]={y:Math.max(y,eski?eski.y:0),s:eski?eski.s:0,n:eski?eski.n:Date.now()+ARALIK[0]*GUN};kaydet();
-      SON={k:s.k,y,dogru,toplam};git(yol+"5");
+      SON={k:s.k,y,dogru,toplam};sayac(["bitir"],s.k);git(yol+"5");
     });
     return;
   }
@@ -334,6 +348,7 @@ function tekrar(){
   const Q=karistir(secilen.flatMap(s=>soruUret(bul(s.k),true))).slice(0,8);
   const yanlis={};
   sorular(Q,"Tekrar","#",0,()=>{
+    sayac(["tekrar"]);
     if(vadeli){secilen.forEach(s=>{const p=P[s.k];if(!p)return;p.s=yanlis[s.k]?Math.max(0,p.s-1):Math.min(ARALIK.length-1,p.s+1);p.n=Date.now()+ARALIK[p.s]*GUN;});kaydet();}
     const hepsi=!Object.keys(yanlis).length, ov=hepsi?"Mükemmel! Hepsini hatırladınız.":"Güzel! Tekrar bitti.";
     app.innerHTML=ust("Tekrar","#")+`<div class="card son"><div class="buyuk">${hepsi?"★★★":"★★<span class=\"bos\">★</span>"}</div><h2>${ov}</h2>
@@ -367,6 +382,7 @@ function ayarlar(){
     <div><h2>Yazı büyüklüğü</h2>${seg("boy",A.boy,[[0,"Normal"],[1,"Büyük"],[2,"Çok büyük"]])}</div>
     <div class="sub" id="sesDurum"></div>
     <button class="btn wide spk" id="dene">${SPK}Sesi dene</button>
+    <div class="sub">Uygulama yalnızca kaç kez açıldığını ve kaç dersin bitirildiğini isimsiz olarak sayar. Adınız, cevaplarınız ya da telefon bilgileriniz gönderilmez.</div>
     <button class="btn wide" id="sifirla">İlerlememi sil, baştan başla</button></div>`;
   ustBagla("#");
   app.querySelectorAll(".seg").forEach(g=>g.querySelectorAll(".btn").forEach(b=>b.onclick=()=>{
