@@ -78,6 +78,7 @@ select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);bor
 <style>
 .mic{width:92px;height:92px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:2.3rem;cursor:pointer;display:grid;place-items:center;margin:18px auto 6px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .mic.on{animation:nab 1.1s infinite}@keyframes nab{0%{box-shadow:0 0 0 0 rgba(176,58,46,.5)}70%{box-shadow:0 0 0 22px rgba(176,58,46,0)}100%{box-shadow:0 0 0 0 rgba(176,58,46,0)}}
+.mic.kapali{background:var(--muted);animation:none}
 .mic:disabled{opacity:.35;cursor:default;animation:none}
 .durum{text-align:center;color:var(--muted);font-size:.92rem;min-height:1.4em}
 .duy{font-family:var(--f-ar);font-size:1.45rem;direction:rtl;text-align:right;line-height:1.8}
@@ -88,7 +89,7 @@ select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);bor
 <div id="destek" class="warn" hidden>Bu tarayıcı sesli cevabı desteklemiyor. Lütfen <b>Chrome</b> ya da <b>Edge</b> tarayıcısıyla veya bir <b>Android telefonla</b> açın.</div>
 <div class="ilerle" id="ilerle"></div>
 <section class="card" id="q"></section>
-<div class="note">Soruyu dinleyin, mikrofon düğmesine basın ve cevabınızı Arapça söyleyin. Telefon sizi dinler, söylediğinizi yazıya çevirir ve cevabınızın uygun olup olmadığını söyler. İlk seferde tarayıcı mikrofon izni ister, “İzin ver” deyin.</div>
+<div class="note">Soruyu dinleyin ve cevabınızı Arapça söyleyin, mikrofon kendiliğinden açılır. Durdurmak isterseniz mikrofon düğmesine basın. Telefon sizi dinler, söylediğinizi yazıya çevirir ve cevabınızın uygun olup olmadığını söyler. İlk seferde tarayıcı mikrofon izni ister, “İzin ver” deyin.</div>
 <div class="note">Bu bir denemedir. Sistem kelimelerin anlaşılıp anlaşılmadığını kontrol eder, telaffuz ve hareke inceliklerini değerlendiremez.</div>
 </div>
 <script>
@@ -98,42 +99,67 @@ const SES={"السَّلَامُ عَلَيْكُمْ.": "438187d99b", "وَعَ
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s).replace(/[\u064b-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\u0621-\u064a\s]/g," ").replace(/\s+/g," ").trim();
 const benzer=(a,b)=>{a=norm(a).split(" ");b=norm(b).split(" ");const B=new Set(b);return a.filter(w=>B.has(w)).length/Math.max(a.length,b.length);};
-let aud=null;function cal(t){if(aud)aud.pause();if(!SES[t])return;aud=new Audio(SESDIR+SES[t]+".mp3");aud.play().catch(()=>{});}
+let aud=null,sesCaliyor=false;
+function cal(t,sonra){if(aud){aud.onended=aud.onerror=null;aud.pause();}sesCaliyor=false;
+  if(!SES[t]){sonra&&sonra();return;}
+  durdur();aud=new Audio(SESDIR+SES[t]+".mp3");sesCaliyor=true;
+  const bit=()=>{sesCaliyor=false;aud.onended=aud.onerror=null;sonra?sonra():dinleSonra(400);};
+  aud.onended=bit;aud.onerror=bit;aud.play().catch(bit);}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR)$("#destek").hidden=false;
-let i=0,puan=0,rec=null,dinliyor=false,deneme=0;
+let i=0,puan=0,rec=null,dinliyor=false,deneme=0,acik=false,bekle=null,cevaplandi=false;
+function micGoster(){const m=$("#mic");if(!m)return;m.classList.toggle("on",dinliyor);m.classList.toggle("kapali",!acik);m.textContent=acik?"🎤":"⏸";m.setAttribute("aria-label",acik?"Mikrofonu kapat":"Mikrofonu aç");}
+function durdur(){clearTimeout(bekle);if(rec){rec.onend=rec.onerror=rec.onresult=null;try{rec.abort();}catch(e){}}rec=null;dinliyor=false;micGoster();}
+function dinleSonra(ms){clearTimeout(bekle);bekle=setTimeout(dinle,ms);}
+function giris(){
+  $("#ilerle").textContent="";
+  $("#q").innerHTML=`<p class="prompt" style="font-family:var(--f-disp);font-size:1.3rem;margin:0 0 6px">Sesli cevap denemesi</p>
+   <p>Başla düğmesine bir kez basın. Sonra sorular kendiliğinden okunur ve mikrofon açık kalır, düğmeye basmadan cevabınızı söyleyebilirsiniz.</p>
+   <button class="btn" id="basla"${SR?"":" disabled"}>Başla</button>`;
+  $("#basla").onclick=()=>{acik=true;soru();};}
 function soru(){
-  const q=Q[i];deneme=0;
+  const q=Q[i];deneme=0;cevaplandi=false;
   $("#ilerle").textContent=`Soru ${i+1} / ${Q.length} · doğru: ${puan}`;
   $("#q").innerHTML=`<div class="kind">Sesli cevap ver<small>${esc(q.tr)}</small></div>
    <div class="say"><div class="ar">${esc(q.ar)}</div><button class="play" id="dinle" aria-label="Dinle">🔊</button></div>
    <div class="ipucu">İpucu: ${esc(q.ipucu)}</div>
-   <button class="mic" id="mic" aria-label="Konuş"${SR?"":" disabled"}>🎤</button>
-   <div class="durum" id="durum">${SR?"Mikrofona basın ve cevabı söyleyin":""}</div><div id="fb"></div>`;
-  $("#dinle").onclick=()=>cal(q.ar);$("#mic").onclick=konus;setTimeout(()=>cal(q.ar),300);}
-function konus(){
-  if(dinliyor){rec&&rec.stop();return;}
-  if(aud)aud.pause();
+   <button class="mic" id="mic" aria-label="Mikrofonu kapat"${SR?"":" disabled"}>🎤</button>
+   <div class="durum" id="durum">${SR?"Soruyu dinleyin, ardından mikrofon kendiliğinden açılır":""}</div><div id="fb"></div>`;
+  $("#dinle").onclick=()=>cal(q.ar);$("#mic").onclick=micDegistir;micGoster();setTimeout(()=>cal(q.ar),300);}
+function micDegistir(){
+  if(acik){acik=false;durdur();$("#durum").textContent="Mikrofon kapalı. Açmak için düğmeye basın.";}
+  else{acik=true;micGoster();if(aud&&sesCaliyor)return;dinle();}}
+function dinle(){
+  if(!SR||!acik||dinliyor||sesCaliyor||cevaplandi||!$("#mic")||document.hidden)return;
   rec=new SR();rec.lang="ar-SA";rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
-  let son=[];dinliyor=true;$("#mic").classList.add("on");$("#durum").textContent="Dinliyorum… cevabınızı söyleyin";$("#fb").innerHTML="";
+  let son=[];dinliyor=true;micGoster();$("#durum").textContent="Dinliyorum… cevabınızı söyleyin";
   rec.onresult=e=>{const r=e.results[e.results.length-1];son=[...r].map(a=>a.transcript);$("#durum").innerHTML=`<span class="duy">${esc(son[0])}</span>`;};
-  rec.onerror=e=>{dinliyor=false;$("#mic").classList.remove("on");
-    $("#durum").textContent=e.error==="not-allowed"||e.error==="service-not-allowed"?"Mikrofon izni verilmedi. Adres çubuğundaki kilit simgesinden mikrofona izin verin.":e.error==="no-speech"?"Ses duyulmadı, tekrar deneyin.":"Bir sorun oldu ("+e.error+"), tekrar deneyin.";};
-  rec.onend=()=>{dinliyor=false;$("#mic").classList.remove("on");if(son.length)degerlendir(son);else if(!/izin|duyulmadı|sorun/.test($("#durum").textContent))$("#durum").textContent="Ses duyulmadı, tekrar deneyin.";};
-  try{rec.start();}catch(err){dinliyor=false;$("#mic").classList.remove("on");}}
+  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){acik=false;dinliyor=false;micGoster();
+      $("#durum").textContent="Mikrofon izni verilmedi. Adres çubuğundaki kilit simgesinden mikrofona izin verin, sonra mikrofon düğmesine basın.";}};
+  rec.onend=()=>{dinliyor=false;rec=null;micGoster();
+    if(son.length)degerlendir(son);
+    else if(acik){$("#durum").textContent="Dinliyorum… cevabınızı söyleyin";dinleSonra(250);}};
+  try{rec.start();}catch(err){dinliyor=false;rec=null;micGoster();if(acik)dinleSonra(800);}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)durdur();else if(acik)dinleSonra(300);});
+function sonraki(){clearTimeout(bekle);durdur();i++;if(i<Q.length)soru();else bitti();}
 function degerlendir(alts){
   const q=Q[i];deneme++;
   const ok=alts.some(a=>q.ok.some(r=>r.test(norm(a))));
   const b=Math.max(...alts.map(a=>benzer(a,q.model)));
   const sonuc=ok?"ok":(b>=.5?"yakin":"no");
   if(ok&&deneme===1)puan++;
+  const gec=sonuc==="ok"||deneme>=3;cevaplandi=gec;
   $("#durum").innerHTML=`Duyulan: <span class="duy">${esc(alts[0])}</span>`;
   $("#fb").innerHTML=`<div class="fb ${sonuc==="ok"?"ok":"no"}"><b>${sonuc==="ok"?"Doğru! Cevabınız anlaşıldı.":sonuc==="yakin"?"Yaklaştınız, bir daha deneyin.":"Bu cevap uygun görünmüyor, tekrar deneyin."}</b>
     <div class="tr">Örnek cevap:</div><div class="ar" style="font-size:1.3rem">${esc(q.model)}</div><div class="tr">${esc(q.mtr)}</div>
     <button class="btn sec" id="ornek" style="margin-top:8px">🔊 Örnek cevabı dinle</button></div>
-    ${sonuc==="ok"||deneme>=3?`<button class="btn" id="nx">${i<Q.length-1?"Sonraki soru":"Bitir"}</button>`:""}`;
+    ${gec?`<button class="btn" id="nx">${i<Q.length-1?"Sonraki soru":"Bitir"}</button>`:""}`;
   $("#ornek").onclick=()=>cal(q.model);
-  const nx=$("#nx");if(nx)nx.onclick=()=>{i++;if(i<Q.length)soru();else bitti();};}
-function bitti(){$("#ilerle").textContent="";$("#q").innerHTML=`<p class="prompt" style="font-family:var(--f-disp);font-size:1.3rem;margin:0 0 6px">Deneme bitti</p><p>${Q.length} sorudan <b>${puan}</b> tanesini ilk denemede doğru cevapladınız.</p><button class="btn" id="tekrar">Baştan başla</button>`;$("#tekrar").onclick=()=>{i=0;puan=0;soru();};}
-soru();
+  const nx=$("#nx");if(nx)nx.onclick=sonraki;
+  if(!acik)return;
+  if(sonuc==="ok")bekle=setTimeout(sonraki,2500);
+  else if(gec)cal(q.model,()=>{bekle=setTimeout(sonraki,1500);});
+  else dinleSonra(1200);}
+function bitti(){durdur();$("#ilerle").textContent="";$("#q").innerHTML=`<p class="prompt" style="font-family:var(--f-disp);font-size:1.3rem;margin:0 0 6px">Deneme bitti</p><p>${Q.length} sorudan <b>${puan}</b> tanesini ilk denemede doğru cevapladınız.</p><button class="btn" id="tekrar">Baştan başla</button>`;$("#tekrar").onclick=()=>{i=0;puan=0;acik=true;soru();};}
+giris();
 </script></body></html>
