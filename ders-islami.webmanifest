@@ -1,0 +1,32 @@
+{
+ "name": "منهجية البحث في العلوم الإسلامية",
+ "short_name": "منهجية البحث",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/sure-hafizasi/ders.html?d=islami",
+ "start_url": "/sure-hafizasi/ders.html?d=islami",
+ "scope": "/sure-hafizasi/",
+ "display": "standalone",
+ "background_color": "#f6f4ee",
+ "theme_color": "#1f5f4a",
+ "icons": [
+  {
+   "src": "icons/ders-islami-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/ders-islami-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/ders-islami-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
