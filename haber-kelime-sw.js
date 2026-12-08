@@ -1,5 +1,5 @@
 /* Haber Arapçası 10.000 Kelime: yalnız kendi sayfasını ve verisini önbelleğe alır (kapsam: haber-kelime*). */
-const CACHE="haber-kelime-v1";
+const CACHE="haber-kelime-v2";
 const FILES=["haber-kelime.html","haber-kelime-veri.json","haber-kelime.webmanifest","fonts.css","icons/haber-192.png","icons/haber-512.png",
 "fonts/amiri-arabic-400-normal.woff2","fonts/amiri-arabic-700-normal.woff2",
 "fonts/figtree-latin-400-normal.woff2","fonts/figtree-latin-500-normal.woff2","fonts/figtree-latin-600-normal.woff2",
