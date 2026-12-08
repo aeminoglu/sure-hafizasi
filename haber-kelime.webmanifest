@@ -1,0 +1,20 @@
+{
+  "name": "Haber Arapçası 10.000 Kelime",
+  "short_name": "10.000 Kelime",
+  "description": "Arapça haber metinlerinde en sık geçen 10.000 kelimeyi aralıklı tekrarla ezberleme uygulaması.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "/sure-hafizasi/haber-kelime.html",
+  "start_url": "/sure-hafizasi/haber-kelime.html",
+  "scope": "/sure-hafizasi/haber-kelime",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4ee",
+  "theme_color": "#2747a0",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icons/haber-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/haber-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/haber-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
