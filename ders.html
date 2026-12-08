@@ -3,9 +3,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2747a0">
 <script>
-// Her sınıfın kendi uygulaması: ders.html?d=belagat | arastirma | mukA | mukK
+// Her sınıfın kendi uygulaması: ders.html?d=belagat | arastirma | islami | mukA | mukK
 (function(){var d=new URLSearchParams(location.search).get("d");
- if(["belagat","arastirma","mukA","mukK"].indexOf(d)>=0){
+ if(["belagat","arastirma","islami","mukA","mukK"].indexOf(d)>=0){
   document.write('<link rel="manifest" href="ders-'+d+'.webmanifest"><link rel="icon" href="icons/ders-'+d+'-192.png"><link rel="apple-touch-icon" href="icons/ders-'+d+'-192.png">');}})();
 </script>
 <link rel="stylesheet" href="fonts.css">
@@ -53,7 +53,10 @@ const SIN={
   not:"İlerlemeniz hocanızın paneline öğrenci numaranızla kaydedilir."},
  arastirma:{dil:"ar",ar:"أصول البحث العلمي",ad:"أصول البحث العلمي ومناهجه",alt:"د. علي أمين أوغلو",kod:"VDAJ",
   uyg:[["امتحان","الامتحان","ادخل عندما يبدأ الأستاذ الامتحان، برقمك الجامعي.","sinav.html",1],
-       ["بحث","تمارين أصول البحث العلمي","أسئلة من كتاب الدكتور أحمد بدر، فصلاً فصلاً","bahs.html"],
+       ["بحث","تمارين أصول البحث العلمي","أسئلة من كتاب الدكتور أحمد بدر، فصلاً فصلاً","bahs.html"]],
+  not:"يُسجَّل تقدّمك عند الأستاذ برقمك الجامعي."},
+ islami:{dil:"ar",ar:"منهجية البحث",ad:"منهجية البحث في العلوم الإسلامية",alt:"د. علي أمين أوغلو",kod:"PTTK",
+  uyg:[["امتحان","الامتحان","ادخل عندما يبدأ الأستاذ الامتحان، برقمك الجامعي.","sinav.html",1],
        ["منهج","تمارين منهجية البحث في العلوم الإسلامية","أسئلة من كتاب الدكتور سليمان ولد خسال، مطلباً مطلباً","menhec.html"]],
   not:"يُسجَّل تقدّمك عند الأستاذ برقمك الجامعي."},
  mukA:{dil:"tr",ar:"المحادثة",ad:"Mükâleme A",alt:"NEÜ · Doç. Dr. Ali Eminoğlu",kod:"SPGF",
