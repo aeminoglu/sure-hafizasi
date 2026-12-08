@@ -188,6 +188,7 @@ const U=[
 const KIND={m:"Dinle ve anlamını seç",c:"Uygun cevabı seç",d:"Diyaloğu tamamla",s:"Cümleyi kur",k:"Sesli cevap ver"};
 const ALL=[];U.forEach((u,ui)=>u.q.forEach((q,qi)=>{q.u=ui;q.id=ui+"-"+qi;if(q.ok)q.okR=q.ok.map(r=>new RegExp(r));ALL.push(q);}));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const WV=/; wv\)/.test(navigator.userAgent);const DISARI=()=>location.href.replace(/^https:/,"http:");
 const norm=s=>String(s).replace(/[\u064b-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[^\u0621-\u064a0-9\s]/g," ").replace(/\s+/g," ").trim();
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KEY="mukaleme-ornek-v1";
@@ -216,7 +217,7 @@ async function speak(texts,rate){texts=Array.isArray(texts)?texts:[texts];stopAl
 const playBtns=(id)=>`<button class="play" data-say="${id}" aria-label="Dinle">🔊</button><button class="play slow" data-say="${id}" data-slow="1" aria-label="Yavaş dinle">½</button>`;
 // --- sıra
 let queue=[],cur=null,answered=false,since=0;
-const pool=()=>ALL.filter(q=>(st.unit<0||q.u===st.unit)&&(q.t!=="k"||(SR&&!st.sesYok)));
+const pool=()=>ALL.filter(q=>(st.unit<0||q.u===st.unit)&&(q.t!=="k"||(SR&&!WV&&!st.sesYok)));
 function next(){stopAll();
   const P=pool();let c=queue.find(x=>x.due<=since);
   if(c){queue=queue.filter(x=>x!==c);c=c.q;}
@@ -271,7 +272,7 @@ function bindMic(q){
     let son=[];dinliyor=true;$("#mic").classList.add("on");$("#durum").textContent="Dinliyorum…";
     rec.onresult=e=>{const r=e.results[e.results.length-1];son=[...r].map(a=>a.transcript);$("#durum").innerHTML=`<span class="duy">${esc(son[0])}</span>`;};
     rec.onerror=e=>{dinliyor=false;$("#mic").classList.remove("on");
-      if(e.error==="not-allowed"||e.error==="service-not-allowed")$("#durum").innerHTML="Mikrofon izni yok. Adres çubuğundaki kilit simgesinden mikrofona izin verin ya da sayfayı Chrome'da açın.";
+      if(e.error==="not-allowed"||e.error==="service-not-allowed")$("#durum").innerHTML=WV?`Uygulamanın içinde mikrofon kullanılamıyor. Bu soruyu geçebilir ya da sayfayı Chrome'da açabilirsiniz. <a class="btn" href="${DISARI()}" style="display:inline-block;text-decoration:none;text-align:center">Chrome'da aç</a>`:"Mikrofon izni yok. Adres çubuğundaki kilit simgesinden mikrofona izin verin ya da sayfayı Chrome'da açın.";
       else $("#durum").textContent=e.error==="no-speech"?"Ses duyulmadı, tekrar deneyin.":"Bir sorun oldu, tekrar deneyin.";};
     rec.onend=()=>{dinliyor=false;$("#mic").classList.remove("on");if(son.length)sesliDegerlendir(q,son);};
     try{rec.start();}catch(err){dinliyor=false;$("#mic").classList.remove("on");}};
@@ -330,7 +331,7 @@ function askWho(){const w=WHO.get()||{ad:"",no:""};const o=document.createElemen
 function showWho(){const w=WHO.get();let k=$("#kim");if(!k){k=document.createElement("div");k.id="kim";k.className="note";document.querySelector(".wrap").appendChild(k);}
   k.innerHTML=w?`Öğrenci: <b></b> · <a href="#" id="kimD">değiştir</a> · İlerlemeniz öğretmeninizle paylaşılır.`:"";
   if(w){k.querySelector("b").textContent=w.ad+" ("+w.no+")";$("#kimD").onclick=e=>{e.preventDefault();askWho();};}}
-$("#srNot").textContent=SR?"Sesli cevap soruları için mikrofon izni gerekir. Mikrofon çalışmazsa “Bu soruyu geç” düğmesiyle geçebilirsiniz.":"Bu tarayıcı sesli cevabı desteklemediği için sesli cevap soruları gösterilmiyor. Chrome, Edge ya da Android telefonla açarsanız bu sorular da gelir.";
+$("#srNot").innerHTML=WV?`Uygulamanın içinde mikrofon kullanılamadığı için sesli cevap soruları burada gösterilmiyor. Sesli cevap için sayfayı Chrome'da açın. <a class="btn" href="${DISARI()}" style="display:inline-block;text-decoration:none;text-align:center">Chrome'da aç</a>`:SR?"Sesli cevap soruları için mikrofon izni gerekir. Mikrofon çalışmazsa “Bu soruyu geç” düğmesiyle geçebilirsiniz.":"Bu tarayıcı sesli cevabı desteklemediği için sesli cevap soruları gösterilmiyor. Chrome, Edge ya da Android telefonla açarsanız bu sorular da gelir.";
 showWho();if(!WHO.get())askWho();
 next();
 </script></body></html>

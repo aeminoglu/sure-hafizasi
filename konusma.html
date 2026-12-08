@@ -106,6 +106,7 @@ function cal(t,sonra){if(aud){aud.onended=aud.onerror=null;aud.pause();}sesCaliy
   const bit=()=>{sesCaliyor=false;aud.onended=aud.onerror=null;sonra?sonra():dinleSonra(400);};
   aud.onended=bit;aud.onerror=bit;aud.play().catch(bit);}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const WV=/; wv\)/.test(navigator.userAgent);const DISARI=()=>location.href.replace(/^https:/,"http:");
 if(!SR)$("#destek").hidden=false;
 let i=0,puan=0,rec=null,dinliyor=false,deneme=0,acik=false,bekle=null,cevaplandi=false;
 function micGoster(){const m=$("#mic");if(!m)return;m.classList.toggle("on",dinliyor);m.classList.toggle("kapali",!acik);m.textContent=acik?"🎤":"⏸";m.setAttribute("aria-label",acik?"Mikrofonu kapat":"Mikrofonu aç");}
@@ -114,9 +115,9 @@ function dinleSonra(ms){clearTimeout(bekle);bekle=setTimeout(dinle,ms);}
 function giris(){
   $("#ilerle").textContent="";
   $("#q").innerHTML=`<p class="prompt" style="font-family:var(--f-disp);font-size:1.3rem;margin:0 0 6px">Sesli cevap denemesi</p>
-   <p>Başla düğmesine bir kez basın. Sonra sorular kendiliğinden okunur ve mikrofon açık kalır, düğmeye basmadan cevabınızı söyleyebilirsiniz.</p>
-   <button class="btn" id="basla"${SR?"":" disabled"}>Başla</button>`;
-  $("#basla").onclick=()=>{acik=true;soru();};}
+   ${WV?"":`<p>Başla düğmesine bir kez basın. Sonra sorular kendiliğinden okunur ve mikrofon açık kalır, düğmeye basmadan cevabınızı söyleyebilirsiniz.</p>`}
+   ${WV?`<p class="warn">Uygulamanın içinde mikrofon kullanılamıyor. Sesli cevap için bu sayfayı Chrome'da açın.</p><a class="btn" href="${DISARI()}" style="display:inline-block;text-decoration:none;text-align:center">Chrome'da aç</a>`:`<button class="btn" id="basla"${SR?"":" disabled"}>Başla</button>`}`;
+  if($("#basla"))$("#basla").onclick=()=>{acik=true;soru();};}
 function soru(){
   const q=Q[i];deneme=0;cevaplandi=false;
   $("#ilerle").textContent=`Soru ${i+1} / ${Q.length} · doğru: ${puan}`;
@@ -135,7 +136,7 @@ function dinle(){
   let son=[];dinliyor=true;micGoster();$("#durum").textContent="Dinliyorum… cevabınızı söyleyin";
   rec.onresult=e=>{const r=e.results[e.results.length-1];son=[...r].map(a=>a.transcript);$("#durum").innerHTML=`<span class="duy">${esc(son[0])}</span>`;};
   rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){acik=false;dinliyor=false;micGoster();
-      $("#durum").textContent="Mikrofon izni verilmedi. Adres çubuğundaki kilit simgesinden mikrofona izin verin, sonra mikrofon düğmesine basın.";}};
+      $("#durum").innerHTML=WV?`Uygulamanın içinde mikrofon kullanılamıyor. <a class="btn" href="${DISARI()}" style="display:inline-block;text-decoration:none;text-align:center">Chrome'da aç</a>`:"Mikrofon izni verilmedi. Adres çubuğundaki kilit simgesinden mikrofona izin verin, sonra mikrofon düğmesine basın.";}};
   rec.onend=()=>{dinliyor=false;rec=null;micGoster();
     if(son.length)degerlendir(son);
     else if(acik){$("#durum").textContent="Dinliyorum… cevabınızı söyleyin";dinleSonra(250);}};
