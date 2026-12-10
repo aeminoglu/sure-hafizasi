@@ -1,5 +1,5 @@
 /* Çevrimdışı çalışma: uygulama dosyaları ilk açılışta önbelleğe alınır, sonra internetsiz açılır. */
-const CACHE="sure-hafizasi-v50";
+const CACHE="sure-hafizasi-v51";
 const FILES=["./","index.html","kelime.html","irab.html","belagat.html","tahrir-belagat.html","dilbilgisi.html","bahs.html","menhec.html","yds.html","mukaleme.html","masa.html","kisa-sureler.html","kisa-sureler.webmanifest","icons/kisa-192.png","icons/kisa-512.png","masa.webmanifest","icons/masa-192.png","icons/masa-512.png","evrad.html","fonts.css","manifest.webmanifest","icons/icon-48.png","icons/icon-72.png","icons/icon-96.png","icons/icon-144.png","icons/icon-192.png","icons/icon-256.png","icons/icon-384.png","icons/icon-512.png","icons/maskable-512.png",
 "fonts/amiri-arabic-400-normal.woff2","fonts/amiri-arabic-700-normal.woff2",
 "fonts/figtree-latin-400-normal.woff2","fonts/figtree-latin-500-normal.woff2","fonts/figtree-latin-600-normal.woff2",

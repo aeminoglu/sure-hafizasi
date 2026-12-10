@@ -165,7 +165,8 @@ nav.tabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--
 .kmrow{grid-template-columns:minmax(0,170px) 1fr 62px;font-size:.8rem;line-height:1.25}
 .prog .kpis{grid-template-columns:repeat(4,1fr)}
 @media (max-width:520px){.prog .kpis{grid-template-columns:repeat(2,1fr)}.kkar{font-size:2rem}.kmrow{grid-template-columns:110px 1fr 58px}}
-.ydsq{background:var(--paper);border-radius:12px;padding:12px 14px;text-align:start;line-height:1.6;margin-bottom:10px}.ydsq .ar{font-family:var(--f-ar);font-size:1.28rem;line-height:1.95;text-align:right}.ydsq .sp{height:8px}.ydsq>div:last-child{font-weight:700}.wrow .ydsq{margin:0 0 6px;font-size:.95rem}.filter select{flex:1 1 140px}select{max-width:100%}.mrow span[dir=rtl]{font-family:var(--f-ar);font-size:1.05rem}.kind[dir=rtl]{font-family:var(--f-ar);font-size:1rem;letter-spacing:0;text-transform:none}.sh[dir=rtl]{font-family:var(--f-ar);font-size:1.15rem}</style></head><body>
+.ydsq{background:var(--paper);border-radius:12px;padding:12px 14px;text-align:start;line-height:1.6;margin-bottom:10px}.ydsq .ar{font-family:var(--f-ar);font-size:1.28rem;line-height:1.95;text-align:right}.ydsq .sp{height:8px}.ydsq>div:last-child{font-weight:700}.wrow .ydsq{margin:0 0 6px;font-size:.95rem}.filter select{flex:1 1 140px}select{max-width:100%}.mrow span[dir=rtl]{font-family:var(--f-ar);font-size:1.05rem}.kind[dir=rtl]{font-family:var(--f-ar);font-size:1rem;letter-spacing:0;text-transform:none}.sh[dir=rtl]{font-family:var(--f-ar);font-size:1.15rem}.ydsq .dolu{color:var(--ok);font-weight:700}
+</style></head><body>
 <div class="wrap">
   <header>
     <h1>YDS Arapça<span>اختبار الكفاءة اللغوية</span></h1>
@@ -244,7 +245,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 const $=s=>document.querySelector(s);
-const ydsHead=d=>`<div class="ydsq">${d.split("\n").map(l=>l.trim()?`<div dir="auto"${/[\u0600-\u06FF]/.test(l)?' class="ar"':""}>${esc(l)}</div>`:`<div class="sp"></div>`).join("")}</div>`;
+const ydsHead=d=>`<div class="ydsq">${d.split("\n").map(l=>l.trim()?`<div dir="auto"${/[\u0600-\u06FF]/.test(l)?' class="ar"':""}>${esc(l).replace(/\u2063/g,'<b class="dolu">').replace(/\u2064/g,"</b>")}</div>`:`<div class="sp"></div>`).join("")}</div>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const R=Math.random;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -257,14 +258,26 @@ const fillRange=()=>{$("#range").innerHTML=`<option value="0">Bütün bölümler
 let mode=st.mode||"mix",range=+st.range||0,lvl=+st.lvl||1,cur=null,answered=false;
 const poolS=()=>[], poolT=()=>D.T.filter(t=>t.v===lvl&&(!range||t.k===range));
 function pickW(arr,m,idf){const w=arr.map(x=>1+3*(st.miss[key(m,idf(x))]||0)+(st.ok[key(m,idf(x))]?0:1.5));let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i];}return arr[arr.length-1];}
-function build(){const t0=pickW(poolT(),"tanim",tid);const q=BEL.tanim(t0,R);q.m="tanim";q.id=tid(t0);return q;}
+// Paragrafta boşluk doldurma: aynı paragrafın boşlukları sırayla (1→5) sorulur, cevaplananlar paragrafta doldurulmuş görünür
+let seri=[];
+// hepsi=false: yalnız önceki boşluklar doldurulur (sıralı çözüm); true: sorulan dışındaki bütün boşluklar (tek tek gelen sorular)
+function doldur(t0,hepsi){const p=parg(t0);if(!p)return t0;const n=bno(t0),kar=D.T.filter(x=>parg(x)===p);let d=t0.d;
+  kar.forEach(x=>{const j=bno(x);if(j&&j!==n&&(hepsi||j<n))d=d.replace("("+j+") -----","("+j+") \u2063"+x.t+"\u2064");});
+  return {...t0,d,_bos:n,_top:kar.length};}
+const parg=t=>/\(\d\)\s*-----/.test(t.d)?t.d.split("\n\n")[0]:null;
+const bno=t=>+((t.d.match(/\((\d)\) numaralı/)||[])[1]||0);
+function build(){let t0;const pl=poolT();
+  if(seri.length&&pl.includes(seri[0]))t0=seri.shift();
+  else{seri=[];t0=pickW(pl,"tanim",tid);const p=parg(t0);
+    if(p){const kar=D.T.filter(x=>parg(x)===p).sort((a,b)=>bno(a)-bno(b));if(kar.length>1){t0=kar[0];seri=kar.slice(1);}}}
+  const q=BEL.tanim(doldur(t0,false),R);q.m="tanim";q.id=tid(t0);return q;}
 const src=s=>s.s&&/^\d+$/.test(s.s)?` <span class="ref">(s. ${s.s})</span>`:"";
 function renderQuiz(){
   cur=build();answered=false;const q=cur;
   let head="";
   if(q.kind==="tani")head=`<div class="ayah sent2">${q.ar}</div><div class="ref">${esc(q.tr)}</div>`;
   if(q.kind==="tanim")head=ydsHead(q.def);
-  $("#quiz").innerHTML=`<div class="kind">${esc(LV[q.item.v]+" · "+KN[q.item.k])}</div>${head}
+  $("#quiz").innerHTML=`<div class="kind">${esc(LV[q.item.v]+" · "+KN[q.item.k]+(q.item._bos?" · boşluk "+q.item._bos+"/"+q.item._top:""))}</div>${head}
    <div class="opts${q.kind==="hangi"||q.opts.some(o=>o.ar&&o.t.length>22||o.t.length>40)?" col1":""}">${q.opts.map((o,i)=>`<button class="opt ${o.ar?"aropt":"mean"}" id="o${i}" data-i="${i}">${o.ar?`<span dir="rtl">${o.t}</span>`:esc(o.t)}</button>`).join("")}</div><div id="fb"></div>`;
   $("#quiz").querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(+b.dataset.i)));
   renderStats();
@@ -411,7 +424,7 @@ function gunluk5(){const sv=st.tespit?st.tespit.oneri:lvl;const ag=t=>{const o=p
   const havuz=D.T.filter(t=>Math.abs(t.v-sv)<=1),sec=[];
   while(sec.length<5&&sec.length<havuz.length){const w=havuz.map(t=>sec.includes(t)?0:ag(t));let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<havuz.length;i++){r-=w[i];if(r<=0&&w[i]>0){sec.push(havuz[i]);break;}}}
   let i=0,d=0;
-  const sor=()=>{if(i>=sec.length)return son();const t=sec[i],q=BEL.tanim(t,R);
+  const sor=()=>{if(i>=sec.length)return son();const t=sec[i],q=BEL.tanim(doldur(t,true),R);
     $("#haritaView").innerHTML=`<div class="card"><div class="kind">Bugünün 5 sorusu · ${i+1}/5 · ${esc(LV[t.v]+" · "+KN[t.k])}</div>${ydsHead(q.def)}<div class="opts${q.opts.some(o=>o.ar&&o.t.length>22||o.t.length>40)?" col1":""}">${q.opts.map((o,j)=>`<button class="opt ${o.ar?"aropt":"mean"}" data-j="${j}">${o.ar?`<span dir="rtl">${o.t}</span>`:esc(o.t)}</button>`).join("")}</div><div id="gfb"></div></div>`;
     $("#haritaView").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=q.opts[j].ok;
       $("#haritaView").querySelectorAll(".opt").forEach((x,m)=>{x.disabled=true;if(q.opts[m].ok)x.classList.add("right");else if(m===j)x.classList.add("wrong");});
@@ -435,7 +448,7 @@ function setMode(m){mode=m;document.querySelectorAll("#tabs button").forEach(x=>
 // Seviye tespit: her seviyeden 5 soru; bir seviyede en az 3 doğru yapan bir üst seviyeye geçer
 function tespitBasla(){const Q=D.T.filter(t=>t.p).sort((a,b)=>a.v-b.v||a.k-b.k);let i=0;const cev=[];
   const giris=()=>{$("#tespitView").innerHTML=`<p class="prompt">Seviye tespit sınavı</p><div class="note" style="margin-bottom:12px">${Q.length} soru, kolaydan zora. Her soruda bildiğiniz şıkkı seçin; bilmiyorsanız "Bilmiyorum"a basın. Sonunda hangi seviyeden başlamanız gerektiği gösterilir.</div>${st.tespit?`<div class="note">Önceki sonucunuz: <b>${esc(LV[st.tespit.oneri])}</b></div>`:""}<button class="next" id="tBas" style="width:100%">Başla</button>`;$("#tBas").onclick=soru;};
-  const soru=()=>{if(i>=Q.length)return sonuc();const t=Q[i],q=BEL.tanim(t,R);
+  const soru=()=>{if(i>=Q.length)return sonuc();const t=Q[i],q=BEL.tanim(doldur(t,true),R);
     $("#tespitView").innerHTML=`<div class="kind">Soru ${i+1} / ${Q.length} · ${esc(KN[t.k])}</div>${ydsHead(q.def)}<div class="opts${q.opts.some(o=>o.ar&&o.t.length>22||o.t.length>40)?" col1":""}">${q.opts.map((o,j)=>`<button class="opt ${o.ar?"aropt":"mean"}" data-j="${j}">${o.ar?`<span dir="rtl">${esc(o.t)}</span>`:esc(o.t)}</button>`).join("")}</div><div class="nextbar"><button class="btn" id="tBil">Bilmiyorum</button></div>`;
     $("#tespitView").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{cev.push(q.opts[+b.dataset.j].ok?1:0);i++;soru();window.scrollTo({top:0});});
     $("#tBil").onclick=()=>{cev.push(0);i++;soru();window.scrollTo({top:0});};};
