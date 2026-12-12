@@ -54,6 +54,7 @@ select,.search{min-height:44px;font:500 1rem var(--f-ui);color:var(--ink);backgr
 .chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;font-size:.88rem}
 .ex{font-family:var(--f-ar);font-size:1.08rem;line-height:1.6;text-align:left;background:var(--paper);border-radius:12px;padding:8px 12px;margin:0}
 .ex mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px}
+.extr{display:block;font-family:var(--f-ui);font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .exl{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:-6px}
 .actions{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -159,12 +160,13 @@ function stats(){
 function logDay(ok){const d=today();const r=st.log[d]||[0,0];r[ok?0:1]++;st.log[d]=r;}
 
 /* ---------- Kelime kartı ayrıntısı ---------- */
+const IRR={be:"am is are was were been being",have:"has had having",do:"does did done doing",say:"said says",go:"went gone goes",get:"got gotten",make:"made",know:"knew known",think:"thought",take:"took taken",see:"saw seen",come:"came",give:"gave given",find:"found",tell:"told",become:"became",leave:"left",feel:"felt",bring:"brought",begin:"began begun",keep:"kept",hold:"held",write:"wrote written",stand:"stood",hear:"heard",let:"lets",mean:"meant",set:"sets",meet:"met",run:"ran",pay:"paid",sit:"sat",speak:"spoke spoken",lie:"lay lain lying",lead:"led",read:"reads",grow:"grew grown",lose:"lost",fall:"fell fallen",send:"sent",build:"built",understand:"understood",draw:"drew drawn",break:"broke broken",spend:"spent",cut:"cuts",rise:"rose risen",drive:"drove driven",buy:"bought",wear:"wore worn",choose:"chose chosen",win:"won",lay:"laid",wake:"woke woken",eat:"ate eaten",teach:"taught",catch:"caught",fight:"fought",throw:"threw thrown",sell:"sold",forget:"forgot forgotten",fly:"flew flown",sleep:"slept",hide:"hid hidden",shoot:"shot",hang:"hung",steal:"stole stolen",swim:"swam",ride:"rode ridden",shake:"shook shaken",freeze:"froze frozen",strike:"struck",bear:"bore born borne",seek:"sought",tear:"tore torn",bite:"bit bitten",dig:"dug",feed:"fed",forgive:"forgave forgiven",light:"lit",sink:"sank sunk",slide:"slid",spread:"spreads",stick:"stuck",swing:"swung",bind:"bound",child:"children",man:"men",woman:"women",person:"people",tooth:"teeth",foot:"feet",good:"better best",bad:"worse worst",well:"better best",far:"further farther"};
 function hl(ex,w){
-  const k=w.k.toLowerCase(),L=k.length>4?k.replace(/(e|y)$/,""):k;
+  const k=w.k.toLowerCase(),L=k.length>4?k.replace(/(e|y)$/,""):k,irr=new Set((IRR[k]||"").split(" "));
   return ex.split(/(\s+)/).map(tok=>{
     if(/^\s+$/.test(tok))return tok;
     const n=tok.toLowerCase().replace(/[^a-z\-]/g,"");
-    const hit=n===k||(L.length>2&&n.startsWith(L)&&n.length<=L.length+4);
+    const hit=n===k||irr.has(n)||(L.length>2&&n.startsWith(L)&&n.length<=L.length+4);
     return hit?`<mark>${esc(tok)}</mark>`:esc(tok);
   }).join("");
 }
@@ -173,7 +175,7 @@ function detail(i,withWord){
   return `${withWord?`<div class="big">${esc(w.k)}</div>`:""}
   <div class="mean">${esc(w.a)}</div>
   <div class="info"><div><small>Tür</small><b>${esc(w.t)}</b></div>${w.f.length?`<div><small>Kelime ailesi</small><b>${w.f.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</b></div>`:""}${w.s.length?`<div><small>Eş anlamlılar</small><b>${w.s.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</b></div>`:""}</div>
-  ${w.e?`<div class="exl">Metinden örnek</div><p class="ex">${hl(w.e,w)}</p>`:""}`;
+  ${w.e?`<div class="exl">Örnek cümle</div><p class="ex">${hl(w.e,w)}${w.x?`<span class="extr">${esc(w.x)}</span>`:""}</p>`:""}`;
 }
 const canSay="speechSynthesis" in window;
 function say(t){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
@@ -378,7 +380,7 @@ function ilerleme(){
   <div class="note">Son 7 gün: ${wk[0]} doğru, ${wk[1]} yanlış cevap · Yanlışlarım: ${Object.keys(st.w).length} kelime · en uzun seri: ${st.best}</div></div>
   <div class="card"><h3>Günlük yeni kelime</h3><div class="btns">${[10,20,30,50].map(n=>`<button class="btn" data-np="${n}" aria-pressed="${st.newPer===n}">${n}</button>`).join("")}</div>
   <div class="note" style="text-align:left">Kelimeler sıklık sırasıyla gelir. Bildiğiniz kelime 1, 3, 7, 16, 35 ve 90 gün sonra yeniden sorulur, bilmediğiniz kelime aynı gün tekrar gelir.</div></div>
-  <div class="card"><h3>Kaynak</h3><div class="note" style="text-align:left">Kelimeler ${esc(SRC)} içinden sözlük biçimine indirgenip sıklığa göre sıralandı. Akademik metinlerde sık geçen kelimelere ağırlık verildi. Anlamlar ve eş anlamlılar elle yazıldı.</div>
+  <div class="card"><h3>Kaynak</h3><div class="note" style="text-align:left">Kelimeler ${esc(SRC)} içinden sözlük biçimine indirgenip sıklığa göre sıralandı. Akademik metinlerde sık geçen kelimelere ağırlık verildi. Anlamlar, eş anlamlılar, örnek cümleler ve çevirileri elle yazıldı.</div>
   <div class="btns"><button class="btn danger" id="reset">${resetArm?"Emin misiniz? Bütün ilerleme silinecek":"İlerlemeyi sıfırla"}</button></div></div>`;
   main.querySelectorAll("[data-np]").forEach(b=>b.onclick=()=>{st.newPer=+b.dataset.np;save();queue=[];ilerleme();});
   $("#reset").onclick=()=>{if(!resetArm){resetArm=true;ilerleme();return;}resetArm=false;st.c={};st.log={};st.nd={d:0,n:0};st.q={};st.w={};st.best=0;S=null;save();queue=[];stats();ilerleme();};
@@ -403,7 +405,7 @@ document.addEventListener("keydown",e=>{
 let SRC="İngilizce haber ve akademik metin derlemleri";
 fetch("ingilizce-kelime-veri.json").then(r=>r.json()).then(d=>{
   TUR=d.turler;SRC=d.kaynak||SRC;
-  W=d.k.map(x=>({k:x[0],t:TUR[x[1]],f:x[2]?x[2].split(","):[],s:x[3]?x[3].split(","):[],a:x[4],e:x[5],n:x[0].toLowerCase()}));
+  W=d.k.map(x=>({k:x[0],t:TUR[x[1]],f:x[2]?x[2].split(","):[],s:x[3]?x[3].split(","):[],a:x[4],e:x[5],x:x[6]||"",n:x[0].toLowerCase()}));
   stats();show("calis");
 }).catch(()=>{main.innerHTML=`<div class="card note">Kelime listesi yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</div>`;});
 
