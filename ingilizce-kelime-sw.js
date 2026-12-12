@@ -1,5 +1,5 @@
 /* İngilizce 10.000 Kelime: yalnız kendi sayfasını ve verisini önbelleğe alır (kapsam: ingilizce-kelime*). */
-const CACHE="ingilizce-kelime-v1";
+const CACHE="ingilizce-kelime-v2";
 const FILES=["ingilizce-kelime.html","ingilizce-kelime-veri.json","ingilizce-kelime.webmanifest","fonts.css","icons/ingilizce-192.png","icons/ingilizce-512.png",
 
 "fonts/figtree-latin-400-normal.woff2","fonts/figtree-latin-500-normal.woff2","fonts/figtree-latin-600-normal.woff2",
