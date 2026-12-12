@@ -355,7 +355,7 @@ function soru(keep){
     main.innerHTML=scorebar()+`<div class="card done"><b>✓</b><div>${S.mode==="wrong"?"Bu seçimde yanlış yaptığınız kelime kalmadı.":"Bu seçimde sorulacak kelime kalmadı."}</div></div>`;
     bindBar();setActions(`<button class="act" style="background:var(--muted)" id="fin">Oturumu bitir</button>`);$("#fin").onclick=finish;return;}
   S.cur=i;S.locked=false;const w=W[i];let qt=qtOf(i),B=qt==="bosluk"?bInfo(i):null,o;
-  if(B){o=options(i,j=>okInfl(W[j].k,B.t)&&j!==i);if(o.length<5){qt=W[i].e?"cumle":"kelime";B=null;}}
+  if(B){o=options(i,j=>okInfl(W[j].k,B.t)&&j!==i&&!W[j].lx.some(x=>W[i].lx.includes(x)));if(o.length<5){qt=W[i].e?"cumle":"kelime";B=null;}}
   if(!B)o=options(i);
   const ar=qt==="bosluk"?false:qt!=="kelime"||st.dir==="ar";
   S.qt=qt;S.syn=qt==="es"?w.s[Math.random()*Math.min(2,w.s.length)|0]:"";
@@ -520,7 +520,7 @@ document.addEventListener("keydown",e=>{
 let SRC="İngilizce haber ve akademik metin derlemleri";
 fetch("ingilizce-kelime-veri.json").then(r=>r.json()).then(d=>{
   TUR=d.turler;SRC=d.kaynak||SRC;
-  W=d.k.map(x=>({k:x[0],t:TUR[x[1]],f:x[2]?x[2].split(","):[],s:x[3]?x[3].split(","):[],a:x[4],e:x[5],x:x[6]||"",n:x[0].toLowerCase()}));
+  W=d.k.map(x=>({k:x[0],t:TUR[x[1]],f:x[2]?x[2].split(","):[],s:x[3]?x[3].split(","):[],a:x[4],e:x[5],x:x[6]||"",lx:x[7]?x[7].split("."):[],n:x[0].toLowerCase()}));
   stats();show("calis");
 }).catch(()=>{main.innerHTML=`<div class="card note">Kelime listesi yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</div>`;});
 
