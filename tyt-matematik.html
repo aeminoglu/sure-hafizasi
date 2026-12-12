@@ -139,9 +139,17 @@ sup{font-size:.7em;line-height:0}
 .ozet p{margin:0 0 8px;font-size:.93rem;line-height:1.6}.ozet p:last-child{margin:0}
 .row.k .rar,.exr .rar{font-family:var(--f-ui);font-size:.9rem;color:var(--muted);font-weight:500}
 #tsel{font-size:.95rem}
+.dprog{display:flex;gap:4px}.dprog span{flex:1;height:5px;border-radius:3px;background:var(--line)}.dprog span.on{background:var(--lapis)}
+.dtitle{font-family:var(--f-disp);font-size:1.3rem;font-weight:700;margin:2px 0 0;line-height:1.3}
+.dbody{font-size:1.04rem;line-height:1.75}.dbody ol{padding-left:22px;margin:6px 0}.dbody p{margin:0 0 8px}
+.dex{background:var(--paper);border-left:3px solid var(--lapis);border-radius:8px;padding:8px 12px;margin:10px 0;line-height:1.75}
+.dtip{background:var(--gold-soft);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.95rem;line-height:1.6}
+.dtip::before{content:"💡 "}
+.dq{font-weight:600}.dexp{margin-top:4px}
+.xbtn{align-self:flex-end;border:0;background:none;color:var(--muted);font:500 .85rem var(--f-ui);cursor:pointer;padding:4px 0;min-height:32px}
 </style></head><body>
 <div class="wrap">
-  <header><h1>TYT Matematik<span>Soru · Özet · Deneme</span></h1><div class="stats" id="stats"></div></header>
+  <header><h1>TYT Matematik<span>Ders · Soru · Deneme</span></h1><div class="stats" id="stats"></div></header>
   <nav class="tabs" aria-label="Bölümler">
     <button data-tab="konu" aria-pressed="true">Konular</button>
     <button data-tab="soru" aria-pressed="false">Soru</button>
@@ -153,10 +161,11 @@ sup{font-size:.7em;line-height:0}
 <div class="actions" id="actions" hidden><div class="in" id="actin"></div></div>
 <script src="tyt-sorular.js"></script>
 <script src="tyt-ozet.js"></script>
+<script src="tyt-ders.js"></script>
 <script>
 "use strict";
 const KEY="tytMat1";
-let st={t:{},w:[],ex:[],log:{},goal:20,best:0,sel:"",exN:20,voice:""};
+let st={t:{},w:[],ex:[],log:{},goal:20,best:0,sel:"",exN:20,d:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -186,12 +195,35 @@ function steps(q){return `<div class="sol"><div class="exl">Çözüm</div><ol>${
 /* ---------- Konular ---------- */
 let kOpen="";
 function konu(){
+  if(L)return ders();
   main.innerHTML=TYT.K.map(([g,ts])=>`<div class="card"><h3>${g}</h3><div class="list">${ts.map(([id,nm])=>{const p=pct(id),t=st.t[id];
-    return `<div class="row k${kOpen===id?" open":""}" data-k="${id}"><span class="no">${p===null?"–":"%"+p}</span><span class="mn">${esc(nm)}<small>${t?`${t[0]+t[1]} soru çözüldü`:"henüz soru çözülmedi"}</small></span><span class="rar">${kOpen===id?"▴":"▾"}</span>
-    ${kOpen===id?`<div class="rowx"><div class="ozet">${OZET[id]||""}</div><div class="btns"><button class="btn" data-go="${id}" aria-pressed="true">Bu konudan soru çöz</button></div></div>`:""}</div>`;}).join("")}</div></div>`).join("");
-  main.querySelectorAll("[data-k]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-go]"))return;const id=r.dataset.k;kOpen=kOpen===id?"":id;konu();const el=main.querySelector(`[data-k="${id}"]`);if(el&&kOpen)el.scrollIntoView({block:"nearest"});});
+    return `<div class="row k${kOpen===id?" open":""}" data-k="${id}"><span class="no">${p===null?"–":"%"+p}</span><span class="mn">${esc(nm)}<small>${st.d[id]?"✓ ders bitti · ":""}${t?`${t[0]+t[1]} soru çözüldü`:"henüz soru çözülmedi"}</small></span><span class="rar">${kOpen===id?"▴":"▾"}</span>
+    ${kOpen===id?`<div class="rowx"><div class="ozet">${OZET[id]||""}</div><div class="btns"><button class="btn" data-ders="${id}" aria-pressed="true">${st.d[id]?"Dersi yeniden aç":"Dersi başlat"}</button><button class="btn" data-go="${id}">Bu konudan soru çöz</button></div></div>`:""}</div>`;}).join("")}</div></div>`).join("");
+  main.querySelectorAll("[data-k]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-go],[data-ders]"))return;const id=r.dataset.k;kOpen=kOpen===id?"":id;konu();const el=main.querySelector(`[data-k="${id}"]`);if(el&&kOpen)el.scrollIntoView({block:"nearest"});});
   main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{st.sel=b.dataset.go;save();S=null;show("soru");});
+  main.querySelectorAll("[data-ders]").forEach(b=>b.onclick=()=>openDers(b.dataset.ders));
   setActions("");
+}
+/* ---------- Ders (adım adım anlatım) ---------- */
+let L=null;
+function openDers(id){L={id,k:0,a:{}};tab="konu";document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab==="konu"));ders();window.scrollTo(0,0);}
+function ders(){
+  const C=DERS[L.id],c=C[L.k],n=C.length,last=L.k===n-1;
+  let body;
+  if(c[0]==="q"){const a=L.a[L.k];
+    body=`<div class="dtitle">Kendin dene</div><div class="dbody"><p class="dq">${c[1]}</p></div>
+    <div class="opts five">${c[2].map((o,j)=>`<button class="opt m${a==null?"":j===c[3]?" right":j===a?" wrong":""}" data-dq="${j}" ${a==null?"":"disabled"}><span class="kb">${L5[j]}</span><span class="ov">${o}</span></button>`).join("")}</div>
+    ${a==null?"":`<div class="${a===c[3]?"okmsg":"badmsg"}">${a===c[3]?"Doğru!":"Olmadı, doğrusu yeşil olan."}</div><div class="dex dexp">${c[4]}</div>`}`;}
+  else body=`<div class="dtitle">${c[1]}</div><div class="dbody">${c[2]}</div>`;
+  main.innerHTML=`<div class="card"><div class="meta"><span class="pill g">${esc(TYT.name[L.id])}</span><span class="pill">${L.k+1} / ${n}</span></div>
+  <div class="dprog">${C.map((_,j)=>`<span class="${j<=L.k?"on":""}"></span>`).join("")}</div>${body}
+  <button class="xbtn" id="dx">Dersi kapat ✕</button></div>`;
+  main.querySelectorAll("[data-dq]").forEach(b=>b.onclick=()=>{L.a[L.k]=+b.dataset.dq;ders();});
+  $("#dx").onclick=()=>{kOpen=L.id;L=null;konu();};
+  const needAns=c[0]==="q"&&L.a[L.k]==null;
+  setActions(`<button class="act" style="background:var(--muted)" id="dp" ${L.k?"":"disabled"}>Geri</button><button class="act${last?" ok":""}" id="dn">${last?"Bitir, soru çöz":needAns?"Geç":"İleri"}</button>`,"two");
+  $("#dp").onclick=()=>{L.k--;ders();window.scrollTo(0,0);};
+  $("#dn").onclick=()=>{if(last){st.d[L.id]=1;st.sel=L.id;save();L=null;S=null;show("soru");return;}L.k++;ders();window.scrollTo(0,0);};
 }
 
 /* ---------- Soru ---------- */
@@ -228,7 +260,8 @@ function answer(k){
   else{S.bad++;S.streak=0;addW(q.id,q.seed);}
   rec(q.id,ok);save();stats();
   $("#fb").innerHTML=ok?`<div class="okmsg">Doğru${S.streak>=5&&S.streak%5===0?` · ${S.streak} soruluk seri!`:""}</div><button class="say" id="showsol">Çözümü göster</button><div id="solb"></div>`
-    :`<div class="badmsg">${k<0?"Doğru cevap yeşille gösterildi.":"Yanlış."} Bu soru Yanlışlarım listesine eklendi.</div>${steps(q)}`;
+    :`<div class="badmsg">${k<0?"Doğru cevap yeşille gösterildi.":"Yanlış."} Bu soru Yanlışlarım listesine eklendi.</div>${steps(q)}${DERS[q.id]?`<button class="say" id="opd">📘 Bu konunun basit anlatımını aç</button>`:""}`;
+  const od=$("#opd");if(od)od.onclick=()=>openDers(q.id);
   const sb=$("#showsol");if(sb)sb.onclick=()=>{sb.remove();$("#solb").innerHTML=steps(q);};
   setActions(`<button class="act" id="nx">Sonraki soru</button>`);$("#nx").onclick=()=>{soru();window.scrollTo(0,0);};
 }
@@ -326,7 +359,7 @@ function ilerleme(){
   $("#bkdown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,t:Date.now(),st})],{type:"application/json"}));a.download="tyt-matematik-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("#bkmsg").textContent="Yedek dosyası indirildi.";};
   $("#bkup").onclick=()=>$("#bkfile").click();
   $("#bkfile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{merge(JSON.parse(t));save();stats();ilerleme();$("#bkmsg").textContent="Yedek yüklendi.";}).catch(()=>{$("#bkmsg").textContent="Bu dosya okunamadı. Bu uygulamadan indirilmiş bir yedek seçin.";});};
-  $("#reset").onclick=()=>{if(!resetArm){resetArm=true;ilerleme();return;}resetArm=false;st.t={};st.w=[];st.ex=[];st.log={};st.best=0;S=null;E=null;save();stats();ilerleme();};
+  $("#reset").onclick=()=>{if(!resetArm){resetArm=true;ilerleme();return;}resetArm=false;st.t={};st.w=[];st.ex=[];st.log={};st.best=0;st.d={};S=null;E=null;save();stats();ilerleme();};
   setActions("");
 }
 function merge(o){
@@ -345,6 +378,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dat
 document.addEventListener("keydown",e=>{
   if(e.target.matches("input,select"))return;const k=e.key.toUpperCase(),i="ABCDE12345".indexOf(k)%5;
   if(tab==="soru"&&S){if(!S.locked&&i>=0&&"ABCDE12345".includes(k)){const b=main.querySelectorAll(".opt")[i];if(b)b.click();}else if(S.locked&&(e.key==="Enter"||e.key===" ")){e.preventDefault();$("#nx").click();}}
+  else if(tab==="konu"&&L){if(e.key==="ArrowRight"){const b=$("#dn");if(b)b.click();}else if(e.key==="ArrowLeft"){const b=$("#dp");if(b&&!b.disabled)b.click();}}
   else if(tab==="deneme"&&E&&!E.done){if(i>=0&&"ABCDE12345".includes(k)){const b=main.querySelectorAll(".opt")[i];if(b)b.click();}else if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();exGo(1);}else if(e.key==="ArrowLeft")exGo(-1);}
 });
 stats();show("konu");

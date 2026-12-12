@@ -1,6 +1,6 @@
 /* TYT Matematik: yalnız kendi dosyalarını önbelleğe alır (kapsam: tyt-matematik*). */
-const CACHE="tyt-matematik-v1";
-const FILES=["tyt-matematik.html","tyt-sorular.js","tyt-ozet.js","tyt-matematik.webmanifest","fonts.css","icons/tyt-192.png","icons/tyt-512.png",
+const CACHE="tyt-matematik-v2";
+const FILES=["tyt-matematik.html","tyt-sorular.js","tyt-ozet.js","tyt-ders.js","tyt-matematik.webmanifest","fonts.css","icons/tyt-192.png","icons/tyt-512.png",
 
 "fonts/figtree-latin-400-normal.woff2","fonts/figtree-latin-500-normal.woff2","fonts/figtree-latin-600-normal.woff2",
 "fonts/figtree-latin-ext-400-normal.woff2","fonts/figtree-latin-ext-500-normal.woff2","fonts/figtree-latin-ext-600-normal.woff2",
