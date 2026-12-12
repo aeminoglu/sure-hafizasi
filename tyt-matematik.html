@@ -1,0 +1,353 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TYT Matematik</title>
+<meta name="description" content="TYT matematik için konu özetleri, sınırsız soru ve süreli deneme.">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="tyt-matematik.webmanifest">
+<link rel="icon" href="icons/tyt-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/tyt-192.png">
+<style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#f6f4ee; --card:#fffdf8; --ink:#1d2a44; --muted:#5e6577; --line:#dcd8cc;
+  --lapis:#2747a0; --lapis-soft:#e4e9f7; --gold:#a8781c; --gold-soft:#f5ead3;
+  --ok:#1f7a4d; --ok-soft:#dcf0e4; --bad:#b03a2e; --bad-soft:#f7e1de; --warn:#a8781c;
+  --f-ar:"Literata",Georgia,serif;
+  --f-disp:"Literata",Georgia,serif;
+  --f-ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#12161f; --card:#1a2030; --ink:#e8e4d8; --muted:#a3a8b6; --line:#2d3446;
+  --lapis:#8fa8ec; --lapis-soft:#25305a; --gold:#d8aa52; --gold-soft:#3a3020;
+  --ok:#6fcf9c; --ok-soft:#173a2a; --bad:#ec8a7e; --bad-soft:#41211e; color-scheme:dark}}
+html,body{background:var(--paper);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 110px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+h1{font-family:var(--f-disp);font-weight:700;font-size:1.4rem;margin:0;letter-spacing:-.01em}
+h1 span{font-family:var(--f-ui);color:var(--gold);font-weight:600;font-size:.8rem;letter-spacing:.06em;margin-inline-start:8px}
+.stats{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink)}
+nav.tabs{display:flex;gap:6px}
+nav.tabs button{flex:1 1 0;min-height:42px;border:1px solid var(--line);background:transparent;color:var(--ink);
+  font:500 .9rem var(--f-ui);padding:6px 8px;border-radius:999px;cursor:pointer;touch-action:manipulation}
+nav.tabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--card)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted)}
+select,.search{min-height:44px;font:500 1rem var(--f-ui);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.pill{font-size:.74rem;padding:2px 8px;border-radius:999px;background:var(--lapis-soft);color:var(--lapis);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.n{background:var(--ok-soft);color:var(--ok)}
+.big{font-family:var(--f-ar);font-weight:700;font-size:clamp(2.2rem,11vw,3rem);line-height:1.3;text-align:center;color:var(--lapis);margin:4px 0 0;overflow-wrap:anywhere}
+.say{align-self:center;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;font:500 .85rem var(--f-ui);padding:6px 12px;cursor:pointer;min-height:36px}
+.mean{font-family:var(--f-disp);font-size:1.25rem;text-align:center;font-weight:500;text-wrap:balance}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.info div{background:var(--paper);border-radius:10px;padding:6px 4px}
+.info small{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.info b{font-family:var(--f-ui);font-size:.95rem;font-weight:500;display:block;min-height:1.4em;padding-top:4px}
+.info{grid-template-columns:1fr!important;text-align:start!important}
+.info div{display:grid;grid-template-columns:110px 1fr;align-items:baseline;gap:8px;padding:6px 10px!important}
+.info small{letter-spacing:.04em!important}
+.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;font-size:.88rem}
+.ex{font-family:var(--f-ar);font-size:1.08rem;line-height:1.6;text-align:left;background:var(--paper);border-radius:12px;padding:8px 12px;margin:0}
+.ex .blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--lapis);margin:0 2px}
+.row.w{grid-template-columns:46px minmax(0,1fr) auto auto}.row.w .rowx{grid-column:1/-1}
+.wx{border:0;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:0 6px}
+.ex mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px}
+.extr{display:block;font-family:var(--f-ui);font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.exl{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:-6px}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.actions .in{max-width:560px;margin:0 auto;display:grid;gap:8px;grid-template-columns:1fr}
+.actions .in.three{grid-template-columns:repeat(3,1fr)}
+.act{min-height:56px;border:0;border-radius:14px;background:var(--lapis);color:var(--card);font:600 1rem var(--f-ui);padding:8px;cursor:pointer;touch-action:manipulation;line-height:1.2}
+.act small{display:block;font-weight:500;font-size:.72rem;opacity:.85}
+.act.bad{background:var(--bad)}.act.mid{background:var(--gold)}.act.ok{background:var(--ok)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:72px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;font:500 1rem var(--f-ui);padding:8px;cursor:pointer;touch-action:manipulation;text-align:center;line-height:1.3}
+.opt.ar{font-family:var(--f-ar);font-weight:700;font-size:1.25rem}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.prompt{text-align:center;color:var(--muted);font-size:.9rem;margin:0}
+.qmean{font-family:var(--f-disp);font-size:1.4rem;text-align:center;font-weight:500;text-wrap:balance;margin:4px 0}
+.done{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.done b{font-family:var(--f-disp);font-size:2.4rem;color:var(--lapis)}
+.list{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.row .no{font-family:var(--f-disp);font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;font-size:.85rem;text-align:center}
+.row .mn{font-size:.92rem;min-width:0}.row .mn small{display:block;color:var(--muted);font-size:.74rem}
+.row .rar{font-family:var(--f-ar);font-weight:700;font-size:1.1rem;color:var(--lapis)}
+.row.open{border-color:var(--lapis)}
+.rowx{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.note{font-size:.82rem;color:var(--muted);text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:1.35rem;color:var(--lapis);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.75rem;color:var(--muted)}
+.mrow{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;font-size:.85rem}
+.mrow span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.fill{height:100%;background:var(--ok)}.fill.s{background:var(--lapis-soft)}
+h3{font:600 1rem var(--f-ui);margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .88rem var(--f-ui);padding:10px 14px;border-radius:999px;min-height:44px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--lapis);color:var(--card);border-color:var(--lapis)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.install{align-self:flex-start;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);font:600 .9rem var(--f-ui);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px}
+button:focus-visible,select:focus-visible,.search:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts.five{grid-template-columns:1fr;gap:8px}
+.opts.five .opt{min-height:54px;display:flex;align-items:center;gap:10px;text-align:start;padding:8px 12px}
+.opts.five .opt.ar{justify-content:flex-start}
+.kb{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font:600 .75rem var(--f-ui);display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.score{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.btns .btn{padding:8px 12px;min-height:40px}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.okmsg{text-align:center;color:var(--ok);font-weight:600}
+.badmsg{color:var(--bad);font-weight:600;font-size:.95rem}
+.actions .in.two{grid-template-columns:1fr 1fr}
+.opt.sel{border-color:var(--lapis);background:var(--lapis-soft);color:var(--lapis)}
+.pill.t{margin-inline-start:auto;font-weight:600}.pill.t.r{background:var(--bad-soft);color:var(--bad)}
+.exgrid{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+.exd{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 .78rem var(--f-ui);cursor:pointer;padding:0}
+.exd.on{background:var(--lapis-soft);color:var(--lapis);border-color:var(--lapis-soft)}.exd.cur{outline:2px solid var(--lapis)}
+.exbars{display:flex;gap:4px;align-items:flex-end;justify-content:space-between}
+.exr.ok .no{color:var(--ok)}.exr.no .no{color:var(--bad)}
+.act:disabled{opacity:.45;cursor:default}
+.week{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
+.wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 .72rem var(--f-ui);color:var(--muted)}
+.wb{width:100%;max-width:34px;height:70px;border-radius:8px;background:var(--paper);display:flex;align-items:flex-end;overflow:hidden}
+.wf{width:100%;background:var(--lapis);opacity:.55}.wf.ok{background:var(--ok);opacity:1}
+.wn{min-height:1em}
+.sayrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ex.q{font-size:1.25rem;text-align:center}
+.loading{text-align:center;color:var(--muted);padding:40px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px}.fr>span:last-child{padding:1px 3px 0}
+.rad{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+sup{font-size:.7em;line-height:0}
+.qtext{font-size:1.06rem;line-height:1.75;font-variant-numeric:tabular-nums}
+.opt.m .ov{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.opts.five div.opt{cursor:default}
+.sol{background:var(--paper);border-radius:12px;padding:10px 12px}
+.sol ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.65}
+.ozet{background:var(--paper);border-radius:12px;padding:10px 12px;cursor:default}
+.ozet p{margin:0 0 8px;font-size:.93rem;line-height:1.6}.ozet p:last-child{margin:0}
+.row.k .rar,.exr .rar{font-family:var(--f-ui);font-size:.9rem;color:var(--muted);font-weight:500}
+#tsel{font-size:.95rem}
+</style></head><body>
+<div class="wrap">
+  <header><h1>TYT Matematik<span>Soru · Özet · Deneme</span></h1><div class="stats" id="stats"></div></header>
+  <nav class="tabs" aria-label="Bölümler">
+    <button data-tab="konu" aria-pressed="true">Konular</button>
+    <button data-tab="soru" aria-pressed="false">Soru</button>
+    <button data-tab="deneme" aria-pressed="false">Deneme</button>
+    <button data-tab="ilerleme" aria-pressed="false">İlerleme</button>
+  </nav>
+  <main id="main"></main>
+</div>
+<div class="actions" id="actions" hidden><div class="in" id="actin"></div></div>
+<script src="tyt-sorular.js"></script>
+<script src="tyt-ozet.js"></script>
+<script>
+"use strict";
+const KEY="tytMat1";
+let st={t:{},w:[],ex:[],log:{},goal:20,best:0,sel:"",exN:20,voice:""};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const main=$("#main"),actin=$("#actin"),actions=$("#actions");
+const L5="ABCDE";
+const rseed=()=>(Math.random()*4294967295)>>>0;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+let tab="konu";
+function setActions(h,cls){if(!h){actions.hidden=true;actin.innerHTML="";return;}actin.className="in"+(cls?" "+cls:"");actin.innerHTML=h;actions.hidden=false;}
+const dayN=d=>{const r=st.log[d];return r?r[0]+r[1]:0;};
+function logDay(ok){const d=today(),r=st.log[d]||[0,0];r[ok?0:1]++;st.log[d]=r;}
+function streak(){const d=today();let k=dayN(d)>=st.goal?d:d-1,n=0;while(dayN(k)>=st.goal){n++;k--;}return n;}
+function tot(){let o=0,b=0;for(const k in st.t){o+=st.t[k][0];b+=st.t[k][1];}return [o,b];}
+function stats(){const [o,b]=tot(),n=dayN(today()),sk=streak();
+  $("#stats").innerHTML=`<b>${(o+b).toLocaleString("tr")}</b> soru · %${o+b?Math.round(100*o/(o+b)):0} doğru · bugün <b>${n}</b>/${st.goal}${n>=st.goal?" ✓":""}${sk>1?` · 🔥 ${sk} gün`:""}`;}
+function rec(id,ok){const t=st.t[id]||[0,0];t[ok?0:1]++;st.t[id]=t;logDay(ok);}
+const pct=id=>{const t=st.t[id];return t&&t[0]+t[1]?Math.round(100*t[0]/(t[0]+t[1])):null;};
+const inW=(id,seed)=>st.w.findIndex(x=>x.id===id&&x.seed===seed);
+function addW(id,seed){if(inW(id,seed)<0){st.w.push({id,seed});if(st.w.length>300)st.w.shift();}}
+function delW(id,seed){const k=inW(id,seed);if(k>=0)st.w.splice(k,1);}
+function qHtml(q){return q.q;}
+function steps(q){return `<div class="sol"><div class="exl">Çözüm</div><ol>${q.s.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;}
+
+/* ---------- Konular ---------- */
+let kOpen="";
+function konu(){
+  main.innerHTML=TYT.K.map(([g,ts])=>`<div class="card"><h3>${g}</h3><div class="list">${ts.map(([id,nm])=>{const p=pct(id),t=st.t[id];
+    return `<div class="row k${kOpen===id?" open":""}" data-k="${id}"><span class="no">${p===null?"–":"%"+p}</span><span class="mn">${esc(nm)}<small>${t?`${t[0]+t[1]} soru çözüldü`:"henüz soru çözülmedi"}</small></span><span class="rar">${kOpen===id?"▴":"▾"}</span>
+    ${kOpen===id?`<div class="rowx"><div class="ozet">${OZET[id]||""}</div><div class="btns"><button class="btn" data-go="${id}" aria-pressed="true">Bu konudan soru çöz</button></div></div>`:""}</div>`;}).join("")}</div></div>`).join("");
+  main.querySelectorAll("[data-k]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-go]"))return;const id=r.dataset.k;kOpen=kOpen===id?"":id;konu();const el=main.querySelector(`[data-k="${id}"]`);if(el&&kOpen)el.scrollIntoView({block:"nearest"});});
+  main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{st.sel=b.dataset.go;save();S=null;show("soru");});
+  setActions("");
+}
+
+/* ---------- Soru ---------- */
+let S=null;
+function selBox(){
+  return `<select id="tsel" aria-label="Konu seçimi"><option value="">Karışık (tüm konular)</option><option value="@w"${st.sel==="@w"?" selected":""}>Yanlışlarım (${st.w.length})</option>
+  ${TYT.K.map(([g,ts])=>`<optgroup label="${g}">${ts.map(([id,nm])=>`<option value="${id}"${st.sel===id?" selected":""}>${esc(nm)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+}
+function nextQ(){
+  if(st.sel==="@w"){if(!st.w.length)return null;const x=st.w[Math.random()*st.w.length|0];return TYT.make(x.id,x.seed);}
+  const id=st.sel&&TYT.G[st.sel]?st.sel:TYT.ids[Math.random()*TYT.ids.length|0];
+  return TYT.make(id,rseed());
+}
+function soru(keep){
+  if(!S)S={n:0,ok:0,bad:0,streak:0};
+  const q=keep||nextQ();S.q=q;S.locked=false;
+  const head=`${selBox()}<div class="score"><span class="pill n">✓ ${S.ok}</span><span class="pill r">✗ ${S.bad}</span><span class="pill g">Seri ${S.streak}</span><span class="pill">En iyi seri ${st.best}</span></div>`;
+  if(!q){main.innerHTML=head+`<div class="card done"><b>✓</b><div>Yanlışlarım listesinde soru kalmadı.</div></div>`;bindSel();setActions("");return;}
+  const wtag=st.sel==="@w"||inW(q.id,q.seed)>=0?`<span class="pill r">Yanlışlarımdan</span>`:"";
+  main.innerHTML=head+`<div class="card"><div class="meta"><span class="pill g">${esc(TYT.name[q.id])}</span>${wtag}</div>
+  <div class="qtext">${qHtml(q)}</div>
+  <div class="opts five">${q.opts.map((o,k)=>`<button class="opt m" data-o="${k}"><span class="kb">${L5[k]}</span><span class="ov">${o}</span></button>`).join("")}</div>
+  <button class="say" id="dunno">Bilmiyorum, çözümü göster</button><div id="fb"></div></div>`;
+  bindSel();
+  main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.o));$("#dunno").onclick=()=>answer(-1);
+  setActions(`<button class="act" style="background:var(--muted)" id="skip">Başka soru</button>`);$("#skip").onclick=()=>{soru();window.scrollTo(0,0);};
+}
+function bindSel(){const s=$("#tsel");s.onchange=()=>{st.sel=s.value;save();soru();};}
+function answer(k){
+  if(S.locked)return;S.locked=true;const q=S.q,ok=k===q.ans;
+  main.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const o=+b.dataset.o;if(o===q.ans)b.classList.add("right");else if(o===k)b.classList.add("wrong");});
+  $("#dunno").hidden=true;S.n++;
+  if(ok){S.ok++;S.streak++;if(S.streak>st.best)st.best=S.streak;if(st.sel==="@w")delW(q.id,q.seed);}
+  else{S.bad++;S.streak=0;addW(q.id,q.seed);}
+  rec(q.id,ok);save();stats();
+  $("#fb").innerHTML=ok?`<div class="okmsg">Doğru${S.streak>=5&&S.streak%5===0?` · ${S.streak} soruluk seri!`:""}</div><button class="say" id="showsol">Çözümü göster</button><div id="solb"></div>`
+    :`<div class="badmsg">${k<0?"Doğru cevap yeşille gösterildi.":"Yanlış."} Bu soru Yanlışlarım listesine eklendi.</div>${steps(q)}`;
+  const sb=$("#showsol");if(sb)sb.onclick=()=>{sb.remove();$("#solb").innerHTML=steps(q);};
+  setActions(`<button class="act" id="nx">Sonraki soru</button>`);$("#nx").onclick=()=>{soru();window.scrollTo(0,0);};
+}
+
+/* ---------- Deneme ---------- */
+const DW={Sayılar:12,Cebir:8,Problemler:10,"Sayma ve olasılık":4,Geometri:6}; // 40 soruluk dağılım
+const EXT={20:30,40:60};
+let E=null,exIv=0,exOpen=-1;
+function exHist(){
+  const L=(st.ex||[]).slice(-10);
+  if(!L.length)return `<div class="note">Henüz deneme çözmediniz.</div>`;
+  const avg=Math.round(L.reduce((a,x)=>a+100*x.ok/x.n,0)/L.length),best=Math.max(...st.ex.map(x=>Math.round(100*x.ok/x.n)));
+  return `<div class="exbars">${L.map(x=>{const p=Math.round(100*x.ok/x.n),dt=new Date(x.t);return `<div class="wd"><span class="wn">%${p}</span><span class="wb"><span class="wf${p>=70?" ok":""}" style="height:${Math.max(4,p)}%"></span></span><span class="wl">${dt.getDate()}.${dt.getMonth()+1}</span></div>`;}).join("")}</div>
+  <div class="note">Son ${L.length} denemenin ortalaması %${avg} · en iyi sonuç %${best} · toplam ${st.ex.length} deneme</div>
+  <div class="list">${L.slice().reverse().slice(0,5).map(x=>{const dt=new Date(x.t);return `<div class="row"><span class="no">%${Math.round(100*x.ok/x.n)}</span><span class="mn">${x.ok}/${x.n} doğru · net ${dec(x.net)}<small>${dt.toLocaleDateString("tr")} · ${fmtT(x.s)}</small></span></div>`;}).join("")}</div>`;
+}
+const dec=x=>String(Math.round((x||0)*100)/100).replace(".",",");
+function deneme(){
+  if(E&&!E.done)return exQ();if(E&&E.done)return exRes();
+  main.innerHTML=`<div class="card"><h3>TYT deneme</h3>
+  <div class="note" style="text-align:left">Sorular konulara TYT'deki ağırlığına göre dağıtılır, süre işler, doğru cevaplar ve çözümler deneme bitince gösterilir. Net, TYT'deki gibi doğru sayısından yanlış sayısının dörtte biri çıkarılarak hesaplanır.</div>
+  <div class="btns">${[20,40].map(n=>`<button class="btn" data-exn="${n}" aria-pressed="${st.exN===n}">${n} soru · ${EXT[n]} dk</button>`).join("")}</div></div>
+  <div class="card"><h3>Önceki denemeler</h3>${exHist()}</div>`;
+  main.querySelectorAll("[data-exn]").forEach(b=>b.onclick=()=>{st.exN=+b.dataset.exn;save();deneme();});
+  setActions(`<button class="act" id="exgo">Denemeyi başlat</button>`);$("#exgo").onclick=exStart;
+}
+function exStart(){
+  const n=st.exN||20,ids=[];
+  for(const [g,ts] of TYT.K){const c=Math.round(DW[g]*n/40),pool=shuf(ts.map(t=>t[0]));for(let i=0;i<c;i++)ids.push(pool[i%pool.length]);}
+  while(ids.length>n)ids.pop();while(ids.length<n)ids.push(TYT.ids[Math.random()*TYT.ids.length|0]);
+  const Q=ids.map(id=>Object.assign(TYT.make(id,rseed()),{a:null}));
+  E={Q,k:0,t0:Date.now(),lim:EXT[n]*60,done:false};clearInterval(exIv);exIv=setInterval(exTick,1000);exQ();
+}
+const exLeft=()=>Math.max(0,E.lim-Math.floor((Date.now()-E.t0)/1000));
+function exTick(){if(!E||E.done){clearInterval(exIv);return;}const s=exLeft(),el=$("#extime");if(el){el.textContent=fmtT(s);el.classList.toggle("r",s<=120);}if(s<=0)exFinish(true);}
+function exQ(){
+  const q=E.Q[E.k],na=E.Q.filter(x=>x.a!=null).length,last=E.k===E.Q.length-1;
+  main.innerHTML=`<div class="card"><div class="meta"><span class="pill g">Soru ${E.k+1} / ${E.Q.length}</span><span class="pill">${na} cevaplandı</span><span class="pill t" id="extime">${fmtT(exLeft())}</span></div>
+  <div class="qtext">${q.q}</div>
+  <div class="opts five">${q.opts.map((o,k)=>`<button class="opt m${q.a===k?" sel":""}" data-o="${k}"><span class="kb">${L5[k]}</span><span class="ov">${o}</span></button>`).join("")}</div>
+  ${q.a!=null?`<button class="say" id="clr">Cevabı sil</button>`:""}
+  <div class="exgrid">${E.Q.map((x,k)=>`<button class="exd${x.a!=null?" on":""}${k===E.k?" cur":""}" data-k="${k}" aria-label="Soru ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+  main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.a=+b.dataset.o;main.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));clearTimeout(E.to);E.to=setTimeout(()=>{if(tab==="deneme"&&E&&!E.done&&E.Q[E.k]===q&&!last)exGo(1);else if(E&&!E.done&&tab==="deneme")exQ();},350);});
+  const c=$("#clr");if(c)c.onclick=()=>{q.a=null;exQ();};
+  main.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{E.k=+b.dataset.k;exQ();});
+  setActions(`<button class="act" style="background:var(--muted)" id="exp" ${E.k?"":"disabled"}>Önceki</button><button class="act${last?" bad":""}" id="exn">${last?"Denemeyi bitir":"Sonraki"}</button>`,"two");
+  $("#exp").onclick=()=>exGo(-1);$("#exn").onclick=()=>last?exAsk():exGo(1);
+}
+function exGo(d){clearTimeout(E.to);const k=E.k+d;if(k<0)return;if(k>=E.Q.length)return exAsk();E.k=k;exQ();window.scrollTo(0,0);}
+function exAsk(){const un=E.Q.filter(x=>x.a==null).length;if(!un)return exFinish(false);
+  setActions(`<button class="act" style="background:var(--muted)" id="exb">Sorulara dön</button><button class="act bad" id="exf">Yine de bitir (${un} boş)</button>`,"two");
+  $("#exb").onclick=()=>{const k=E.Q.findIndex(x=>x.a==null);if(k>=0)E.k=k;exQ();};$("#exf").onclick=()=>exFinish(false);}
+function exFinish(up){
+  if(!E||E.done)return;clearInterval(exIv);clearTimeout(E.to);E.done=true;E.up=up;E.s=Math.min(E.lim,Math.round((Date.now()-E.t0)/1000));
+  let ok=0,bad=0;for(const q of E.Q){if(q.a==null)continue;const r=q.a===q.ans;if(r)ok++;else{bad++;addW(q.id,q.seed);}rec(q.id,r);}
+  E.ok=ok;E.bad=bad;E.net=ok-bad/4;
+  if(ok+bad)st.ex.push({t:Date.now(),n:E.Q.length,ok,bad,net:E.net,s:E.s});if(st.ex.length>100)st.ex=st.ex.slice(-100);
+  save();stats();exOpen=-1;if(tab==="deneme"){exRes();window.scrollTo(0,0);}
+}
+function exRes(){
+  const n=E.Q.length,bos=n-E.ok-E.bad;
+  main.innerHTML=`<div class="card done"><b>${E.ok}/${n}</b><div>${E.ok} doğru · ${E.bad} yanlış · ${bos} boş · <b style="font-size:1rem;color:inherit">net ${dec(E.net)}</b><br>süre ${fmtT(E.s)}${E.up?" (süre doldu)":""}</div></div>
+  <div class="card"><h3>Cevaplar</h3><div class="note" style="text-align:left">Yanlış cevapladığınız sorular Yanlışlarım listesine eklendi. Satıra dokununca soru ve çözümü açılır.</div>
+  <div class="list">${E.Q.map((q,k)=>{const ok=q.a===q.ans;
+    return `<div class="row exr${ok?" ok":q.a==null?"":" no"}${exOpen===k?" open":""}" data-xk="${k}"><span class="no">${k+1}</span><span class="mn">${esc(TYT.name[q.id])}<small>${q.a==null?"Boş · ":ok?"✓ ":"✗ "}${q.a==null?"":`Cevabınız ${L5[q.a]}`}${ok?"":` · Doğrusu ${L5[q.ans]}`}</small></span><span class="rar">${exOpen===k?"▴":"▾"}</span>
+    ${exOpen===k?`<div class="rowx"><div class="qtext">${q.q}</div><div class="opts five">${q.opts.map((o,j)=>`<div class="opt m${j===q.ans?" right":j===q.a?" wrong":""}"><span class="kb">${L5[j]}</span><span class="ov">${o}</span></div>`).join("")}</div>${steps(q)}</div>`:""}</div>`;}).join("")}</div></div>
+  <div class="card"><h3>Önceki denemeler</h3>${exHist()}</div>`;
+  main.querySelectorAll("[data-xk]").forEach(r=>r.onclick=e=>{if(e.target.closest(".rowx"))return;const k=+r.dataset.xk;exOpen=exOpen===k?-1:k;exRes();});
+  setActions(`<button class="act" id="exa">Yeni deneme</button>`);$("#exa").onclick=()=>{E=null;deneme();window.scrollTo(0,0);};
+}
+
+/* ---------- İlerleme ---------- */
+let resetArm=false;
+function ilerleme(){
+  const d=today(),[o,b]=tot();
+  const weak=TYT.ids.filter(id=>st.t[id]&&st.t[id][0]+st.t[id][1]>=3).sort((x,y)=>pct(x)-pct(y)).slice(0,5);
+  main.innerHTML=`<div class="kpis"><div class="kpi"><b>${(o+b).toLocaleString("tr")}</b><span>çözülen soru</span></div><div class="kpi"><b>%${o+b?Math.round(100*o/(o+b)):0}</b><span>doğru oranı</span></div><div class="kpi"><b>${st.w.length}</b><span>Yanlışlarım</span></div></div>
+  <div class="card"><h3>Konu gruplarına göre</h3>${TYT.K.map(([g,ts])=>{let a=0,c=0;ts.forEach(([id])=>{const t=st.t[id];if(t){a+=t[0];c+=t[0]+t[1];}});const p=c?Math.round(100*a/c):0;
+    return `<div class="mrow"><span>${g}</span><span class="track"><span class="fill" style="width:${p}%"></span></span><span>${c?"%"+p:"–"}</span></div>`;}).join("")}
+  <div class="note">Yüzde, o gruptaki sorularda verdiğiniz doğru cevapların oranıdır.</div></div>
+  <div class="card"><h3>Çalışmanız gereken konular</h3>${weak.length?`<div class="list">${weak.map(id=>`<div class="row" data-wk="${id}"><span class="no">%${pct(id)}</span><span class="mn">${esc(TYT.name[id])}<small>${st.t[id][0]+st.t[id][1]} soru</small></span><span class="rar">›</span></div>`).join("")}</div><div class="note">Satıra dokununca o konudan soru çözmeye geçilir.</div>`:`<div class="note">Bir konuda en az 3 soru çözdükten sonra en zayıf konularınız burada görünür.</div>`}
+  ${st.w.length?`<div class="btns"><button class="btn" id="wgo" aria-pressed="true">Yanlışlarımı çöz (${st.w.length})</button></div>`:""}</div>
+  <div class="card"><h3>Denemeler</h3>${exHist()}</div>
+  <div class="card"><h3>Son 7 gün</h3>
+  <div class="week">${[6,5,4,3,2,1,0].map(k=>{const n=dayN(d-k),h=Math.min(100,Math.round(100*n/Math.max(st.goal,1)));const dt=new Date((d-k)*864e5);return `<div class="wd"><span class="wn">${n||""}</span><span class="wb"><span class="wf${n>=st.goal?" ok":""}" style="height:${h}%"></span></span><span class="wl">${["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][dt.getUTCDay()]}</span></div>`;}).join("")}</div>
+  <div class="note">Bugün ${dayN(d)} / ${st.goal} soru · seri ${streak()} gün</div>
+  <h3>Günlük hedef</h3><div class="btns">${[10,20,40,60].map(n=>`<button class="btn" data-goal="${n}" aria-pressed="${st.goal===n}">${n} soru</button>`).join("")}</div></div>
+  <div class="card"><h3>Yedekleme</h3><div class="note" style="text-align:left">İlerleme yalnızca bu cihazın tarayıcısında durur. Yedek dosyasını indirip başka cihazda yükleyerek taşıyabilirsiniz; yükleme iki cihazdaki kayıtları birleştirir.</div>
+  <div class="btns"><button class="btn" id="bkdown">Yedeği indir</button><button class="btn" id="bkup">Yedek yükle</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div><div class="note" id="bkmsg" style="text-align:left"></div></div>
+  <div class="card"><h3>Hakkında</h3><div class="note" style="text-align:left">Sorular program tarafından üretilir; sayılar her seferinde değişir ve cevaplar kodla hesaplanır. Konular TYT matematik müfredatına göre seçildi. Bu uygulama ÖSYM'ye ait değildir.</div>
+  <div class="btns"><button class="btn danger" id="reset">${resetArm?"Emin misiniz? Bütün ilerleme silinecek":"İlerlemeyi sıfırla"}</button></div></div>`;
+  main.querySelectorAll("[data-wk]").forEach(r=>r.onclick=()=>{st.sel=r.dataset.wk;save();S=null;show("soru");});
+  const wg=$("#wgo");if(wg)wg.onclick=()=>{st.sel="@w";save();S=null;show("soru");};
+  main.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{st.goal=+b.dataset.goal;save();stats();ilerleme();});
+  $("#bkdown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,t:Date.now(),st})],{type:"application/json"}));a.download="tyt-matematik-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("#bkmsg").textContent="Yedek dosyası indirildi.";};
+  $("#bkup").onclick=()=>$("#bkfile").click();
+  $("#bkfile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{merge(JSON.parse(t));save();stats();ilerleme();$("#bkmsg").textContent="Yedek yüklendi.";}).catch(()=>{$("#bkmsg").textContent="Bu dosya okunamadı. Bu uygulamadan indirilmiş bir yedek seçin.";});};
+  $("#reset").onclick=()=>{if(!resetArm){resetArm=true;ilerleme();return;}resetArm=false;st.t={};st.w=[];st.ex=[];st.log={};st.best=0;S=null;E=null;save();stats();ilerleme();};
+  setActions("");
+}
+function merge(o){
+  if(!o||o.app!==KEY||!o.st)throw 0;const b=o.st;
+  for(const k in b.t||{}){if(!TYT.G[k]||!Array.isArray(b.t[k]))continue;const t=st.t[k]||[0,0];st.t[k]=[Math.max(t[0],+b.t[k][0]||0),Math.max(t[1],+b.t[k][1]||0)];}
+  for(const x of b.w||[])if(x&&TYT.G[x.id]&&Number.isFinite(x.seed))addW(x.id,x.seed);
+  for(const k in b.log||{}){const v=b.log[k];if(!/^\d+$/.test(k)||!Array.isArray(v))continue;const r=st.log[k]||[0,0];st.log[k]=[Math.max(r[0],+v[0]||0),Math.max(r[1],+v[1]||0)];}
+  const T=new Set(st.ex.map(x=>x.t));for(const x of b.ex||[])if(x&&Number.isFinite(x.t)&&!T.has(x.t)&&x.n>0)st.ex.push({t:x.t,n:+x.n,ok:+x.ok||0,bad:+x.bad||0,net:+x.net||0,s:+x.s||0});
+  st.ex.sort((a,c)=>a.t-c.t);st.best=Math.max(st.best,+b.best||0);
+}
+
+/* ---------- Gezinme ---------- */
+function show(t){tab=t;document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===t));
+  if(t==="konu")konu();else if(t==="soru")soru(S&&!S.locked?S.q:null);else if(t==="deneme")deneme();else ilerleme();window.scrollTo(0,0);}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,select"))return;const k=e.key.toUpperCase(),i="ABCDE12345".indexOf(k)%5;
+  if(tab==="soru"&&S){if(!S.locked&&i>=0&&"ABCDE12345".includes(k)){const b=main.querySelectorAll(".opt")[i];if(b)b.click();}else if(S.locked&&(e.key==="Enter"||e.key===" ")){e.preventDefault();$("#nx").click();}}
+  else if(tab==="deneme"&&E&&!E.done){if(i>=0&&"ABCDE12345".includes(k)){const b=main.querySelectorAll(".opt")[i];if(b)b.click();}else if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();exGo(1);}else if(e.key==="ArrowLeft")exGo(-1);}
+});
+stats();show("konu");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("tyt-matematik-sw.js",{scope:"./tyt-matematik"}).catch(()=>{});
+</script>
+</body></html>

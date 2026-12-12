@@ -1,0 +1,37 @@
+{
+  "name": "TYT Matematik",
+  "short_name": "TYT Matematik",
+  "description": "TYT matematik için konu özetleri, sınırsız soru ve süreli deneme.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "/sure-hafizasi/tyt-matematik.html",
+  "start_url": "/sure-hafizasi/tyt-matematik.html",
+  "scope": "/sure-hafizasi/tyt-matematik",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4ee",
+  "theme_color": "#2747a0",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/tyt-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/tyt-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/tyt-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
