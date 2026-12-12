@@ -110,6 +110,7 @@ button:focus-visible,select:focus-visible,.search:focus-visible{outline:3px soli
 .exbars{display:flex;gap:4px;align-items:flex-end;justify-content:space-between}
 .exr.ok .no{color:var(--ok)}.exr.no .no{color:var(--bad)}
 .act:disabled{opacity:.45;cursor:default}
+.ex .blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--lapis);margin:0 2px}
 .week{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
 .wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 .72rem var(--f-ui);color:var(--muted)}
 .wb{width:100%;max-width:34px;height:70px;border-radius:8px;background:var(--paper);display:flex;align-items:flex-end;overflow:hidden}
@@ -304,17 +305,48 @@ function options(i){
 const HL={};const mk=(t,w)=>!!t&&hl(t,w).includes("<mark>");
 const qsOf=i=>i in HL?HL[i]:(HL[i]=mk(W[i].s,W[i])?W[i].s:mk(W[i].e,W[i])?W[i].e:"");
 const hasHl=i=>!!qsOf(i);
-const qtOf=i=>st.qt==="cumle"&&hasHl(i)?"cumle":"kelime";
-const fitsQt=i=>st.qt!=="cumle"||hasHl(i);
+const qtOf=i=>st.qt==="bosluk"&&bOK(i)?"bosluk":(st.qt==="cumle"||st.qt==="bosluk")&&hasHl(i)?"cumle":"kelime";
+const fitsQt=i=>st.qt==="bosluk"?bOK(i):st.qt!=="cumle"||hasHl(i);
+/* ---------- Boşluk doldurma ---------- */
+// Kısa cümledeki hedef kelime boşluğa çevrilir; çeldiriciler başka kelimelerin cümlelerinde
+// aynı biçimde (aynı tür, aynı önek ve sonek) geçen biçimlerden seçilir.
+const BI={};let BX=null;
+const bCore=t=>{const m=t.match(/^([^؀-ۿ]*)(.*?)([^؀-ۿ]*)$/);return m?[m[1],m[2],m[3]]:["",t,""];};
+function bKey(c,t){
+  const n=norm(c);
+  const lead=t==="fiil"?"":/^(و|ف)?(ب|ل|ك)?ال/.test(n)||/^(و|ف)?لل/.test(n)?"al":/^(و|ف)/.test(n)?"w":/^(ب|ل|ك)/.test(n)&&t!=="fiil"?"p":"";
+  const vp=t==="fiil"?(/^(و|ف)?(س)?[يتن]/.test(n)?"im":/^(و|ف)?ا/.test(n)?"a":"pf"):"";
+  const end=t==="fiil"&&/ت$/.test(n)?"t":/(ون|ين)$/.test(n)?"un":/ات$/.test(n)?"at":/وا$/.test(n)?"wa":/(ه|ها|هم|هما|هن|ك|كم|ي|نا)$/.test(n)&&n.length>4?"pr":/ه$/.test(n)?"h":/ا$/.test(n)?"a":"";
+  return [t,lead,vp,end].join("|");
+}
+function bInfo(i){
+  if(i in BI)return BI[i];
+  const w=W[i];let r=null;
+  if(w.s){const toks=w.s.split(/(\s+)/);const idx=toks.findIndex(t=>!/^\s*$/.test(t)&&hl(t,w).includes("<mark>"));
+    if(idx>=0&&toks.filter(t=>!/^\s*$/.test(t)).length>=3){const [pre,core,post]=bCore(toks[idx]);if(core.length>=2)r={toks,idx,pre,core,post,key:bKey(core,w.t)};}}
+  return BI[i]=r;
+}
+function bIndex(){if(BX)return BX;BX={};for(let j=0;j<W.length;j++){const b=bInfo(j);if(b)(BX[b.key]=BX[b.key]||[]).push(j);}return BX;}
+function bOpts(i){
+  const b=bInfo(i);if(!b)return null;
+  const L=(bIndex()[b.key]||[]).filter(j=>j!==i&&Math.abs(j-i)<2500&&W[j].r!==W[i].r&&norm(bInfo(j).core)!==norm(b.core)&&!clash(i,j));
+  const out=[i],seen=new Set([norm(b.core)]);
+  for(const j of shuf(L)){if(out.length>=5)break;const c=norm(bInfo(j).core);if(!seen.has(c)){seen.add(c);out.push(j);}}
+  return out.length===5?shuf(out):null;
+}
+const BO={};const bOK=i=>i in BO?BO[i]:(BO[i]=!!bOpts(i));
+const bHead=i=>{const b=bInfo(i);return `<p class="prompt">Boşluğa hangi kelime gelir?</p><p class="ex q">${b.toks.map((t,k)=>k===b.idx?`${esc(b.pre)}<span class="blank"></span>${esc(b.post)}`:esc(t)).join("")}</p>`;};
+const bLab=j=>bInfo(j).core;
 function scorebar(){
   const wn=wrongList().length;
   return `<div class="btns" style="justify-content:center">
     <button class="btn" data-mode="all" aria-pressed="${S.mode==="all"}">Yeni ve tekrar</button>
     <button class="btn" data-mode="wrong" aria-pressed="${S.mode==="wrong"}">Yanlışlarım (${wn})</button></div>
   <div class="btns" style="justify-content:center">
-    <button class="btn" data-qt="kelime" aria-pressed="${st.qt!=="cumle"}">Kelime</button>
-    <button class="btn" data-qt="cumle" aria-pressed="${st.qt==="cumle"}">Cümlede</button></div>
-  ${st.qt!=="cumle"?`<div class="btns" style="justify-content:center">
+    <button class="btn" data-qt="kelime" aria-pressed="${(st.qt||"kelime")==="kelime"}">Kelime</button>
+    <button class="btn" data-qt="cumle" aria-pressed="${st.qt==="cumle"}">Cümlede</button>
+    <button class="btn" data-qt="bosluk" aria-pressed="${st.qt==="bosluk"}">Boşluk</button></div>
+  ${st.qt==="kelime"||!st.qt?`<div class="btns" style="justify-content:center">
     <button class="btn" data-dir="ar" aria-pressed="${st.dir==="ar"}">Arapça → Türkçe</button>
     <button class="btn" data-dir="tr" aria-pressed="${st.dir!=="ar"}">Türkçe → Arapça</button></div>`:""}
   <div class="score"><span class="pill n">✓ ${S.ok}</span><span class="pill r">✗ ${S.bad}</span><span class="pill g">Seri ${S.streak}</span><span class="pill">En iyi seri ${st.best}</span></div>`;
@@ -330,11 +362,11 @@ function soru(keep){
   if(i<0){
     main.innerHTML=scorebar()+`<div class="card done"><b>✓</b><div>${S.mode==="wrong"?"Bu seçimde yanlış yaptığınız kelime kalmadı.":"Bu seçimde sorulacak kelime kalmadı."}</div></div>`;
     bindBar();setActions(`<button class="act" style="background:var(--muted)" id="fin">Oturumu bitir</button>`);$("#fin").onclick=finish;return;}
-  S.cur=i;S.locked=false;const w=W[i],qt=qtOf(i),ar=qt==="cumle"||st.dir==="ar",o=options(i);S.qt=qt;
+  S.cur=i;S.locked=false;const w=W[i];let qt=qtOf(i),o=qt==="bosluk"?bOpts(i):null;if(qt==="bosluk"&&!o)qt=hasHl(i)?"cumle":"kelime";if(!o)o=options(i);const ar=qt==="cumle"||(qt==="kelime"&&st.dir==="ar");S.qt=qt;
   const tag=S.re.some(r=>r.i===i)?`<span class="pill r">Tekrar soru</span>`:st.w[i]?`<span class="pill r">Yanlışlarımdan</span>`:!st.c[i]&&!st.q[i]?`<span class="pill n">Yeni</span>`:"";
   main.innerHTML=scorebar()+`<div class="card"><div class="meta"><span class="pill g">#${i+1} · ${LVN[lvlOf(i)]}</span><span class="pill">${esc(w.t)}</span>${tag}</div>
-  ${qt==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(qsOf(i),w)}</p>${sayEx(qsOf(i))}`:ar?`<div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`:`<p class="prompt">Hangi kelime bu anlama gelir?</p><div class="qmean">${esc(w.a)}</div>`}
-  <div class="opts five">${o.map((j,n)=>`<button class="opt${ar?"":" ar"}" data-j="${j}"><span class="kb">${n+1}</span>${esc(ar?W[j].a:W[j].k)}</button>`).join("")}</div>
+  ${qt==="bosluk"?bHead(i):qt==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(qsOf(i),w)}</p>${sayEx(qsOf(i))}`:ar?`<div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`:`<p class="prompt">Hangi kelime bu anlama gelir?</p><div class="qmean">${esc(w.a)}</div>`}
+  <div class="opts five">${o.map((j,n)=>`<button class="opt${ar?"":" ar"}" data-j="${j}"><span class="kb">${n+1}</span>${esc(qt==="bosluk"?bLab(j):ar?W[j].a:W[j].k)}</button>`).join("")}</div>
   <button class="say" id="dunno">Bilmiyorum</button><div id="fb"></div></div>`;
   bindBar();
   main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.j));
@@ -343,7 +375,7 @@ function soru(keep){
 }
 function answer(j){
   if(S.locked)return;S.locked=true;
-  const i=S.cur,ok=j===i,d=today(),qt=S.qt||"kelime",ar=qt==="cumle"?false:st.dir==="ar";
+  const i=S.cur,ok=j===i,d=today(),qt=S.qt||"kelime",ar=qt==="cumle"||qt==="bosluk"?false:st.dir==="ar";
   main.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===i)x.classList.add("right");else if(+x.dataset.j===j)x.classList.add("wrong");});
   $("#dunno").hidden=true;
   const q=st.q[i]||[0,0];st.q[i]=q;
@@ -365,7 +397,7 @@ function answer(j){
   logDay(ok);save();stats();
   main.querySelector(".score").outerHTML=`<div class="score"><span class="pill n">✓ ${S.ok}</span><span class="pill r">✗ ${S.bad}</span><span class="pill g">Seri ${S.streak}</span><span class="pill">En iyi seri ${st.best}</span></div>`;
   if(ok){
-    const extra=qt==="cumle"?`<div class="note"><span style="font-family:var(--f-ar);font-size:1.3rem">${esc(W[i].k)}</span> = ${esc(W[i].a)}${qsOf(i)===W[i].s&&W[i].x?`<br><i>${esc(W[i].x)}</i>`:""}</div>`:"";
+    const extra=qt==="bosluk"?`<div class="note"><p class="ex" style="text-align:right">${hl(W[i].s,W[i])}</p>${W[i].x?`<i>${esc(W[i].x)}</i><br>`:""}<span style="font-family:var(--f-ar);font-size:1.3rem">${esc(W[i].k)}</span> = ${esc(W[i].a)}</div>`:qt==="cumle"?`<div class="note"><span style="font-family:var(--f-ar);font-size:1.3rem">${esc(W[i].k)}</span> = ${esc(W[i].a)}${qsOf(i)===W[i].s&&W[i].x?`<br><i>${esc(W[i].x)}</i>`:""}</div>`:"";
     $("#fb").innerHTML=`<div class="okmsg">Doğru${S.streak>=5&&S.streak%5===0?` · ${S.streak} soruluk seri!`:""}</div>${extra}`;
     clearTimeout(S.t);S.t=setTimeout(()=>{if(S.cur===i&&tab==="test")soru();},extra?3200:1100);
     setActions(`<button class="act" id="nx">Sonraki</button>`);$("#nx").onclick=()=>{clearTimeout(S.t);soru();};
@@ -470,9 +502,10 @@ function mergeBackup(o){
   st.best=Math.max(st.best,+b.best||0);return n;
 }
 
-const exTypes=i=>hasHl(i)?["ar","tr","cumle"]:["ar","tr"];
+const exTypes=i=>{const t=["ar","tr"];if(hasHl(i))t.push("cumle");if(bOK(i))t.push("bosluk","bosluk");return t;};
 function exBuild(i,t){
-  const w=W[i],o=options(i);if(o.length<5)return null;
+  const w=W[i];if(t==="bosluk"){const o=bOpts(i);return o?{i,t,head:bHead(i),o,labs:o.map(bLab),cls:" ar",ans:null}:null;}
+  const o=options(i);if(o.length<5)return null;
   const head=t==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(qsOf(i),w)}</p>${sayEx(qsOf(i))}`
     :t==="ar"?`<div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`:`<p class="prompt">Hangi kelime bu anlama gelir?</p><div class="qmean">${esc(w.a)}</div>`;
   const tr=t==="tr";return {i,t,head,o,labs:o.map(j=>tr?W[j].k:W[j].a),cls:tr?" ar":"",ans:null};
