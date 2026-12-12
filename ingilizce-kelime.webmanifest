@@ -1,0 +1,20 @@
+{
+  "name": "İngilizce 10.000 Kelime",
+  "short_name": "İngilizce 10.000",
+  "description": "YDS ve YÖKDİL ağırlıklı en sık 10.000 İngilizce kelimeyi aralıklı tekrarla ezberleme uygulaması.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "/sure-hafizasi/ingilizce-kelime.html",
+  "start_url": "/sure-hafizasi/ingilizce-kelime.html",
+  "scope": "/sure-hafizasi/ingilizce-kelime",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4ee",
+  "theme_color": "#2747a0",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icons/ingilizce-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/ingilizce-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/ingilizce-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
