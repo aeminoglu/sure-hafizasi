@@ -106,6 +106,11 @@ button:focus-visible,select:focus-visible,.search:focus-visible{outline:3px soli
 .okmsg{text-align:center;color:var(--ok);font-weight:600}
 .badmsg{color:var(--bad);font-weight:600;font-size:.95rem}
 .actions .in.two{grid-template-columns:1fr 1fr}
+.week{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
+.wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 .72rem var(--f-ui);color:var(--muted)}
+.wb{width:100%;max-width:34px;height:70px;border-radius:8px;background:var(--paper);display:flex;align-items:flex-end;overflow:hidden}
+.wf{width:100%;background:var(--lapis);opacity:.55}.wf.ok{background:var(--ok);opacity:1}
+.wn{min-height:1em}
 .sayrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .ex.q{font-size:1.25rem;text-align:center}
 .loading{text-align:center;color:var(--muted);padding:40px 0}
@@ -137,7 +142,7 @@ const LV=[[0,2000],[2000,5000],[5000,10000],[0,10000]], LVN=["Temel","Orta","İl
 const IV=[0,1,3,7,16,35,90]; // kutu → gün
 const LEARNED=4;
 let W=[],TUR=[];
-let st={c:{},lvl:0,tur:"",newPer:20,nd:{d:0,n:0},dir:"ar",qt:"kelime",log:{},q:{},w:{},best:0};
+let st={c:{},lvl:0,tur:"",newPer:20,nd:{d:0,n:0},dir:"ar",qt:"kelime",goal:50,log:{},q:{},w:{},best:0};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -157,8 +162,11 @@ function inFilter(i){
 function setActions(html,cls){if(!html){actions.hidden=true;actin.innerHTML="";return;}actin.className="in"+(cls?" "+cls:"");actin.innerHTML=html;actions.hidden=false;}
 function stats(){
   let l=0,s=0;for(const k in st.c){s++;if(st.c[k][0]>=LEARNED)l++;}
-  $("#stats").innerHTML=`<b>${l.toLocaleString("tr")}</b> öğrenildi · ${s.toLocaleString("tr")} görüldü`;
+  const n=dayN(today()),sk=streak();
+  $("#stats").innerHTML=`<b>${l.toLocaleString("tr")}</b> öğrenildi · ${s.toLocaleString("tr")} görüldü · bugün <b>${n}</b>/${st.goal}${n>=st.goal?" ✓":""}${sk>1?` · 🔥 ${sk} gün`:""}`;
 }
+const dayN=d=>{const r=st.log[d];return r?r[0]+r[1]:0;};
+function streak(){const d=today();let k=dayN(d)>=st.goal?d:d-1,n=0;while(dayN(k)>=st.goal){n++;k--;}return n;}
 function logDay(ok){const d=today();const r=st.log[d]||[0,0];r[ok?0:1]++;st.log[d]=r;}
 
 /* ---------- Kelime kartı ayrıntısı ---------- */
@@ -403,13 +411,33 @@ function ilerleme(){
   ${per.map((p,l)=>`<div class="mrow"><span>${LVN[l]} (${p[2].toLocaleString("tr")})</span><span class="track"><span class="fill" style="width:${100*p[1]/p[2]}%"></span><span class="fill s" style="width:${100*(p[0]-p[1])/p[2]}%"></span></span><span>%${Math.round(100*p[1]/p[2])}</span></div>`).join("")}
   <div class="note">Yeşil: öğrenilen (4. kutu ve üstü) · açık mavi: görülüp hâlâ tekrar edilen</div>
   <div class="note">Son 7 gün: ${wk[0]} doğru, ${wk[1]} yanlış cevap · Yanlışlarım: ${Object.keys(st.w).length} kelime · en uzun seri: ${st.best}</div></div>
+  <div class="card"><h3>Son 7 gün</h3>
+  <div class="week">${[6,5,4,3,2,1,0].map(k=>{const n=dayN(d-k),h=Math.min(100,Math.round(100*n/Math.max(st.goal,1)));const dt=new Date((d-k)*864e5);return `<div class="wd"><span class="wn">${n||""}</span><span class="wb"><span class="wf${n>=st.goal?" ok":""}" style="height:${h}%"></span></span><span class="wl">${["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][dt.getUTCDay()]}</span></div>`;}).join("")}</div>
+  <div class="note">Bugün ${dayN(d)} / ${st.goal} cevap · seri: ${streak()} gün. Çalış kartları ve Soru cevapları birlikte sayılır, hedefe ulaşılan günler yeşil görünür.</div>
+  <h3>Günlük hedef</h3><div class="btns">${[20,50,100,150].map(n=>`<button class="btn" data-goal="${n}" aria-pressed="${st.goal===n}">${n} cevap</button>`).join("")}</div></div>
+  <div class="card"><h3>Yedekleme</h3><div class="note" style="text-align:left">İlerleme yalnızca bu cihazın tarayıcısında durur. Yedek dosyasını indirip başka cihazda yükleyerek ilerlemenizi taşıyabilirsiniz. Yükleme, iki cihazdaki ilerlemeyi birleştirir, hiçbir kelimede geriye gidilmez.</div>
+  <div class="btns"><button class="btn" id="bkdown">Yedeği indir</button><button class="btn" id="bkup">Yedek yükle</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div><div class="note" id="bkmsg" style="text-align:left"></div></div>
   <div class="card"><h3>Günlük yeni kelime</h3><div class="btns">${[10,20,30,50].map(n=>`<button class="btn" data-np="${n}" aria-pressed="${st.newPer===n}">${n}</button>`).join("")}</div>
   <div class="note" style="text-align:left">Kelimeler sıklık sırasıyla gelir. Bildiğiniz kelime 1, 3, 7, 16, 35 ve 90 gün sonra yeniden sorulur, bilmediğiniz kelime aynı gün tekrar gelir.</div></div>
   <div class="card"><h3>Kaynak</h3><div class="note" style="text-align:left">Kelimeler ${esc(SRC)} içinden sözlük biçimine indirgenip sıklığa göre sıralandı. Akademik metinlerde sık geçen kelimelere ağırlık verildi. Anlamlar, eş anlamlılar, örnek cümleler ve çevirileri elle yazıldı.</div>
   <div class="btns"><button class="btn danger" id="reset">${resetArm?"Emin misiniz? Bütün ilerleme silinecek":"İlerlemeyi sıfırla"}</button></div></div>`;
+  main.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{st.goal=+b.dataset.goal;save();stats();ilerleme();});
+  $("#bkdown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,t:Date.now(),st})],{type:"application/json"}));a.download="ingilizce-10000-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("#bkmsg").textContent="Yedek dosyası indirildi.";};
+  $("#bkup").onclick=()=>$("#bkfile").click();
+  $("#bkfile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const n=mergeBackup(JSON.parse(t));save();queue=[];S=null;stats();ilerleme();$("#bkmsg").textContent=`Yedek yüklendi: ${n} kelimenin ilerlemesi eklendi ya da güncellendi.`;}).catch(()=>{$("#bkmsg").textContent="Bu dosya okunamadı. Bu uygulamadan indirilmiş bir yedek dosyası seçin.";});};
   main.querySelectorAll("[data-np]").forEach(b=>b.onclick=()=>{st.newPer=+b.dataset.np;save();queue=[];ilerleme();});
   $("#reset").onclick=()=>{if(!resetArm){resetArm=true;ilerleme();return;}resetArm=false;st.c={};st.log={};st.nd={d:0,n:0};st.q={};st.w={};st.best=0;S=null;save();queue=[];stats();ilerleme();};
   setActions("");
+}
+
+function mergeBackup(o){
+  if(!o||o.app!==KEY||!o.st||typeof o.st.c!=="object")throw 0;
+  const b=o.st,ok=k=>/^\d+$/.test(k)&&+k<W.length;let n=0;
+  for(const k in b.c){const v=b.c[k];if(!ok(k)||!Array.isArray(v)||v.length<2||!(v[0]>=0&&v[0]<=6)||!Number.isFinite(v[1]))continue;const c=st.c[k];if(!c||v[0]>c[0]||(v[0]===c[0]&&v[1]>c[1])){st.c[k]=[v[0],v[1]];n++;}}
+  for(const k in b.q||{}){const v=b.q[k];if(!ok(k)||!Array.isArray(v))continue;const q=st.q[k]||[0,0];st.q[k]=[Math.max(q[0],+v[0]||0),Math.max(q[1],+v[1]||0)];}
+  for(const k in b.w||{}){if(ok(k)&&!(st.c[k]&&st.c[k][0]>=LEARNED))st.w[k]=Math.max(st.w[k]||0,Math.min(2,+b.w[k]||0));}
+  for(const k in b.log||{}){const v=b.log[k];if(!/^\d+$/.test(k)||!Array.isArray(v))continue;const r=st.log[k]||[0,0];st.log[k]=[Math.max(r[0],+v[0]||0),Math.max(r[1],+v[1]||0)];}
+  st.best=Math.max(st.best,+b.best||0);return n;
 }
 
 /* ---------- Gezinme ---------- */
