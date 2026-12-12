@@ -1,0 +1,37 @@
+{
+  "name": "Geometri",
+  "short_name": "Geometri",
+  "description": "Adım adım, şekillerle geometri çalışma defteri.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "/sure-hafizasi/geometri.html",
+  "start_url": "/sure-hafizasi/geometri.html",
+  "scope": "/sure-hafizasi/geometri",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4ee",
+  "theme_color": "#2747a0",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/geo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/geo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/geo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
