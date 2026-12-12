@@ -234,7 +234,19 @@ function detail(i,withWord){
   ${w.e?`<div class="exl">Örnek cümle</div><p class="ex">${hl(w.e,w)}${w.x?`<span class="extr">${esc(w.x)}</span>`:""}</p>${sayEx(w.e)}`:""}`;
 }
 const canSay="speechSynthesis" in window;
-function say(t,r){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r||.9;speechSynthesis.speak(u);}catch(e){}}
+let VO=[];const nl=s=>(s||"").toLowerCase().replace("_","-");
+function loadV(){try{VO=speechSynthesis.getVoices().filter(v=>nl(v.lang).startsWith("en"));}catch(e){VO=[];}}
+if(canSay){loadV();try{speechSynthesis.addEventListener("voiceschanged",()=>{loadV();if(tab==="ilerleme")ilerleme();});}catch(e){}}
+function pickV(){if(!VO.length)loadV();if(!VO.length)return null;const P="en-us";return VO.find(v=>v.voiceURI===st.voice)||VO.find(v=>nl(v.lang)===P&&v.localService)||VO.find(v=>nl(v.lang)===P)||VO.find(v=>v.localService)||VO[0];}
+function say(t,r){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickV();if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-US";u.rate=r||.9;speechSynthesis.speak(u);}catch(e){}}
+function voiceCard(){
+  if(!canSay)return `<div class="card"><h3>Seslendirme</h3><div class="note">Bu tarayıcı seslendirmeyi desteklemiyor.</div></div>`;
+  const v=pickV();
+  return `<div class="card"><h3>Seslendirme</h3>${VO.length?`<div class="note" style="text-align:left">Okunuş telefonun kendi sesleriyle yapılır. Kulağınıza yanlış gelirse aşağıdan başka bir İngilizce ses seçip deneyin.</div>
+  <select id="vsel" style="width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 .95rem var(--f-ui);padding:6px">${VO.map(x=>`<option value="${esc(x.voiceURI)}"${v&&x.voiceURI===v.voiceURI?" selected":""}>${esc(x.name)} (${esc(x.lang)})</option>`).join("")}</select>
+  <div class="btns"><button class="btn" id="vtest">🔊 Dene</button></div>`
+  :`<div class="note" style="text-align:left">Telefonunuzda İngilizce ses bulunamadı, bu yüzden okunuş yanlış dilde yapılıyor olabilir. İngilizce sesi şöyle yükleyebilirsiniz:<br><b>Android:</b> Ayarlar › Genel yönetim (ya da Sistem) › Metin okuma çıkışı › Google Konuşma Hizmetleri › ⚙ › Ses verilerini yükle › İngilizce<br><b>iPhone:</b> Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › İngilizce<br>Yükledikten sonra uygulamayı kapatıp açın.</div>`}</div>`;
+}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say,+b.dataset.rate||0);});
 const sayEx=t=>canSay?`<span class="sayrow"><button class="say" data-say="${esc(t)}">🔊 Cümleyi dinle</button><button class="say" data-say="${esc(t)}" data-rate="0.6">🐢 Yavaş</button></span>`:"";
 const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}">🔊 Dinle</button>`:"";
@@ -469,12 +481,14 @@ function ilerleme(){
   <div class="week">${[6,5,4,3,2,1,0].map(k=>{const n=dayN(d-k),h=Math.min(100,Math.round(100*n/Math.max(st.goal,1)));const dt=new Date((d-k)*864e5);return `<div class="wd"><span class="wn">${n||""}</span><span class="wb"><span class="wf${n>=st.goal?" ok":""}" style="height:${h}%"></span></span><span class="wl">${["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][dt.getUTCDay()]}</span></div>`;}).join("")}</div>
   <div class="note">Bugün ${dayN(d)} / ${st.goal} cevap · seri: ${streak()} gün. Çalış kartları ve Soru cevapları birlikte sayılır, hedefe ulaşılan günler yeşil görünür.</div>
   <h3>Günlük hedef</h3><div class="btns">${[20,50,100,150].map(n=>`<button class="btn" data-goal="${n}" aria-pressed="${st.goal===n}">${n} cevap</button>`).join("")}</div></div>
+  ${voiceCard()}
   <div class="card"><h3>Yedekleme</h3><div class="note" style="text-align:left">İlerleme yalnızca bu cihazın tarayıcısında durur. Yedek dosyasını indirip başka cihazda yükleyerek ilerlemenizi taşıyabilirsiniz. Yükleme, iki cihazdaki ilerlemeyi birleştirir, hiçbir kelimede geriye gidilmez.</div>
   <div class="btns"><button class="btn" id="bkdown">Yedeği indir</button><button class="btn" id="bkup">Yedek yükle</button><input type="file" id="bkfile" accept=".json,application/json" hidden></div><div class="note" id="bkmsg" style="text-align:left"></div></div>
   <div class="card"><h3>Günlük yeni kelime</h3><div class="btns">${[10,20,30,50].map(n=>`<button class="btn" data-np="${n}" aria-pressed="${st.newPer===n}">${n}</button>`).join("")}</div>
   <div class="note" style="text-align:left">Kelimeler sıklık sırasıyla gelir. Bildiğiniz kelime 1, 3, 7, 16, 35 ve 90 gün sonra yeniden sorulur, bilmediğiniz kelime aynı gün tekrar gelir.</div></div>
   <div class="card"><h3>Kaynak</h3><div class="note" style="text-align:left">Kelimeler ${esc(SRC)} içinden sözlük biçimine indirgenip sıklığa göre sıralandı. Akademik metinlerde sık geçen kelimelere ağırlık verildi. Anlamlar, eş anlamlılar, örnek cümleler ve çevirileri elle yazıldı.</div>
   <div class="btns"><button class="btn danger" id="reset">${resetArm?"Emin misiniz? Bütün ilerleme silinecek":"İlerlemeyi sıfırla"}</button></div></div>`;
+  {const vs=$("#vsel");if(vs)vs.onchange=()=>{st.voice=vs.value;save();say("Hello, this is a test.");};const vt=$("#vtest");if(vt)vt.onclick=()=>say("Hello, this is a test.");}
   bindWrong();$("#exto").onclick=()=>show("sinav");
   main.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{st.goal=+b.dataset.goal;save();stats();ilerleme();});
   $("#bkdown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,t:Date.now(),st})],{type:"application/json"}));a.download="ingilizce-10000-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("#bkmsg").textContent="Yedek dosyası indirildi.";};
