@@ -102,6 +102,14 @@ button:focus-visible,select:focus-visible,.search:focus-visible{outline:3px soli
 .okmsg{text-align:center;color:var(--ok);font-weight:600}
 .badmsg{color:var(--bad);font-weight:600;font-size:.95rem}
 .actions .in.two{grid-template-columns:1fr 1fr}
+.opt.sel{border-color:var(--lapis);background:var(--lapis-soft);color:var(--lapis)}
+.pill.t{margin-inline-start:auto;font-weight:600}.pill.t.r{background:var(--bad-soft);color:var(--bad)}
+.exgrid{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+.exd{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 .78rem var(--f-ui);cursor:pointer;padding:0}
+.exd.on{background:var(--lapis-soft);color:var(--lapis);border-color:var(--lapis-soft)}.exd.cur{outline:2px solid var(--lapis)}
+.exbars{display:flex;gap:4px;align-items:flex-end;justify-content:space-between}
+.exr.ok .no{color:var(--ok)}.exr.no .no{color:var(--bad)}
+.act:disabled{opacity:.45;cursor:default}
 .week{display:flex;gap:6px;align-items:flex-end;justify-content:space-between}
 .wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 .72rem var(--f-ui);color:var(--muted)}
 .wb{width:100%;max-width:34px;height:70px;border-radius:8px;background:var(--paper);display:flex;align-items:flex-end;overflow:hidden}
@@ -119,6 +127,7 @@ button:focus-visible,select:focus-visible,.search:focus-visible{outline:3px soli
   <nav class="tabs" aria-label="Bölümler">
     <button data-tab="calis" aria-pressed="true">Çalış</button>
     <button data-tab="test" aria-pressed="false">Soru</button>
+    <button data-tab="sinav" aria-pressed="false">Sınav</button>
     <button data-tab="liste" aria-pressed="false">Liste</button>
     <button data-tab="ilerleme" aria-pressed="false">İlerleme</button>
   </nav>
@@ -412,6 +421,7 @@ function ilerleme(){
   <div class="note">Yeşil: öğrenilen (4. kutu ve üstü) · açık mavi: görülüp hâlâ tekrar edilen</div>
   <div class="note">Son 7 gün: ${wk[0]} doğru, ${wk[1]} yanlış cevap · Yanlışlarım: ${Object.keys(st.w).length} kelime · en uzun seri: ${st.best}</div></div>
   ${wrongCard()}
+  <div class="card"><h3>Deneme sınavları</h3>${exHist()}<div class="btns"><button class="btn" id="exto" aria-pressed="true">Deneme sınavına git</button></div></div>
   <div class="card"><h3>Son 7 gün</h3>
   <div class="week">${[6,5,4,3,2,1,0].map(k=>{const n=dayN(d-k),h=Math.min(100,Math.round(100*n/Math.max(st.goal,1)));const dt=new Date((d-k)*864e5);return `<div class="wd"><span class="wn">${n||""}</span><span class="wb"><span class="wf${n>=st.goal?" ok":""}" style="height:${h}%"></span></span><span class="wl">${["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][dt.getUTCDay()]}</span></div>`;}).join("")}</div>
   <div class="note">Bugün ${dayN(d)} / ${st.goal} cevap · seri: ${streak()} gün. Çalış kartları ve Soru cevapları birlikte sayılır, hedefe ulaşılan günler yeşil görünür.</div>
@@ -422,13 +432,13 @@ function ilerleme(){
   <div class="note" style="text-align:left">Kelimeler sıklık sırasıyla gelir. Bildiğiniz kelime 1, 3, 7, 16, 35 ve 90 gün sonra yeniden sorulur, bilmediğiniz kelime aynı gün tekrar gelir.</div></div>
   <div class="card"><h3>Kaynak</h3><div class="note" style="text-align:left">Kelimeler ${esc(SRC)} içinden sözlük biçimine indirgenip sıklığa göre sıralandı. Anlamlar elle yazıldı.</div>
   <div class="btns"><button class="btn danger" id="reset">${resetArm?"Emin misiniz? Bütün ilerleme silinecek":"İlerlemeyi sıfırla"}</button></div></div>`;
-  bindWrong();
+  bindWrong();$("#exto").onclick=()=>show("sinav");
   main.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{st.goal=+b.dataset.goal;save();stats();ilerleme();});
   $("#bkdown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,t:Date.now(),st})],{type:"application/json"}));a.download="haber-arapcasi-10000-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("#bkmsg").textContent="Yedek dosyası indirildi.";};
   $("#bkup").onclick=()=>$("#bkfile").click();
   $("#bkfile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const n=mergeBackup(JSON.parse(t));save();queue=[];S=null;stats();ilerleme();$("#bkmsg").textContent=`Yedek yüklendi: ${n} kelimenin ilerlemesi eklendi ya da güncellendi.`;}).catch(()=>{$("#bkmsg").textContent="Bu dosya okunamadı. Bu uygulamadan indirilmiş bir yedek dosyası seçin.";});};
   main.querySelectorAll("[data-np]").forEach(b=>b.onclick=()=>{st.newPer=+b.dataset.np;save();queue=[];ilerleme();});
-  $("#reset").onclick=()=>{if(!resetArm){resetArm=true;ilerleme();return;}resetArm=false;st.c={};st.log={};st.nd={d:0,n:0};st.q={};st.w={};st.best=0;S=null;save();queue=[];stats();ilerleme();};
+  $("#reset").onclick=()=>{if(!resetArm){resetArm=true;ilerleme();return;}resetArm=false;st.c={};st.log={};st.nd={d:0,n:0};st.q={};st.w={};st.best=0;st.ex=[];E=null;S=null;save();queue=[];stats();ilerleme();};
   setActions("");
 }
 
@@ -456,19 +466,104 @@ function mergeBackup(o){
   for(const k in b.q||{}){const v=b.q[k];if(!ok(k)||!Array.isArray(v))continue;const q=st.q[k]||[0,0];st.q[k]=[Math.max(q[0],+v[0]||0),Math.max(q[1],+v[1]||0)];}
   for(const k in b.w||{}){if(ok(k)&&!(st.c[k]&&st.c[k][0]>=LEARNED))st.w[k]=Math.max(st.w[k]||0,Math.min(2,+b.w[k]||0));}
   for(const k in b.log||{}){const v=b.log[k];if(!/^\d+$/.test(k)||!Array.isArray(v))continue;const r=st.log[k]||[0,0];st.log[k]=[Math.max(r[0],+v[0]||0),Math.max(r[1],+v[1]||0)];}
+  if(Array.isArray(b.ex)){const T=new Set((st.ex||[]).map(x=>x.t));for(const x of b.ex)if(x&&Number.isFinite(x.t)&&!T.has(x.t)&&x.n>0&&x.ok>=0&&x.ok<=x.n)(st.ex=st.ex||[]).push({t:x.t,n:+x.n,ok:+x.ok,s:+x.s||0,l:+x.l||0});if(st.ex)st.ex.sort((a,c)=>a.t-c.t);}
   st.best=Math.max(st.best,+b.best||0);return n;
+}
+
+const exTypes=i=>hasHl(i)?["ar","tr","cumle"]:["ar","tr"];
+function exBuild(i,t){
+  const w=W[i],o=options(i);if(o.length<5)return null;
+  const head=t==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(qsOf(i),w)}</p>${sayEx(qsOf(i))}`
+    :t==="ar"?`<div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`:`<p class="prompt">Hangi kelime bu anlama gelir?</p><div class="qmean">${esc(w.a)}</div>`;
+  const tr=t==="tr";return {i,t,head,o,labs:o.map(j=>tr?W[j].k:W[j].a),cls:tr?" ar":"",ans:null};
+}
+const exName=q=>`${W[q.i].a} · ${W[q.i].k}`;
+/* ---------- Deneme sınavı ---------- */
+let E=null,exOpen=-1;
+const EXT={20:15,40:30}; // soru sayısı → dakika
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function exHist(){
+  const L=(st.ex||[]).slice(-10);
+  if(!L.length)return `<div class="note">Henüz deneme sınavı çözmediniz.</div>`;
+  const avg=Math.round(L.reduce((a,x)=>a+100*x.ok/x.n,0)/L.length),best=Math.max(...(st.ex||[]).map(x=>Math.round(100*x.ok/x.n)));
+  return `<div class="exbars">${L.map(x=>{const p=Math.round(100*x.ok/x.n),dt=new Date(x.t);return `<div class="wd"><span class="wn">%${p}</span><span class="wb"><span class="wf${p>=70?" ok":""}" style="height:${Math.max(4,p)}%"></span></span><span class="wl">${dt.getDate()}.${dt.getMonth()+1}</span></div>`;}).join("")}</div>
+  <div class="note">Son ${L.length} denemenin ortalaması %${avg} · en iyi sonuç %${best} · toplam ${(st.ex||[]).length} deneme</div>
+  <div class="list">${L.slice().reverse().slice(0,5).map(x=>{const dt=new Date(x.t);return `<div class="row"><span class="no">%${Math.round(100*x.ok/x.n)}</span><span class="mn">${x.ok}/${x.n} doğru<small>${dt.toLocaleDateString("tr")} · ${LVN[x.l]??""} · ${fmtT(x.s)}</small></span></div>`;}).join("")}</div>`;
+}
+function sinav(){
+  if(E&&!E.done)return exQ();
+  if(E&&E.done)return exRes();
+  const p=pool(),seen=p.filter(i=>st.c[i]).length,src=st.exSrc==="seen"&&seen>=20?"seen":"all";
+  main.innerHTML=`<div class="card"><h3>Deneme sınavı</h3>
+  <div class="note" style="text-align:left">Karışık sorular süreyle çözülür, doğru cevaplar sınav bitince topluca gösterilir. Seviye ve tür yukarıdaki seçimlerden alınır. Yanlış yaptığınız kelimeler Yanlışlarım listesine eklenir.</div>
+  <h3>Soru sayısı</h3><div class="btns">${[20,40].map(n=>`<button class="btn" data-exn="${n}" aria-pressed="${(st.exN||20)===n}">${n} soru · ${EXT[n]} dk</button>`).join("")}</div>
+  <h3>Kelimeler</h3><div class="btns"><button class="btn" data-exs="all" aria-pressed="${src==="all"}">Seçili seviyenin tamamı</button><button class="btn" data-exs="seen" aria-pressed="${src==="seen"}" ${seen<20?"disabled":""}>Çalıştıklarım (${seen})</button></div>
+  ${seen<20?`<div class="note">Çalıştıklarım seçeneği bu seviyede en az 20 kelime gördükten sonra açılır.</div>`:""}</div>
+  <div class="card"><h3>Önceki denemeler</h3>${exHist()}</div>`;
+  main.querySelectorAll("[data-exn]").forEach(b=>b.onclick=()=>{st.exN=+b.dataset.exn;save();sinav();});
+  main.querySelectorAll("[data-exs]").forEach(b=>b.onclick=()=>{if(b.disabled)return;st.exSrc=b.dataset.exs;save();sinav();});
+  setActions(`<button class="act" id="exgo">Sınavı başlat</button>`);$("#exgo").onclick=()=>exStart(src);
+}
+function exStart(src){
+  const n=st.exN||20;let p=pool();if(src==="seen")p=p.filter(i=>st.c[i]);
+  shuf(p);const Q=[];
+  for(const i of p){if(Q.length>=n)break;const types=shuf(exTypes(i));let q=null;for(const t of types){q=exBuild(i,t);if(q)break;}if(q)Q.push(q);}
+  if(Q.length<5){main.innerHTML=`<div class="card done"><div>Bu seçimde sınav hazırlamaya yetecek kelime yok.</div></div>`;return;}
+  E={Q,k:0,t0:Date.now(),lim:EXT[n]*60,done:false,l:st.lvl};
+  clearInterval(exIv);exIv=setInterval(exTick,1000);exQ();
+}
+let exIv=0;
+function exLeft(){return Math.max(0,E.lim-Math.floor((Date.now()-E.t0)/1000));}
+function exTick(){if(!E||E.done){clearInterval(exIv);return;}const s=exLeft(),el=$("#extime");if(el){el.textContent=fmtT(s);el.classList.toggle("r",s<=60);}if(s<=0)exFinish(true);}
+function exQ(){
+  const q=E.Q[E.k];q.v=1;const na=E.Q.filter(x=>x.ans!=null).length;
+  main.innerHTML=`<div class="card"><div class="meta"><span class="pill g">Soru ${E.k+1} / ${E.Q.length}</span><span class="pill">${na} cevaplandı</span><span class="pill t" id="extime">${fmtT(exLeft())}</span></div>
+  ${q.head}
+  <div class="opts five">${q.o.map((j,n)=>`<button class="opt${q.cls}${q.ans===j?" sel":""}" data-j="${j}"><span class="kb">${n+1}</span>${esc(q.labs[n])}</button>`).join("")}</div>
+  <div class="exgrid">${E.Q.map((x,k)=>`<button class="exd${x.ans!=null?" on":""}${k===E.k?" cur":""}" data-k="${k}" aria-label="Soru ${k+1}">${k+1}</button>`).join("")}</div></div>`;
+  main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.ans=+b.dataset.j;main.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));clearTimeout(E.to);E.to=setTimeout(()=>{if(tab==="sinav"&&E&&!E.done&&E.Q[E.k]===q&&E.k<E.Q.length-1)exGo(1);},350);});
+  main.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{E.k=+b.dataset.k;exQ();});
+  const last=E.k===E.Q.length-1;
+  setActions(`<button class="act" style="background:var(--muted)" id="exp" ${E.k?"":"disabled"}>Önceki</button><button class="act${last?" bad":""}" id="exn">${last?"Sınavı bitir":"Sonraki"}</button>`,"two");
+  $("#exp").onclick=()=>exGo(-1);$("#exn").onclick=()=>last?exAsk():exGo(1);
+}
+function exGo(d){clearTimeout(E.to);const k=E.k+d;if(k<0)return;if(k>=E.Q.length)return exAsk();E.k=k;exQ();window.scrollTo(0,0);}
+function exAsk(){
+  const un=E.Q.filter(x=>x.ans==null).length;
+  if(!un)return exFinish(false);
+  setActions(`<button class="act" style="background:var(--muted)" id="exb">Sorulara dön</button><button class="act bad" id="exf">Yine de bitir (${un} boş)</button>`,"two");
+  $("#exb").onclick=()=>{const k=E.Q.findIndex(x=>x.ans==null);E.k=k<0?E.k:k;exQ();};$("#exf").onclick=()=>exFinish(false);
+}
+function exFinish(timeUp){
+  if(!E||E.done)return;clearInterval(exIv);clearTimeout(E.to);
+  E.done=true;E.up=timeUp;E.s=Math.min(E.lim,Math.round((Date.now()-E.t0)/1000));
+  let ok=0;for(const q of E.Q){if(q.ans===q.i)ok++;if(q.ans!=null)logDay(q.ans===q.i);if(q.ans!==q.i&&(q.ans!=null||q.v)){st.w[q.i]=2;}}
+  E.ok=ok;if(E.Q.some(q=>q.ans!=null))(st.ex=st.ex||[]).push({t:Date.now(),n:E.Q.length,ok,s:E.s,l:E.l});if(st.ex.length>100)st.ex=st.ex.slice(-100);
+  save();stats();exOpen=-1;if(tab==="sinav"){exRes();window.scrollTo(0,0);}
+}
+function exRes(){
+  const n=E.Q.length,p=Math.round(100*E.ok/n),bos=E.Q.filter(x=>x.ans==null).length;
+  main.innerHTML=`<div class="card done"><b>${E.ok}/${n}</b><div>%${p} doğru · ${n-E.ok-bos} yanlış · ${bos} boş · süre ${fmtT(E.s)}${E.up?" (süre doldu)":""}</div></div>
+  <div class="card"><h3>Cevaplar</h3><div class="note" style="text-align:left">Yanlış cevapladığınız ve görüp boş bıraktığınız kelimeler Yanlışlarım listesine eklendi. Satıra dokununca kelimenin ayrıntısı açılır.</div>
+  <div class="list">${E.Q.map((q,k)=>{const okk=q.ans===q.i,ci=q.o.indexOf(q.i),ai=q.ans==null?-1:q.o.indexOf(q.ans);
+    return `<div class="row exr${okk?" ok":" no"}${exOpen===k?" open":""}" data-xk="${k}"><span class="no">${k+1}</span><span class="mn">${esc(exName(q))}<small>${okk?"✓ ":"✗ "}${ai<0?"Boş bıraktınız":`Cevabınız: ${esc(q.labs[ai])}`}${okk?"":` · Doğrusu: ${esc(q.labs[ci])}`}</small></span>
+    ${exOpen===k?`<div class="rowx">${detail(q.i,true)}</div>`:""}</div>`;}).join("")}</div></div>
+  <div class="card"><h3>Önceki denemeler</h3>${exHist()}</div>`;
+  main.querySelectorAll("[data-xk]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-say]"))return;const k=+r.dataset.xk;exOpen=exOpen===k?-1:k;exRes();});
+  setActions(`<button class="act" id="exa">Yeni deneme</button>`);$("#exa").onclick=()=>{E=null;sinav();window.scrollTo(0,0);};
 }
 
 /* ---------- Gezinme ---------- */
 function show(t){tab=t;document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===t));
   $("#filters").hidden=t==="ilerleme";
-  if(t==="calis"){queue=[];calis();}else if(t==="test"){if(S)soru();else newSession("all");}else if(t==="liste")liste();else ilerleme();window.scrollTo(0,0);}
+  if(t==="calis"){queue=[];calis();}else if(t==="test"){if(S)soru();else newSession("all");}else if(t==="sinav")sinav();else if(t==="liste")liste();else ilerleme();window.scrollTo(0,0);}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 $("#lvl").value=st.lvl;$("#tur").value=st.tur;
 $("#lvl").onchange=e=>{st.lvl=+e.target.value;save();if(S)S.re=[];show(tab);};
 $("#tur").onchange=e=>{st.tur=e.target.value;save();show(tab);};
 document.addEventListener("keydown",e=>{
   if(e.target.matches("input,select"))return;
+  if(tab==="sinav"&&E&&!E.done){if(/^[1-5]$/.test(e.key)){const b=main.querySelectorAll(".opt")[+e.key-1];if(b)b.click();}else if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();exGo(1);}else if(e.key==="ArrowLeft")exGo(-1);return;}
   if(tab==="test"&&S){if(!S.locked&&/^[1-5]$/.test(e.key)){const b=main.querySelectorAll(".opt")[+e.key-1];if(b)b.click();}else if(S.locked&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const n=$("#nx");if(n)n.click();}return;}
   if(tab!=="calis")return;
   if(!shown&&(e.key===" "||e.key==="Enter")){e.preventDefault();reveal();}
