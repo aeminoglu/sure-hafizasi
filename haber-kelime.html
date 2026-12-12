@@ -50,6 +50,7 @@ select,.search{min-height:44px;font:500 1rem var(--f-ui);color:var(--ink);backgr
 .info b{font-family:var(--f-ar);font-size:1.25rem;font-weight:400;direction:rtl;display:block;min-height:1.6em}
 .ex{font-family:var(--f-ar);font-size:1.3rem;line-height:2;direction:rtl;text-align:right;background:var(--paper);border-radius:12px;padding:8px 12px;margin:0}
 .ex mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px}
+.extr{font-family:var(--f-ui);font-size:.95rem;line-height:1.45;color:var(--muted);margin:-4px 0 0;direction:ltr;text-align:left}
 .exl{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:-6px}
 .actions{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -173,10 +174,11 @@ function hl(ex,w){
   const test=n=>{
     if(!n)return false;
     if(n===K)return true;
-    const c1=n.replace(/^(و|ف)?(لل|ب|ل|ك|س)?(ال)?/,""),cs=[c1,n.replace(/^(و|ف)/,"")];
-    if(vb)cs.push(c1.replace(/^[يتنأا]/,""),c1.replace(/^(سي|ست|سن)/,""));
+    const c1=n.replace(/^(و|ف)?(لل|ب|ل|ك|س)?(ال)?/,""),cs=[n,c1,n.replace(/^(و|ف)/,""),n.replace(/^(لل|ب|ل|ك)?(ال)?/,"")];
+    if(vb){cs.push(c1.replace(/^[يتنأا]/,""),c1.replace(/^(سي|ست|سن)/,""),n.replace(/^(و|ف)?(س)?[يتنأا]/,""));}
     if(L.length<3)return cs.some(c=>c===K||c===L||(c.startsWith(K)&&c.length<=K.length+2&&K.length>=2&&!/^(ف|ب|ل|ك|و)$/.test(K)));
-    return cs.some(c=>c.startsWith(L)&&c.length<=L.length+5);
+    const L2=vb&&/^ا/.test(K)&&K.length>=4?L.slice(1):null;
+    return cs.some(c=>(c.startsWith(L)&&c.length<=L.length+5)||(L2&&c.startsWith(L2)&&c.length<=L2.length+4));
   };
   return ex.split(/(\s+)/).map(tok=>{
     if(/^\s+$/.test(tok))return tok;
@@ -189,7 +191,8 @@ function detail(i,withWord){
   return `${withWord?`<div class="big">${esc(w.k)}</div>`:""}
   <div class="mean">${esc(w.a)}</div>
   <div class="info"><div><small>Kök</small><b>${esc(w.r||"–")}</b></div><div><small>Vezin</small><b>${esc(w.v||"–")}</b></div><div><small>Tür</small><b style="font-family:var(--f-ui);font-size:.95rem;padding-top:6px">${esc(w.t)}</b></div></div>
-  ${w.e?`<div class="exl">Haberden örnek</div><p class="ex">${hl(w.e,w)}</p>${sayEx(w.e)}`:""}`;
+  ${w.s?`<div class="exl">Örnek cümle</div><p class="ex">${hl(w.s,w)}</p>${w.x?`<p class="extr">${esc(w.x)}</p>`:""}${sayEx(w.s)}`:""}
+  ${w.e?`<div class="exl">Haberden</div><p class="ex">${hl(w.e,w)}</p>${sayEx(w.e)}`:""}`;
 }
 const canSay="speechSynthesis" in window;
 function say(t,r){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=r||.85;speechSynthesis.speak(u);}catch(e){}}
@@ -289,7 +292,9 @@ function options(i){
   for(let g=0;out.length<5&&g<500;g++){const j=Math.max(0,Math.min(W.length-1,i+((Math.random()*800|0)-400)));if(j!==i&&!out.includes(j)&&!seen.has(W[j].a)&&!clash(i,j)){seen.add(W[j].a);out.push(j);}}
   return shuf(out);
 }
-const HL={};const hasHl=i=>i in HL?HL[i]:(HL[i]=!!W[i].e&&hl(W[i].e,W[i]).includes("<mark>"));
+const HL={};const mk=(t,w)=>!!t&&hl(t,w).includes("<mark>");
+const qsOf=i=>i in HL?HL[i]:(HL[i]=mk(W[i].s,W[i])?W[i].s:mk(W[i].e,W[i])?W[i].e:"");
+const hasHl=i=>!!qsOf(i);
 const qtOf=i=>st.qt==="cumle"&&hasHl(i)?"cumle":"kelime";
 const fitsQt=i=>st.qt!=="cumle"||hasHl(i);
 function scorebar(){
@@ -319,7 +324,7 @@ function soru(keep){
   S.cur=i;S.locked=false;const w=W[i],qt=qtOf(i),ar=qt==="cumle"||st.dir==="ar",o=options(i);S.qt=qt;
   const tag=S.re.some(r=>r.i===i)?`<span class="pill r">Tekrar soru</span>`:st.w[i]?`<span class="pill r">Yanlışlarımdan</span>`:!st.c[i]&&!st.q[i]?`<span class="pill n">Yeni</span>`:"";
   main.innerHTML=scorebar()+`<div class="card"><div class="meta"><span class="pill g">#${i+1} · ${LVN[lvlOf(i)]}</span><span class="pill">${esc(w.t)}</span>${tag}</div>
-  ${qt==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(w.e,w)}</p>${sayEx(w.e)}`:ar?`<div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`:`<p class="prompt">Hangi kelime bu anlama gelir?</p><div class="qmean">${esc(w.a)}</div>`}
+  ${qt==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(qsOf(i),w)}</p>${sayEx(qsOf(i))}`:ar?`<div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`:`<p class="prompt">Hangi kelime bu anlama gelir?</p><div class="qmean">${esc(w.a)}</div>`}
   <div class="opts five">${o.map((j,n)=>`<button class="opt${ar?"":" ar"}" data-j="${j}"><span class="kb">${n+1}</span>${esc(ar?W[j].a:W[j].k)}</button>`).join("")}</div>
   <button class="say" id="dunno">Bilmiyorum</button><div id="fb"></div></div>`;
   bindBar();
@@ -351,9 +356,9 @@ function answer(j){
   logDay(ok);save();stats();
   main.querySelector(".score").outerHTML=`<div class="score"><span class="pill n">✓ ${S.ok}</span><span class="pill r">✗ ${S.bad}</span><span class="pill g">Seri ${S.streak}</span><span class="pill">En iyi seri ${st.best}</span></div>`;
   if(ok){
-    const extra=qt==="cumle"?`<div class="note"><span style="font-family:var(--f-ar);font-size:1.3rem">${esc(W[i].k)}</span> = ${esc(W[i].a)}</div>`:"";
+    const extra=qt==="cumle"?`<div class="note"><span style="font-family:var(--f-ar);font-size:1.3rem">${esc(W[i].k)}</span> = ${esc(W[i].a)}${qsOf(i)===W[i].s&&W[i].x?`<br><i>${esc(W[i].x)}</i>`:""}</div>`:"";
     $("#fb").innerHTML=`<div class="okmsg">Doğru${S.streak>=5&&S.streak%5===0?` · ${S.streak} soruluk seri!`:""}</div>${extra}`;
-    clearTimeout(S.t);S.t=setTimeout(()=>{if(S.cur===i&&tab==="test")soru();},extra?2200:1100);
+    clearTimeout(S.t);S.t=setTimeout(()=>{if(S.cur===i&&tab==="test")soru();},extra?3200:1100);
     setActions(`<button class="act" id="nx">Sonraki</button>`);$("#nx").onclick=()=>{clearTimeout(S.t);soru();};
   }else{
     $("#fb").innerHTML=`<div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:10px">
@@ -472,7 +477,7 @@ document.addEventListener("keydown",e=>{
 let SRC="SaudiNewsNet haber derlemi";
 fetch("haber-kelime-veri.json").then(r=>r.json()).then(d=>{
   TUR=d.turler;SRC=d.kaynak||SRC;
-  W=d.k.map(x=>({k:x[0],t:TUR[x[1]],r:x[2],v:x[3],a:x[4],e:x[5],n:norm(x[0])}));
+  W=d.k.map(x=>({k:x[0],t:TUR[x[1]],r:x[2],v:x[3],a:x[4],e:x[5],s:x[6]||"",x:x[7]||"",n:norm(x[0])}));
   stats();show("calis");
 }).catch(()=>{main.innerHTML=`<div class="card note">Kelime listesi yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.</div>`;});
 
