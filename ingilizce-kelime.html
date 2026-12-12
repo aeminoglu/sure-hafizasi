@@ -53,6 +53,9 @@ select,.search{min-height:44px;font:500 1rem var(--f-ui);color:var(--ink);backgr
 .info small{letter-spacing:.04em!important}
 .chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;font-size:.88rem}
 .ex{font-family:var(--f-ar);font-size:1.08rem;line-height:1.6;text-align:left;background:var(--paper);border-radius:12px;padding:8px 12px;margin:0}
+.ex .blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--lapis);margin:0 2px}
+.row.w{grid-template-columns:46px minmax(0,1fr) auto auto}.row.w .rowx{grid-column:1/-1}
+.wx{border:0;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:0 6px}
 .ex mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px}
 .extr{display:block;font-family:var(--f-ui);font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .exl{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:-6px}
@@ -171,16 +174,48 @@ function logDay(ok){const d=today();const r=st.log[d]||[0,0];r[ok?0:1]++;st.log[
 
 /* ---------- Kelime kartı ayrıntısı ---------- */
 const IRR={be:"am is are was were been being",have:"has had having",do:"does did done doing",say:"said says",go:"went gone goes",get:"got gotten",make:"made",know:"knew known",think:"thought",take:"took taken",see:"saw seen",come:"came",give:"gave given",find:"found",tell:"told",become:"became",leave:"left",feel:"felt",bring:"brought",begin:"began begun",keep:"kept",hold:"held",write:"wrote written",stand:"stood",hear:"heard",let:"lets",mean:"meant",set:"sets",meet:"met",run:"ran",pay:"paid",sit:"sat",speak:"spoke spoken",lie:"lay lain lying",lead:"led",read:"reads",grow:"grew grown",lose:"lost",fall:"fell fallen",send:"sent",build:"built",understand:"understood",draw:"drew drawn",break:"broke broken",spend:"spent",cut:"cuts",rise:"rose risen",drive:"drove driven",buy:"bought",wear:"wore worn",choose:"chose chosen",win:"won",lay:"laid",wake:"woke woken",eat:"ate eaten",teach:"taught",catch:"caught",fight:"fought",throw:"threw thrown",sell:"sold",forget:"forgot forgotten",fly:"flew flown",sleep:"slept",hide:"hid hidden",shoot:"shot",hang:"hung",steal:"stole stolen",swim:"swam",ride:"rode ridden",shake:"shook shaken",freeze:"froze frozen",strike:"struck",bear:"bore born borne",seek:"sought",tear:"tore torn",bite:"bit bitten",dig:"dug",feed:"fed",forgive:"forgave forgiven",light:"lit",sink:"sank sunk",slide:"slid",spread:"spreads",stick:"stuck",swing:"swung",bind:"bound",child:"children",man:"men",woman:"women",person:"people",tooth:"teeth",foot:"feet",good:"better best",bad:"worse worst",well:"better best",far:"further farther",vie:"vying vied vies",stratum:"strata",fling:"flung",vertex:"vertices",index:"indices",matrix:"matrices",appendix:"appendices",cactus:"cacti",radius:"radii",alga:"algae",larva:"larvae",bacterium:"bacteria",datum:"data",medium:"media",curriculum:"curricula",center:"centre centres",fisherman:"fishermen",creep:"crept",overcome:"overcame",undertake:"undertook undertaken",spin:"spun",swear:"swore sworn",uphold:"upheld",withdraw:"withdrew withdrawn",forbid:"forbade forbidden",mislead:"misled",undergo:"underwent undergone",withstand:"withstood",foresee:"foresaw foreseen",override:"overrode overridden",overthrow:"overthrew overthrown",bleed:"bled",breed:"bred",flee:"fled",cling:"clung",sting:"stung",weave:"wove woven",shrink:"shrank shrunk",spit:"spat",sweep:"swept",weep:"wept",kneel:"knelt",lend:"lent",bend:"bent",grind:"ground",wind:"wound",tread:"trod trodden",arise:"arose arisen",awake:"awoke awoken",deal:"dealt",leap:"leapt",rebuild:"rebuilt",rewrite:"rewrote rewritten",undo:"undid undone",withhold:"withheld",strive:"strove striven",stride:"strode",ring:"rang rung",sing:"sang sung",drink:"drank drunk",shine:"shone",slay:"slew slain",seek:"sought",mouse:"mice",crisis:"crises",thesis:"theses",analysis:"analyses",phenomenon:"phenomena",criterion:"criteria",leaf:"leaves",knife:"knives",wolf:"wolves",shelf:"shelves",thief:"thieves",half:"halves",goose:"geese",ox:"oxen",fungus:"fungi",nucleus:"nuclei",stimulus:"stimuli",dwell:"dwelt",behold:"beheld",forsake:"forsook forsaken",outdo:"outdid outdone",oversee:"oversaw overseen",overhear:"overheard",outgrow:"outgrew outgrown",outrun:"outran",overeat:"overate",partake:"partook",smite:"smote",stink:"stank stunk",swell:"swollen",sow:"sown",mow:"mown",hew:"hewn",shed:"sheds"};
-function hl(ex,w){
+function matcher(w){
   const k=w.k.toLowerCase(),L=k.length>3?k.replace(/(e|y)$/,""):k,irr=new Set((IRR[k]||"").split(" ").concat(/man$/.test(k)?[k.slice(0,-3)+"men"]:[]));
+  const Y=/y$/.test(k)?k.slice(0,-1)+"i":null;
+  const t1=x=>x===k||irr.has(x)||(L.length>2&&x.startsWith(L)&&x.length<=L.length+4)||(Y&&x.startsWith(Y)&&x.length<=Y.length+4);
+  return n=>t1(n)||(n.includes("-")&&n.split("-").some(t1));
+}
+function hl(ex,w){
+  const m=matcher(w);
   return ex.split(/(\s+)/).map(tok=>{
     if(/^\s+$/.test(tok))return tok;
-    const n=tok.toLowerCase().replace(/[^a-z\-]/g,"");
-    const Y=/y$/.test(k)?k.slice(0,-1)+"i":null;
-    const t1=x=>x===k||irr.has(x)||(L.length>2&&x.startsWith(L)&&x.length<=L.length+4)||(Y&&x.startsWith(Y)&&x.length<=Y.length+4);
-    const hit=t1(n)||(n.includes("-")&&n.split("-").some(t1));
-    return hit?`<mark>${esc(tok)}</mark>`:esc(tok);
+    return m(tok.toLowerCase().replace(/[^a-z\-]/g,""))?`<mark>${esc(tok)}</mark>`:esc(tok);
   }).join("");
+}
+/* Boşluk doldurma: cümledeki kelimenin çekimini bulup çeldiricileri aynı çekimle verir */
+const cvc1=b=>/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(b);
+function inflect(b,t){
+  if(!t)return b;
+  if(t==="s")return /(s|x|z|ch|sh)$/.test(b)?b+"es":/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ies":b+"s";
+  if(t==="ed")return /e$/.test(b)?b+"d":/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ied":cvc1(b)?b+b.slice(-1)+"ed":b+"ed";
+  return /ie$/.test(b)?b.slice(0,-2)+"ying":/[^e]e$/.test(b)?b.slice(0,-1)+"ing":cvc1(b)?b+b.slice(-1)+"ing":b+"ing";
+}
+let ATT=null; // cümlelerde ve kelime ailelerinde gerçekten geçen biçimler
+function okInfl(b,t){ // çeldirici bu çekimle güvenle yazılabilir mi
+  if(!/^[a-z]+$/.test(b))return false;
+  if(t){if(!ATT){ATT=new Set();for(const w of W){(w.e||"").toLowerCase().split(/[^a-z]+/).forEach(x=>ATT.add(x));w.f.forEach(x=>ATT.add(x.toLowerCase()));}}
+    if(!ATT.has(inflect(b,t)))return false;}
+  if(t&&IRR[b])return false;
+  if((t==="ed"||t==="ing")&&!cvc1(b)&&/[^aeiou][aeiou][^aeiouwxy]$/.test(b))return false; // visit/occur belirsiz
+  return true;
+}
+const BI={};
+function bInfo(i){
+  if(i in BI)return BI[i];
+  const w=W[i],k=w.k.toLowerCase();let r=null;
+  if(w.e&&/^[a-z]+$/.test(k)){
+    const toks=w.e.split(/(\s+)/),m=matcher(w);let idx=-1,bad=false;
+    toks.forEach((t,j)=>{if(/^\s+$/.test(t))return;if(m(t.toLowerCase().replace(/[^a-z\-]/g,""))){if(idx>=0)bad=true;idx=j;}});
+    const mm=idx>=0&&!bad?toks[idx].match(/^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/):null;
+    if(mm){const f=mm[2].toLowerCase(),t=["","s","ed","ing"].find(t=>inflect(k,t)===f);
+      if(t!==undefined&&okInfl(k,t))r={toks,idx,pre:mm[1],post:mm[3],t,form:mm[2],cap:/^[A-Z]/.test(mm[2])&&!/^[A-Z]/.test(w.k)};}
+  }
+  return BI[i]=r;
 }
 function detail(i,withWord){
   const w=W[i];
@@ -251,7 +286,8 @@ function pool(){const p=[];for(let i=0;i<W.length;i++)if(inFilter(i))p.push(i);r
 /* ---------- Soru: beş şıklı, yanlışı tekrar soran akış ---------- */
 let S=null;
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
-function wrongList(){return Object.keys(st.w).map(Number).filter(i=>inFilter(i));}
+const missN=i=>(st.q[i]||[0,0])[1];
+function wrongList(){return Object.keys(st.w).map(Number).filter(i=>i<W.length).sort((a,b)=>missN(b)-missN(a)||a-b);}
 function newSession(mode){S={mode:mode||(S&&S.mode)||"all",n:0,ok:0,bad:0,streak:0,re:[],sw:new Set(),last:[],cur:-1,locked:false,first:true};soru();}
 function pickNext(){
   // 1) vakti gelen tekrar soru (yanlış yapılan kelime birkaç soru sonra yeniden gelir)
@@ -259,7 +295,7 @@ function pickNext(){
   if(S.re.length&&S.re[0].at<=S.n){return S.re[0].i;}
   const recent=new Set(S.last);
   if(S.mode==="wrong"){
-    const w=wrongList().filter(i=>!recent.has(i));
+    const w=wrongList().filter(i=>!recent.has(i)).slice(0,5);   // en çok yanlış yapılanlar önce
     if(w.length)return w[Math.random()*w.length|0];
     if(S.re.length)return S.re[0].i;
     const w2=wrongList();return w2.length?w2[0]:-1;
@@ -271,8 +307,8 @@ function pickNext(){
     if(due.length)return due[Math.random()*due.length|0];
   }
   // 3) sıklık sırasıyla henüz sorulmamış kelime
-  for(let i=0;i<W.length;i++)if(inFilter(i)&&!st.c[i]&&!st.q[i]&&!recent.has(i)&&(st.qt!=="es"||W[i].s.length))return i;
-  const p=pool().filter(i=>!recent.has(i)&&(st.qt!=="es"||W[i].s.length));return p.length?p[Math.random()*p.length|0]:-1;
+  for(let i=0;i<W.length;i++)if(inFilter(i)&&!st.c[i]&&!st.q[i]&&!recent.has(i)&&fitsQt(i))return i;
+  const p=pool().filter(i=>!recent.has(i)&&fitsQt(i));return p.length?p[Math.random()*p.length|0]:-1;
 }
 const mtok=a=>trLow(a).split(/[;,()\/]+/).map(x=>x.trim()).filter(x=>x.length>2);
 function clash(i,j){ // j, i'nin şıkkı olamayacak kadar yakın anlamlı mı
@@ -281,16 +317,17 @@ function clash(i,j){ // j, i'nin şıkkı olamayacak kadar yakın anlamlı mı
   if(w.s.some(x=>v.s.includes(x)))return true;
   const a=mtok(w.a),b=new Set(mtok(v.a));return a.some(x=>b.has(x));
 }
-function options(i){
-  const w=W[i],out=[i],seen=new Set([w.a]),cand=[];
+function options(i,pr){
+  const w=W[i],out=[i],seen=new Set([w.a]),cand=[];pr=pr||(()=>true);
   const t0=w.t.split(", ")[0];
-  for(let d=1;d<500&&cand.length<40;d++)for(const j of [i-d,i+d])if(j>=0&&j<W.length&&W[j].t.split(", ")[0]===t0&&!seen.has(W[j].a)&&!clash(i,j))cand.push(j);
+  for(let d=1;d<500&&cand.length<40;d++)for(const j of [i-d,i+d])if(j>=0&&j<W.length&&W[j].t.split(", ")[0]===t0&&!seen.has(W[j].a)&&!clash(i,j)&&pr(j))cand.push(j);
   shuf(cand);
   for(const j of cand){if(out.length>=5)break;if(!seen.has(W[j].a)){seen.add(W[j].a);out.push(j);}}
-  for(let g=0;out.length<5&&g<500;g++){const j=Math.max(0,Math.min(W.length-1,i+((Math.random()*800|0)-400)));if(j!==i&&!out.includes(j)&&!seen.has(W[j].a)&&!clash(i,j)){seen.add(W[j].a);out.push(j);}}
+  for(let g=0;out.length<5&&g<500;g++){const j=Math.max(0,Math.min(W.length-1,i+((Math.random()*800|0)-400)));if(j!==i&&!out.includes(j)&&!seen.has(W[j].a)&&!clash(i,j)&&pr(j)){seen.add(W[j].a);out.push(j);}}
   return shuf(out);
 }
-const qtOf=i=>st.qt==="es"&&!W[i].s.length?"kelime":st.qt==="cumle"&&!W[i].e?"kelime":st.qt||"kelime";
+const qtOf=i=>st.qt==="es"&&!W[i].s.length?"kelime":st.qt==="bosluk"&&!bInfo(i)?(W[i].e?"cumle":"kelime"):st.qt==="cumle"&&!W[i].e?"kelime":st.qt||"kelime";
+const fitsQt=i=>st.qt==="es"?W[i].s.length>0:st.qt==="bosluk"?!!bInfo(i):true;
 function scorebar(){
   const wn=wrongList().length;
   return `<div class="btns" style="justify-content:center">
@@ -299,7 +336,8 @@ function scorebar(){
   <div class="btns" style="justify-content:center">
     <button class="btn" data-qt="kelime" aria-pressed="${(st.qt||"kelime")==="kelime"}">Kelime</button>
     <button class="btn" data-qt="cumle" aria-pressed="${st.qt==="cumle"}">Cümlede</button>
-    <button class="btn" data-qt="es" aria-pressed="${st.qt==="es"}">Eş anlamlı</button></div>
+    <button class="btn" data-qt="es" aria-pressed="${st.qt==="es"}">Eş anlamlı</button>
+    <button class="btn" data-qt="bosluk" aria-pressed="${st.qt==="bosluk"}">Boşluk doldurma</button></div>
   ${(st.qt||"kelime")==="kelime"?`<div class="btns" style="justify-content:center">
     <button class="btn" data-dir="ar" aria-pressed="${st.dir==="ar"}">İngilizce → Türkçe</button>
     <button class="btn" data-dir="tr" aria-pressed="${st.dir!=="ar"}">Türkçe → İngilizce</button></div>`:""}
@@ -308,7 +346,7 @@ function scorebar(){
 function bindBar(){
   main.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{clearTimeout(S.t);S.mode=b.dataset.mode;S.last=[];soru();});
   main.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{st.dir=b.dataset.dir;save();soru(S.cur);});
-  main.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{clearTimeout(S.t);st.qt=b.dataset.qt;save();if(S.locked||S.cur<0||(st.qt==="es"&&!W[S.cur].s.length))soru();else soru(S.cur);});
+  main.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{clearTimeout(S.t);st.qt=b.dataset.qt;save();if(S.locked||S.cur<0||!fitsQt(S.cur))soru();else soru(S.cur);});
 }
 function soru(keep){
   if(!S)return newSession("all");
@@ -316,12 +354,17 @@ function soru(keep){
   if(i<0){
     main.innerHTML=scorebar()+`<div class="card done"><b>✓</b><div>${S.mode==="wrong"?"Bu seçimde yanlış yaptığınız kelime kalmadı.":"Bu seçimde sorulacak kelime kalmadı."}</div></div>`;
     bindBar();setActions(`<button class="act" style="background:var(--muted)" id="fin">Oturumu bitir</button>`);$("#fin").onclick=finish;return;}
-  S.cur=i;S.locked=false;const w=W[i],qt=qtOf(i),ar=qt!=="kelime"||st.dir==="ar",o=options(i);
+  S.cur=i;S.locked=false;const w=W[i];let qt=qtOf(i),B=qt==="bosluk"?bInfo(i):null,o;
+  if(B){o=options(i,j=>okInfl(W[j].k,B.t)&&j!==i);if(o.length<5){qt=W[i].e?"cumle":"kelime";B=null;}}
+  if(!B)o=options(i);
+  const ar=qt==="bosluk"?false:qt!=="kelime"||st.dir==="ar";
   S.qt=qt;S.syn=qt==="es"?w.s[Math.random()*Math.min(2,w.s.length)|0]:"";
-  const head=qt==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(w.e,w)}</p>${sayEx(w.e)}`
+  const cap=x=>B&&B.cap?x[0].toUpperCase()+x.slice(1):x;
+  const head=B?`<p class="prompt">Boşluğa hangi kelime gelir?</p><p class="ex q">${B.toks.map((t,j)=>j===B.idx?`${esc(B.pre)}<span class="blank"></span>${esc(B.post)}`:j===B.idx-2&&/^an?$/i.test(t)?esc(t[0])+"(n)":esc(t)).join("")}</p>`
+    :qt==="cumle"?`<p class="prompt">Vurgulanan kelime bu cümlede ne anlama gelir?</p><p class="ex q">${hl(w.e,w)}</p>${sayEx(w.e)}`
     :qt==="es"?`<p class="prompt">Anlamca en yakın kelime hangisi?</p><div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`
     :ar?`<div class="big">${esc(w.k)}</div>${sayBtn(w.k)}`:`<p class="prompt">Hangi kelime bu anlama gelir?</p><div class="qmean">${esc(w.a)}</div>`;
-  const lab=j=>qt==="es"?(j===i?S.syn:W[j].k):ar?W[j].a:W[j].k;
+  const lab=j=>B?(j===i?B.form:cap(inflect(W[j].k,B.t))):qt==="es"?(j===i?S.syn:W[j].k):ar?W[j].a:W[j].k;
   const tag=S.re.some(r=>r.i===i)?`<span class="pill r">Tekrar soru</span>`:st.w[i]?`<span class="pill r">Yanlışlarımdan</span>`:!st.c[i]&&!st.q[i]?`<span class="pill n">Yeni</span>`:"";
   main.innerHTML=scorebar()+`<div class="card"><div class="meta"><span class="pill g">#${i+1} · ${LVN[lvlOf(i)]}</span><span class="pill">${esc(w.t)}</span>${tag}</div>
   ${head}
@@ -334,7 +377,7 @@ function soru(keep){
 }
 function answer(j){
   if(S.locked)return;S.locked=true;
-  const i=S.cur,ok=j===i,d=today(),qt=S.qt||"kelime",ar=qt==="cumle"?false:qt==="es"?true:st.dir==="ar";
+  const i=S.cur,ok=j===i,d=today(),qt=S.qt||"kelime",ar=qt==="cumle"||qt==="bosluk"?false:qt==="es"?true:st.dir==="ar";
   main.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===i)x.classList.add("right");else if(+x.dataset.j===j)x.classList.add("wrong");});
   $("#dunno").hidden=true;
   const q=st.q[i]||[0,0];st.q[i]=q;
@@ -356,9 +399,9 @@ function answer(j){
   logDay(ok);save();stats();
   main.querySelector(".score").outerHTML=`<div class="score"><span class="pill n">✓ ${S.ok}</span><span class="pill r">✗ ${S.bad}</span><span class="pill g">Seri ${S.streak}</span><span class="pill">En iyi seri ${st.best}</span></div>`;
   if(ok){
-    const extra=qt==="cumle"&&W[i].x?`<div class="note">${esc(W[i].x)}</div>`:qt==="es"?`<div class="note">${esc(W[i].k)} = ${esc(W[i].a)}</div>`:"";
+    const extra=qt==="bosluk"?`<p class="ex">${hl(W[i].e,W[i])}</p>${W[i].x?`<div class="note">${esc(W[i].x)}</div>`:""}`:qt==="cumle"&&W[i].x?`<div class="note">${esc(W[i].x)}</div>`:qt==="es"?`<div class="note">${esc(W[i].k)} = ${esc(W[i].a)}</div>`:"";
     $("#fb").innerHTML=`<div class="okmsg">Doğru${S.streak>=5&&S.streak%5===0?` · ${S.streak} soruluk seri!`:""}</div>${extra}`;
-    clearTimeout(S.t);S.t=setTimeout(()=>{if(S.cur===i&&tab==="test")soru();},extra?2400:1100);
+    clearTimeout(S.t);S.t=setTimeout(()=>{if(S.cur===i&&tab==="test")soru();},qt==="bosluk"?3200:extra?2400:1100);
     setActions(`<button class="act" id="nx">Sonraki</button>`);$("#nx").onclick=()=>{clearTimeout(S.t);soru();};
   }else{
     $("#fb").innerHTML=`<div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:10px">
@@ -411,6 +454,7 @@ function ilerleme(){
   ${per.map((p,l)=>`<div class="mrow"><span>${LVN[l]} (${p[2].toLocaleString("tr")})</span><span class="track"><span class="fill" style="width:${100*p[1]/p[2]}%"></span><span class="fill s" style="width:${100*(p[0]-p[1])/p[2]}%"></span></span><span>%${Math.round(100*p[1]/p[2])}</span></div>`).join("")}
   <div class="note">Yeşil: öğrenilen (4. kutu ve üstü) · açık mavi: görülüp hâlâ tekrar edilen</div>
   <div class="note">Son 7 gün: ${wk[0]} doğru, ${wk[1]} yanlış cevap · Yanlışlarım: ${Object.keys(st.w).length} kelime · en uzun seri: ${st.best}</div></div>
+  ${wrongCard()}
   <div class="card"><h3>Son 7 gün</h3>
   <div class="week">${[6,5,4,3,2,1,0].map(k=>{const n=dayN(d-k),h=Math.min(100,Math.round(100*n/Math.max(st.goal,1)));const dt=new Date((d-k)*864e5);return `<div class="wd"><span class="wn">${n||""}</span><span class="wb"><span class="wf${n>=st.goal?" ok":""}" style="height:${h}%"></span></span><span class="wl">${["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"][dt.getUTCDay()]}</span></div>`;}).join("")}</div>
   <div class="note">Bugün ${dayN(d)} / ${st.goal} cevap · seri: ${streak()} gün. Çalış kartları ve Soru cevapları birlikte sayılır, hedefe ulaşılan günler yeşil görünür.</div>
@@ -421,6 +465,7 @@ function ilerleme(){
   <div class="note" style="text-align:left">Kelimeler sıklık sırasıyla gelir. Bildiğiniz kelime 1, 3, 7, 16, 35 ve 90 gün sonra yeniden sorulur, bilmediğiniz kelime aynı gün tekrar gelir.</div></div>
   <div class="card"><h3>Kaynak</h3><div class="note" style="text-align:left">Kelimeler ${esc(SRC)} içinden sözlük biçimine indirgenip sıklığa göre sıralandı. Akademik metinlerde sık geçen kelimelere ağırlık verildi. Anlamlar, eş anlamlılar, örnek cümleler ve çevirileri elle yazıldı.</div>
   <div class="btns"><button class="btn danger" id="reset">${resetArm?"Emin misiniz? Bütün ilerleme silinecek":"İlerlemeyi sıfırla"}</button></div></div>`;
+  bindWrong();
   main.querySelectorAll("[data-goal]").forEach(b=>b.onclick=()=>{st.goal=+b.dataset.goal;save();stats();ilerleme();});
   $("#bkdown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,v:1,t:Date.now(),st})],{type:"application/json"}));a.download="ingilizce-10000-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$("#bkmsg").textContent="Yedek dosyası indirildi.";};
   $("#bkup").onclick=()=>$("#bkfile").click();
@@ -430,6 +475,23 @@ function ilerleme(){
   setActions("");
 }
 
+let wOpen=-1,wAll=false;
+function wrongCard(){
+  const L=wrongList();
+  if(!L.length)return `<div class="card"><h3>Yanlışlarım</h3><div class="note">Listede kelime yok. Soru bölümünde yanlış cevapladığınız kelimeler buraya eklenir, iki kez doğru bildiğinizde listeden çıkar.</div></div>`;
+  const sh=wAll?L:L.slice(0,20);
+  return `<div class="card"><h3>Yanlışlarım (${L.length})</h3><div class="note" style="text-align:left">En çok yanlış yaptığınız kelimeler üstte. Bir kelime iki kez doğru bilinince listeden kendiliğinden çıkar. Satıra dokununca ayrıntısı açılır.</div>
+  <div class="list" id="wl">${sh.map(i=>{const w=W[i];return `<div class="row w${wOpen===i?" open":""}" data-wi="${i}"><span class="no">${i+1}</span><span class="mn">${esc(w.a)}<small>${missN(i)} kez yanlış · ${LVN[lvlOf(i)]}</small></span><span class="rar">${esc(w.k)}</span><button class="wx" data-wdel="${i}" title="Listeden çıkar" aria-label="${esc(w.k)} listeden çıkar">✕</button>
+  ${wOpen===i?`<div class="rowx">${sayBtn(w.k)}${detail(i,false)}</div>`:""}</div>`;}).join("")}</div>
+  ${L.length>20?`<div class="btns"><button class="btn" id="wmore">${wAll?"İlk 20'yi göster":"Hepsini göster ("+L.length+")"}</button></div>`:""}
+  <div class="btns"><button class="btn" id="wgo" aria-pressed="true">Yanlışlarımı çalış</button></div></div>`;
+}
+function bindWrong(){
+  main.querySelectorAll("[data-wi]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-say],[data-wdel]"))return;const i=+r.dataset.wi;wOpen=wOpen===i?-1:i;ilerleme();});
+  main.querySelectorAll("[data-wdel]").forEach(b=>b.onclick=()=>{delete st.w[+b.dataset.wdel];save();ilerleme();});
+  const m=$("#wmore");if(m)m.onclick=()=>{wAll=!wAll;ilerleme();};
+  const g=$("#wgo");if(g)g.onclick=()=>{S=null;tab="test";document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab==="test"));$("#filters").hidden=false;newSession("wrong");window.scrollTo(0,0);};
+}
 function mergeBackup(o){
   if(!o||o.app!==KEY||!o.st||typeof o.st.c!=="object")throw 0;
   const b=o.st,ok=k=>/^\d+$/.test(k)&&+k<W.length;let n=0;
