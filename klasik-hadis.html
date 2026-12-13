@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="stylesheet" href="fonts.css">
+<title>Hadisle Klasik Arapça</title>
+<style>
+:root{--paper:#f6f4ee;--card:#fffdf8;--ink:#1d2a44;--muted:#5e6577;--line:#dcd8cc;--lapis:#2747a0;--lapis-soft:#e6ebf8;--gold:#a8781c;--gold-soft:#f5ecd6;--ok:#2f7d55;--ok-soft:#e3f2ea;--bad:#b3402e;--bad-soft:#f8e4df}
+@media (prefers-color-scheme:dark){:root{--paper:#12161f;--card:#1a2130;--ink:#e8e6df;--muted:#a3a9b8;--line:#2e3747;--lapis:#8fa8f0;--lapis-soft:#222c45;--gold:#d9a94a;--gold-soft:#33291a;--ok:#6cc596;--ok-soft:#1c3328;--bad:#ec8d7c;--bad-soft:#3a211d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding:16px max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font:600 1.7rem/1.15 Literata,Georgia,serif;letter-spacing:-.01em;margin:4px 0 0}
+h1 span{display:block;font-family:Amiri,serif;color:var(--gold);font-weight:400;font-size:1.4rem;direction:rtl;text-align:left;margin-top:2px}
+.alt{color:var(--muted);font-size:.9rem;margin:0}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font:600 1.4rem Literata,serif;color:var(--lapis)}.kpi span{font-size:.75rem;color:var(--muted)}
+button{font:inherit;color:inherit}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.ana{background:var(--lapis);color:var(--card);border-color:var(--lapis)}
+.btn.tam{width:100%}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;width:100%}
+.mrow .no{width:38px;height:38px;border-radius:50%;background:var(--lapis-soft);color:var(--lapis);display:grid;place-items:center;font-weight:700}
+.mrow.bitti .no{background:var(--ok-soft);color:var(--ok)}
+.mrow b{display:block}.mrow small{color:var(--muted);font-size:.8rem}
+.mrow .yeni{font-size:.78rem;color:var(--gold);font-weight:600;white-space:nowrap}
+.ust{display:flex;align-items:center;gap:10px}.ust b{flex:1;min-width:0;font:600 1.1rem Literata,serif}
+.adim{display:flex;gap:6px}.adim button{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:.9rem}
+.adim button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.adim button.ok::after{content:" ✓";color:var(--ok)}.adim button.on.ok::after{color:inherit}
+.kel{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t a" "k a" "n n";gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.kel:last-child{border-bottom:0}
+.kel .a{grid-area:a;font-size:1.8rem;line-height:1.5;text-align:right}
+.kel .t{grid-area:t;font-weight:600;align-self:end}.kel .k{grid-area:k;font-size:.8rem;color:var(--muted);align-self:start}.kel .k .ar{font-size:1.05rem}
+.kel .n{grid-area:n;margin-top:6px;font-size:.85rem;color:var(--muted);background:var(--gold-soft);border-radius:8px;padding:6px 10px}
+.kel .n .ar,.not .ar{font-size:1.1rem}
+.rozet{font-size:.7rem;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle}
+.soru{text-align:center;display:flex;flex-direction:column;gap:12px}
+.soru .buyuk{font-size:2.3rem;line-height:1.6}.soru .trb{font:600 1.3rem Literata,serif;padding:10px 0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:8px 14px;text-align:center}
+.opt.ar{font-size:1.5rem}.opt.d{background:var(--ok-soft);border-color:var(--ok)}.opt.y{background:var(--bad-soft);border-color:var(--bad)}
+.not{font-size:.88rem;color:var(--muted);text-align:start;background:var(--gold-soft);border-radius:8px;padding:8px 10px}
+.metin{font-size:1.9rem;line-height:2.2;text-align:right}
+.metin span[data-k]{cursor:pointer;border-bottom:2px dotted var(--line);padding:0 1px}
+.metin span.sec{background:var(--lapis-soft);border-bottom-color:var(--lapis);border-radius:4px}
+.kaynak{font-size:.82rem;color:var(--muted)}
+.panel{min-height:78px;background:var(--lapis-soft);border-radius:12px;padding:10px 14px}
+.panel .a{font-size:1.5rem}.panel .t{font-weight:600}
+.ceviri{background:var(--paper);border-radius:10px;padding:10px 14px}
+.cizgi{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.cizgi i{display:block;height:100%;background:var(--ok)}
+footer{color:var(--muted);font-size:.78rem;text-align:center;margin-top:8px}footer a{color:var(--lapis)}
+</style></head><body><main id="app"></main>
+<footer>Deneme sürümü · Doç. Dr. Ali Eminoğlu · <a href="./">Diğer uygulamalar</a></footer>
+<script>
+const K={"khayr":["خَيْر","خ ي ر","hayır, iyilik; en hayırlı","Tamlamada üstünlük bildirir: خَيْرُكُمْ «sizin en hayırlınız»."],"man":["مَنْ","","kim; -en kimse",""],"taallama":["تَعَلَّمَ","ع ل م","öğrenmek",""],"quran":["الْقُرْآن","ق ر أ","Kur'an",""],"allama":["عَلَّمَ","ع ل م","öğretmek","تَعَلَّمَ öğrenmek, عَلَّمَ öğretmek: aynı kökün iki ayrı babı."],"yassara":["يَسَّرَ","ي س ر","kolaylaştırmak",""],"la":["لَا","","-me, -ma; değil","Meczum muzâriden önce yasaklama bildirir: لَا تَغْضَبْ «öfkelenme»."],"assara":["عَسَّرَ","ع س ر","zorlaştırmak",""],"bashshara":["بَشَّرَ","ب ش ر","müjdelemek",""],"naffara":["نَفَّرَ","ن ف ر","nefret ettirmek, ürkütüp uzaklaştırmak",""],"rajul":["رَجُل","ر ج ل","adam, erkek",""],"qala":["قَالَ","ق و ل","demek, söylemek",""],"nabi":["النَّبِيّ","ن ب أ","peygamber",""],"awsa":["أَوْصَى","و ص ي","tavsiyede bulunmak, öğüt vermek","أَوْصِنِي «bana tavsiyede bulun»."],"ghadiba":["غَضِبَ","غ ض ب","öfkelenmek",""],"raddada":["رَدَّدَ","ر د د","tekrar tekrar söylemek",""],"mirar":["مِرَارًا","م ر ر","defalarca","مَرَّة «kez» kelimesinin çoğulu."],"min":["مِنْ","","-den, -dan; -in bir parçası",""],"husn":["حُسْن","ح س ن","güzellik, iyilik",""],"islam":["إِسْلَام","س ل م","İslâm, Müslümanlık",""],"mar":["الْمَرْء","م ر أ","kişi, insan","Klasik metinlerde çok geçer, modern dilde nadirdir. اِمْرُؤ ile aynı kelimedir."],"tark":["تَرْك","ت ر ك","bırakmak, terk etmek",""],"ma":["مَا","","şey; -dığı şey",""],"ana":["عَنَى","ع ن ي","ilgilendirmek","Modern dilde çoğunlukla «kastetmek». Burada klasik anlamıyla «ilgilendirmek»: مَا لَا يَعْنِيهِ «kendisini ilgilendirmeyen şey»."],"amana":["آمَنَ","أ م ن","iman etmek",""],"ahad":["أَحَد","أ ح د","biri, herhangi biri",""],"hatta":["حَتَّى","","-inceye kadar, -medikçe",""],"ahabba":["أَحَبَّ","ح ب ب","sevmek, istemek",""],"akh":["أَخ","أ خ و","kardeş",""],"nafs":["نَفْس","ن ف س","kendi; can, nefis",""],"muslim":["مُسْلِم","س ل م","Müslüman",""],"salima":["سَلِمَ","س ل م","güvende olmak, zarar görmemek","مِنْ ile kullanılır: سَلِمَ مِنْهُ «ondan zarar görmedi»."],"lisan":["لِسَان","ل س ن","dil",""],"yad":["يَد","ي د ي","el",""],"muhajir":["مُهَاجِر","ه ج ر","hicret eden","Modern dilde «göçmen»."],"hajara":["هَجَرَ","ه ج ر","terk etmek, uzak durmak",""],"naha":["نَهَى","ن ه ي","yasaklamak","عَنْ ile kullanılır: نَهَى عَنْهُ «onu yasakladı»."],"allah":["اللّٰه","","Allah",""],"an":["عَنْ","","-den, -dan; hakkında",""],"laysa":["لَيْسَ","","değildir",""],"shadid":["الشَّدِيد","ش د د","güçlü, kuvvetli kimse","Modern dilde daha çok «şiddetli»."],"suraa":["الصُّرَعَة","ص ر ع","herkesi yere seren, pehlivan","فُعَلَة vezni bir işi çok yapanı bildirir. صَرَعَ «yere sermek»."],"innama":["إِنَّمَا","","ancak, sadece",""],"alladhi":["الَّذِي","","ki o, -en kimse",""],"malaka":["مَلَكَ","م ل ك","sahip olmak, hâkim olmak",""],"inda":["عِنْدَ","","yanında; sırasında",""],"ghadab":["الْغَضَب","غ ض ب","öfke",""],"amal":["عَمَل","ع م ل","amel, iş","Çoğulu أَعْمَال."],"niyya":["نِيَّة","ن و ي","niyet","Çoğulu نِيَّات."],"kull":["كُلّ","","her",""],"imru":["اِمْرُؤ","م ر أ","kişi","الْمَرْء kelimesinin belirsiz hâli. Sonu i'râba göre değişir: اِمْرُؤٌ، اِمْرَأً، اِمْرِئٍ."],"nawa":["نَوَى","ن و ي","niyet etmek",""],"kana":["كَانَ","ك و ن","idi, oldu","Muzâri fiille süreklilik bildirir: كَانَ يُؤْمِنُ «iman ediyor idi, iman eden»."],"yawm":["الْيَوْم","ي و م","gün",""],"akhir":["الْآخِر","أ خ ر","son","الْيَوْمُ الْآخِرُ «âhiret günü»."],"aw":["أَوْ","","veya",""],"samata":["صَمَتَ","ص م ت","susmak",""],"din":["الدِّين","د ي ن","din",""],"nasiha":["النَّصِيحَة","ن ص ح","samimiyet, içten bağlılık","Modern dilde «öğüt». Klasik asıl anlamı bir şeyin hâlis, katışıksız olmasıdır."],"li":["لِـ","","için; -e, -a",""],"kitab":["كِتَاب","ك ت ب","kitap",""],"rasul":["رَسُول","ر س ل","elçi, peygamber",""],"imam":["إِمَام","أ م م","önder, yönetici","Çoğulu أَئِمَّة."],"amma":["عَامَّة","ع م م","halkın geneli","Modern dilde عَامّ «genel»."]},M=[{"ad":"Kur'an öğrenen ve öğreten","kay":"Buhârî, Fezâilü'l-Kur'ân 21, no. 5027","tok":[["خَيْرُكُمْ","khayr"],["مَنْ","man"],["تَعَلَّمَ","taallama"],["الْقُرْآنَ","quran"],["وَعَلَّمَهُ","allama"],[".",null]],"tr":"Sizin en hayırlınız Kur'an'ı öğrenen ve öğretendir."},{"ad":"Kolaylaştırın","kay":"Buhârî, İlim 11, no. 69","tok":[["يَسِّرُوا","yassara"],["وَلَا","la"],["تُعَسِّرُوا","assara"],["،",null],["وَبَشِّرُوا","bashshara"],["وَلَا","la"],["تُنَفِّرُوا","naffara"],[".",null]],"tr":"Kolaylaştırın, zorlaştırmayın. Müjdeleyin, nefret ettirmeyin."},{"ad":"Öfkelenme","kay":"Buhârî, Edeb 76, no. 6116","tok":[["أَنَّ",null],["رَجُلًا","rajul"],["قَالَ","qala"],["لِلنَّبِيِّ","nabi"],["ﷺ",null],[":",null],["أَوْصِنِي","awsa"],[".",null],["قَالَ","qala"],[":",null],["لَا","la"],["تَغْضَبْ","ghadiba"],[".",null],["فَرَدَّدَ","raddada"],["مِرَارًا","mirar"],["،",null],["قَالَ","qala"],[":",null],["لَا","la"],["تَغْضَبْ","ghadiba"],[".",null]],"tr":"Bir adam Hz. Peygamber'e “Bana tavsiyede bulun” dedi. O da “Öfkelenme” buyurdu. Adam isteğini defalarca tekrarladı, Hz. Peygamber yine “Öfkelenme” buyurdu."},{"ad":"Kişiyi ilgilendirmeyen şey","kay":"Tirmizî, Zühd 11, no. 2317","tok":[["مِنْ","min"],["حُسْنِ","husn"],["إِسْلَامِ","islam"],["الْمَرْءِ","mar"],["تَرْكُهُ","tark"],["مَا","ma"],["لَا","la"],["يَعْنِيهِ","ana"],[".",null]],"tr":"Kendisini ilgilendirmeyen şeyi bırakması, kişinin Müslümanlığının güzelliğindendir."},{"ad":"Kardeşi için istemek","kay":"Buhârî, Îmân 7, no. 13","tok":[["لَا","la"],["يُؤْمِنُ","amana"],["أَحَدُكُمْ","ahad"],["حَتَّى","hatta"],["يُحِبَّ","ahabba"],["لِأَخِيهِ","akh"],["مَا","ma"],["يُحِبُّ","ahabba"],["لِنَفْسِهِ","nafs"],[".",null]],"tr":"Sizden biri, kendisi için istediğini kardeşi için de istemedikçe iman etmiş olmaz."},{"ad":"Müslüman ve muhâcir","kay":"Buhârî, Îmân 4, no. 10","tok":[["الْمُسْلِمُ","muslim"],["مَنْ","man"],["سَلِمَ","salima"],["الْمُسْلِمُونَ","muslim"],["مِنْ","min"],["لِسَانِهِ","lisan"],["وَيَدِهِ","yad"],["،",null],["وَالْمُهَاجِرُ","muhajir"],["مَنْ","man"],["هَجَرَ","hajara"],["مَا","ma"],["نَهَى","naha"],["اللّٰهُ","allah"],["عَنْهُ","an"],[".",null]],"tr":"Müslüman, dilinden ve elinden Müslümanların zarar görmediği kimsedir. Muhâcir de Allah'ın yasakladığı şeyi terk edendir."},{"ad":"Gerçek güçlü","kay":"Buhârî, Edeb 76, no. 6114","tok":[["لَيْسَ","laysa"],["الشَّدِيدُ","shadid"],["بِالصُّرَعَةِ","suraa"],["،",null],["إِنَّمَا","innama"],["الشَّدِيدُ","shadid"],["الَّذِي","alladhi"],["يَمْلِكُ","malaka"],["نَفْسَهُ","nafs"],["عِنْدَ","inda"],["الْغَضَبِ","ghadab"],[".",null]],"tr":"Güçlü kimse güreşte herkesi yenen değildir. Güçlü kimse ancak öfke anında kendine hâkim olandır."},{"ad":"Ameller niyetlere göredir","kay":"Buhârî, Bed'ü'l-vahy 1, no. 1","tok":[["إِنَّمَا","innama"],["الْأَعْمَالُ","amal"],["بِالنِّيَّاتِ","niyya"],["،",null],["وَإِنَّمَا","innama"],["لِكُلِّ","kull"],["امْرِئٍ","imru"],["مَا","ma"],["نَوَى","nawa"],[".",null]],"tr":"Ameller ancak niyetlere göredir. Herkes için ancak niyet ettiği şey vardır."},{"ad":"Ya hayır söylesin ya sussun","kay":"Buhârî, Edeb 31, no. 6018 (hadisin bir bölümü)","tok":[["مَنْ","man"],["كَانَ","kana"],["يُؤْمِنُ","amana"],["بِاللّٰهِ","allah"],["وَالْيَوْمِ","yawm"],["الْآخِرِ","akhir"],["فَلْيَقُلْ","qala"],["خَيْرًا","khayr"],["أَوْ","aw"],["لِيَصْمُتْ","samata"],[".",null]],"tr":"Allah'a ve âhiret gününe iman eden kimse ya hayır söylesin ya da sussun."},{"ad":"Din samimiyettir","kay":"Müslim, Îmân 95, no. 55","tok":[["الدِّينُ","din"],["النَّصِيحَةُ","nasiha"],[".",null],["قُلْنَا","qala"],[":",null],["لِمَنْ","li"],["؟",null],["قَالَ","qala"],[":",null],["لِلّٰهِ","allah"],["وَلِكِتَابِهِ","kitab"],["وَلِرَسُولِهِ","rasul"],["وَلِأَئِمَّةِ","imam"],["الْمُسْلِمِينَ","muslim"],["وَعَامَّتِهِمْ","amma"],[".",null]],"tr":"“Din samimiyettir.” Biz “Kime karşı?” diye sorduk. “Allah'a, Kitabına, Resulüne, Müslümanların yöneticilerine ve bütün Müslümanlara karşı” buyurdu."}];
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AR=/([؀-ۿﷲﷺ][؀-ۿﷲﷺ\s،؟]*)/g,arli=s=>esc(s).replace(AR,m=>`<span class="ar">${m}</span>`);
+const LSK="klasik-hadis-v1";let st={w:{},m:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(LSK)||"{}"));}catch(e){}
+const kaydet=()=>{try{localStorage.setItem(LSK,JSON.stringify(st));}catch(e){}};
+const gun=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),ARAL=[0,1,3,7,14,30];
+const kar=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+// her metnin kelimeleri ve o metinde ilk kez geçenler
+const gorulen=new Set();M.forEach(m=>{m.kel=[...new Set(m.tok.filter(t=>t[1]).map(t=>t[1]))];m.yeni=m.kel.filter(k=>!gorulen.has(k));m.kel.forEach(k=>gorulen.add(k));});
+const ogrenildi=k=>st.w[k]&&st.w[k].b>=1,bekleyen=()=>Object.keys(st.w).filter(k=>K[k]&&st.w[k].d<=gun());
+function isle(k,ok){const g=gun(),s=st.w[k]||{b:0,d:g};if(ok){if(s.b===0||s.d<=g){s.b=Math.min(5,s.b+1);s.d=g+ARAL[s.b];}}else{s.b=1;s.d=g+1;}st.w[k]=s;kaydet();}
+let arSes=null;const SS=window.speechSynthesis;
+function sesBul(){try{const v=SS.getVoices().filter(x=>/^ar/i.test(x.lang));arSes=v.find(x=>/google/i.test(x.name))||v[0]||null;}catch(e){}}
+if(SS){sesBul();try{SS.addEventListener("voiceschanged",sesBul);}catch(e){}}
+function oku(t){if(!SS||!arSes)return;SS.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=arSes;u.lang=arSes.lang;u.rate=.8;SS.speak(u);}
+
+function ana(){const top=Object.keys(K).length,og=Object.keys(K).filter(ogrenildi).length,bm=M.filter((m,i)=>st.m[i]&&st.m[i].o).length,bk=bekleyen();
+  app.innerHTML=`<div><h1>Hadisle Klasik Arapça<span>العربية بالحديث</span></h1><p class="alt">Önce metnin kelimelerini öğrenin, sonra hadisi aslından okuyun.</p></div>
+  <div class="kpis"><div class="kpi"><b>${bm}/${M.length}</b><span>okunan hadis</span></div><div class="kpi"><b>${og}/${top}</b><span>öğrenilen kelime</span></div><div class="kpi"><b>${bk.length}</b><span>bugün tekrar</span></div></div>
+  ${bk.length?`<button class="btn ana tam" id="tekrar">Kelimeleri tekrar et (${Math.min(bk.length,15)})</button>`:""}
+  <div class="mlist">${M.map((m,i)=>{const b=st.m[i]&&st.m[i].o;return `<button class="mrow${b?" bitti":""}" data-i="${i}"><span class="no">${b?"✓":i+1}</span><span><b>${esc(m.ad)}</b><small>${esc(m.kay)}</small></span><span class="yeni">${m.yeni.length} yeni kelime</span></button>`;}).join("")}</div>`;
+  app.querySelectorAll(".mrow").forEach(b=>b.onclick=()=>metin(+b.dataset.i,"k"));
+  if($("#tekrar"))$("#tekrar").onclick=()=>quiz(kar(bk).slice(0,15),"Tekrar",ana,null);window.scrollTo(0,0);}
+
+function ustBar(i,adim){const m=M[i],d=st.m[i]||{};
+  return `<div class="ust"><button class="btn" id="geri">←</button><b>${i+1}. ${esc(m.ad)}</b></div>
+  <div class="adim"><button data-a="k" class="${adim==="k"?"on":""}${d.k?" ok":""}">1 Kelimeler</button><button data-a="s" class="${adim==="s"?"on":""}${d.s?" ok":""}">2 Soru</button><button data-a="o" class="${adim==="o"?"on":""}${d.o?" ok":""}">3 Metin</button></div>`;}
+function bagla(i){$("#geri").onclick=ana;app.querySelectorAll(".adim button").forEach(b=>b.onclick=()=>metin(i,b.dataset.a));}
+function isaret(i,a){st.m[i]=st.m[i]||{};st.m[i][a]=1;kaydet();}
+function metin(i,adim){const m=M[i];
+  if(adim==="k"){
+    app.innerHTML=ustBar(i,"k")+`<div class="card">${m.kel.map(k=>{const w=K[k];return `<div class="kel"><div class="t">${esc(w[2])}${m.yeni.includes(k)?'<span class="rozet">yeni</span>':""}</div><div class="a ar">${w[0]}</div><div class="k">${w[1]?`kök <span class="ar">${w[1]}</span>`:"edat"}</div>${w[3]?`<div class="n">${arli(w[3])}</div>`:""}</div>`;}).join("")}</div>
+    <button class="btn ana tam" id="ileri">Soruya geç</button>`;
+    bagla(i);$("#ileri").onclick=()=>{isaret(i,"k");metin(i,"s");};
+  }else if(adim==="s"){isaret(i,"k");quiz(kar(m.kel),m.ad,()=>metin(i,"o"),i);
+  }else{
+    app.innerHTML=ustBar(i,"o")+`<div class="card"><div class="metin ar">${m.tok.map(t=>t[1]?`<span data-k="${t[1]}">${t[0]}</span>`:esc(t[0])).join(" ").replace(/ ([.،:؟])/g,"$1")}</div><div class="kaynak">${esc(m.kay)}</div></div>
+    <div class="panel" id="panel"><span class="alt">Anlamını görmek için bir kelimeye dokunun.</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cev">Türkçesini göster</button>${arSes?'<button class="btn" id="dinle">▶ Dinle</button>':""}</div>
+    <div class="ceviri" id="ceviri" hidden>${esc(m.tr)}</div>
+    <button class="btn ana tam" id="bitir">${i+1<M.length?"Okudum, sıradaki hadis":"Okudum, bitir"}</button>`;
+    bagla(i);
+    app.querySelectorAll(".metin span[data-k]").forEach(s=>s.onclick=()=>{app.querySelectorAll(".metin .sec").forEach(x=>x.classList.remove("sec"));s.classList.add("sec");const w=K[s.dataset.k];
+      $("#panel").innerHTML=`<div><span class="a ar">${w[0]}</span> <span class="t">${esc(w[2])}</span></div>${w[1]?`<div class="kaynak">kök <span class="ar">${w[1]}</span></div>`:""}${w[3]?`<div class="kaynak">${arli(w[3])}</div>`:""}`;});
+    $("#cev").onclick=()=>{$("#ceviri").hidden=!$("#ceviri").hidden;};
+    if($("#dinle"))$("#dinle").onclick=()=>oku(m.tok.map(t=>t[0]).join(" "));
+    $("#bitir").onclick=()=>{isaret(i,"o");i+1<M.length?metin(i+1,"k"):ana();};
+  }window.scrollTo(0,0);}
+
+function secenek(k,alan){const d=kar(Object.keys(K).filter(x=>x!==k&&K[x][alan]!==K[k][alan])),o=[],g=new Set([K[k][alan]]);
+  for(const x of d){if(o.length>=4)break;if(g.has(K[x][alan]))continue;g.add(K[x][alan]);o.push(x);}
+  o.splice(Math.floor(Math.random()*5),0,k);return o;}
+function quiz(ids,ad,sonra,mi){const kuy=ids.map(k=>({k,ilk:true})),top=kuy.length;let n=0,d=0;
+  const sor=()=>{if(!kuy.length)return bit();const q=kuy.shift(),w=K[q.k],ters=Math.random()<.4,op=secenek(q.k,ters?0:2);
+    app.innerHTML=(mi!=null?ustBar(mi,"s"):`<div class="ust"><button class="btn" id="geri">←</button><b>${esc(ad)}</b></div>`)+
+    `<div class="cizgi"><i style="width:${100*n/top}%"></i></div>
+    <div class="card soru">${ters?`<div class="trb">${esc(w[2])}</div><div class="alt">Arapçası hangisi?</div>`:`<div class="buyuk ar">${w[0]}</div><div class="alt">Anlamı hangisi?</div>`}
+    <div class="opts">${op.map(x=>`<button class="opt${ters?" ar":""}" data-x="${x}">${ters?K[x][0]:esc(K[x][2])}</button>`).join("")}</div><div id="fb"></div></div>`;
+    if(mi!=null)bagla(mi);else $("#geri").onclick=ana;
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.x===q.k;
+      app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.x===q.k)x.classList.add("d");else if(x===b)x.classList.add("y");});
+      if(q.ilk){n++;if(ok)d++;isle(q.k,ok);}if(!ok)kuy.push({k:q.k,ilk:false});
+      $("#fb").innerHTML=`<div class="not"><b>${ok?"Doğru.":"Doğrusu:"}</b> <span class="ar">${w[0]}</span> ${esc(w[2])}${w[3]?"<br>"+arli(w[3]):""}</div><button class="btn ana tam" id="son" style="margin-top:10px">${kuy.length?"Sonraki":"Bitir"}</button>`;
+      $("#son").onclick=sor;$("#son").scrollIntoView({block:"nearest"});});};
+  const bit=()=>{if(mi!=null)isaret(mi,"s");
+    app.innerHTML=`<div class="card soru"><div class="trb">${esc(ad)}</div><div>${d} / ${top} kelimeyi ilk seferde bildiniz.</div><button class="btn ana tam" id="dv">${mi!=null?"Şimdi metni okuyun":"Ana ekrana dön"}</button></div>`;$("#dv").onclick=sonra;};
+  sor();window.scrollTo(0,0);}
+ana();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
