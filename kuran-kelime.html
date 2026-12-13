@@ -3,7 +3,10 @@
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="fonts.css">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="icons/kuran-kelime-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="kuran-kelime.webmanifest">
+<link rel="apple-touch-icon" href="icons/kuran-kelime-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kur'an Kelime">
 <title>Kur'an Kelimeleri</title>
 <style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 /* Layout: tek sütun, telefon ölçüsünde kart; üstte mod sekmeleri, ortada soru, altta seçenekler. Mushaf kâğıdı + lâcivert mürekkep + tezhip altını */
@@ -171,6 +174,7 @@ nav.tabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--
 @media (max-width:520px){.prog .kpis{grid-template-columns:repeat(2,1fr)}.kkar{font-size:2rem}.kmrow{grid-template-columns:110px 1fr 58px}}
 .ydsq{background:var(--paper);border-radius:12px;padding:12px 14px;text-align:start;line-height:1.6;margin-bottom:10px}.ydsq .ar{font-family:var(--f-ar);font-size:1.28rem;line-height:1.95;text-align:right}.ydsq .sp{height:8px}.ydsq>div:last-child{font-weight:700}.wrow .ydsq{margin:0 0 6px;font-size:.95rem}.filter select{flex:1 1 140px}select{max-width:100%}.mrow span[dir=rtl]{font-family:var(--f-ar);font-size:1.05rem}.kind[dir=rtl]{font-family:var(--f-ar);font-size:1rem;letter-spacing:0;text-transform:none}.sh[dir=rtl]{font-family:var(--f-ar);font-size:1.15rem}.ydsq .dolu{color:var(--ok);font-weight:700}
 
+.kur{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 2px}.kur button,.kur a{border:1px solid var(--gold,#c9a14a);background:transparent;color:inherit;font:600 .85rem var(--f-ui,inherit);padding:7px 13px;border-radius:999px;cursor:pointer;text-decoration:none}.kur p{flex-basis:100%;margin:4px 0 0;font-size:.85rem;color:var(--muted)}
 .kset small{display:block;font-size:.72rem;color:var(--muted);font-weight:400}
 .kkart .kkar{font-size:2.6rem}
 .kmeta{font-size:.82rem;color:var(--muted)}
@@ -194,6 +198,7 @@ details.svl{margin:8px 0}details.svl summary{cursor:pointer;padding:8px 0;list-s
   <header>
     <h1>Kur'an Kelimeleri<span>مفردات القرآن</span></h1>
     <div class="stats" id="stats"></div>
+    <div class="kur" id="kur" hidden><button id="kurBtn" type="button">📲 Telefona uygulama olarak ekle</button><p id="kurNot" hidden></p></div>
   </header>
   <nav class="tabs" id="tabs" aria-label="Bölüm">
     <button data-mode="setler" aria-pressed="true">Kelimeler</button>
@@ -310,4 +315,12 @@ function ilerleme(){const GUN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"],ds=[]
   $("#sif").onclick=e=>{if(e.target.dataset.e){st={w:{},d:{},m:"ilerleme"};save();ilerleme();istat();}else{e.target.dataset.e=1;e.target.textContent="Emin misiniz? Tekrar basın";}};}
 mod(["setler","tekrar","eksik","liste","ilerleme"].includes(st.m)?st.m:"setler");
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+(function(){const K=document.getElementById("kur"),B=document.getElementById("kurBtn"),N=document.getElementById("kurNot"),ua=navigator.userAgent;
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;
+const WV=/; wv\)/.test(ua),IOS=/iPhone|iPad|iPod/.test(ua);let dp=null;K.hidden=false;
+if(WV){B.outerHTML='<a href="'+location.href.replace(/^https:/,"http:")+'">Chrome’da aç</a>';N.hidden=false;N.textContent="Uygulama olarak eklemek için sayfayı Chrome'da açın, sonra bu düğmeye basın.";return;}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;});
+window.addEventListener("appinstalled",()=>{K.hidden=true;});
+B.onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==="accepted")K.hidden=true;return;}
+N.hidden=false;N.textContent=IOS?"Safari'de alttaki Paylaş düğmesine (□↑) basın, sonra “Ana Ekrana Ekle”yi seçin.":"Chrome'da sağ üstteki ⋮ menüsünü açın, “Uygulamayı yükle” ya da “Ana ekrana ekle”yi seçin.";};})();
 </script></body></html>
