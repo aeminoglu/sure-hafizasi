@@ -4,7 +4,7 @@
  "lang": "tr",
  "id": "/sure-hafizasi/kisa-sureler.html",
  "start_url": "/sure-hafizasi/kisa-sureler.html",
- "scope": "/sure-hafizasi/",
+ "scope": "/sure-hafizasi/kisa-sureler",
  "display": "standalone",
  "background_color": "#f5f2ea",
  "theme_color": "#1f5f4a",
