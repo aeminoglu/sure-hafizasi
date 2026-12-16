@@ -3,7 +3,10 @@
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12161f" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="fonts.css">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="icons/belagat-eserleri-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="belagat-eserleri.webmanifest">
+<link rel="apple-touch-icon" href="icons/belagat-eserleri-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>كتب البلاغة · Belâgat Eserleri</title>
 <style>[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
 /* Layout: tek sütun, telefon ölçüsünde kart; üstte mod sekmeleri, ortada soru, altta seçenekler. Mushaf kâğıdı + lâcivert mürekkep + tezhip altını */
@@ -179,6 +182,7 @@ html[dir=rtl] h1{font-family:var(--f-ar)}
 .dil{display:flex;gap:6px;margin-top:8px}.dil button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 14px;border-radius:999px;cursor:pointer;font-size:.85rem}
 .dil button[aria-pressed=true]{background:var(--lapis);color:#fff;border-color:var(--lapis)}
 .dil button[data-dil=ar]{font-family:var(--f-ar);font-size:1rem}.dil button[data-dil=tr]{font-family:var(--f-ui)}
+.kur{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.kur button,.kur a{border:1px solid var(--gold);background:transparent;color:inherit;font-weight:600;font-size:.9rem;padding:7px 14px;border-radius:999px;cursor:pointer;text-decoration:none}.kur p{flex-basis:100%;margin:4px 0 0;font-size:.9rem;color:var(--muted)}
 .kset small{display:block;font-size:.76rem;color:var(--muted);font-weight:400}
 details.svl{margin:8px 0}details.svl summary{cursor:pointer;padding:8px 0;list-style:revert}details.svl summary small{color:var(--muted);font-size:.8rem;margin-inline-start:6px}
 .ek{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:start;width:100%}
@@ -213,6 +217,7 @@ html[dir=rtl] .opt{font-size:1.15rem;line-height:1.8}html[dir=rtl] .opt.uzun{fon
   <header>
     <h1 id="bas"></h1>
     <div class="stats" id="stats"></div>
+    <div class="kur" id="kur" hidden><button id="kurBtn" type="button"></button><p id="kurNot" hidden></p></div>
     <div class="dil" id="dil"><button data-dil="ar">العربية</button><button data-dil="tr">Türkçe</button></div>
   </header>
   <nav class="tabs" id="tabs" aria-label="القسم"></nav>
@@ -245,6 +250,7 @@ ar:{bas:"كتب البلاغة<span>مئة كتاب</span>",tabs:["الكتب","
  qE:(t,a)=>`في أيّ قرن هجري توفي ${a} مؤلف «${t}»؟`,qH:"أيّ هذه الكتب أقدمها، أي توفي مؤلفه قبل غيره؟",asir:n=>`القرن ${["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر"][n]}`,
  qF:{serh:t=>`«${t}» شرحٌ على أيّ كتاب؟`,has:t=>`«${t}» حاشيةٌ على أيّ كتاب؟`,muh:t=>`«${t}» مختصرٌ لأيّ كتاب؟`,naz:t=>`«${t}» نظمٌ لأيّ كتاب؟`,red:t=>`«${t}» ردٌّ على أيّ كتاب؟`,sev:t=>`«${t}» يشرح شواهد أيّ كتاب؟`},
  rel:{serh:"شرح على",has:"حاشية على",muh:"مختصر",naz:"نظم",red:"ردّ على",sev:"شرح شواهد"},
+ kur:"📲 أضِف التطبيق إلى الهاتف",kurWv:"افتح في Chrome",kurWvNot:"لإضافته تطبيقاً افتح الصفحة في Chrome ثم اضغط هذا الزر.",kurIos:"في Safari اضغط زر المشاركة (□↑) ثم اختر «إضافة إلى الشاشة الرئيسية».",kurAnd:"في Chrome افتح القائمة ⋮ في الأعلى ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
  gBas:"كتب البلاغة",gNot:"اكتب اسمك ورقمك الجامعي. يُسجَّل تقدّمك عند الأستاذ.",gAd:"الاسم الكامل",gNo:"الرقم الجامعي",gOk:"ابدأ",gHata:"اكتب اسمك ورقمك."},
 tr:{bas:"Belâgat Eserleri<span>كتب البلاغة</span>",tabs:["Eserler","Tekrar","Eksiklerim","Liste","İlerleme"],
  ogr:"öğrenilen",bek:"bugün tekrar",kal:"kalıcı",stat:(a,b,c)=>`<b>${a}</b> / ${b} eser öğrenildi · <b>${c}</b> tekrar bekliyor`,
@@ -263,6 +269,7 @@ tr:{bas:"Belâgat Eserleri<span>كتب البلاغة</span>",tabs:["Eserler","T
  qE:(t,a)=>`«${t}» müellifi ${a} hangi hicrî asırda vefat etmiştir?`,qH:"Aşağıdaki eserlerden hangisi en eskidir, yani müellifi diğerlerinden önce vefat etmiştir?",asir:n=>`${n}. asır`,
  qF:{serh:t=>`«${t}» hangi eserin şerhidir?`,has:t=>`«${t}» hangi eser üzerine yazılmış hâşiyedir?`,muh:t=>`«${t}» hangi eserin özetidir?`,naz:t=>`«${t}» hangi eseri nazma çeker?`,red:t=>`«${t}» hangi esere reddiye olarak yazılmıştır?`,sev:t=>`«${t}» hangi eserdeki şâhid beyitleri şerh eder?`},
  rel:{serh:"şerhi",has:"hâşiyesi",muh:"özeti",naz:"nazmı",red:"reddiyesi",sev:"şâhidlerinin şerhi"},
+ kur:"📲 Telefona uygulama olarak ekle",kurWv:"Chrome'da aç",kurWvNot:"Uygulama olarak eklemek için sayfayı Chrome'da açın, sonra bu düğmeye basın.",kurIos:"Safari'de alttaki Paylaş düğmesine (□↑) basın, sonra “Ana Ekrana Ekle”yi seçin.",kurAnd:"Chrome'da sağ üstteki ⋮ menüsünü açın, “Uygulamayı yükle” ya da “Ana ekrana ekle”yi seçin.",
  gBas:"Belâgat Eserleri",gNot:"Adınızı ve numaranızı yazın. Çalışma ilerlemeniz öğretmeninizle paylaşılır.",gAd:"Ad Soyad",gNo:"Öğrenci numarası",gOk:"Başla",gHata:"Ad soyad ve numaranızı yazın."}};
 let T=TX[L];
 const PD={ar:[["عصر النشأة","القرن 2 - 4 هـ"],["النضج ونظرية النظم","القرن 5 - 6 هـ"],["عصر التقعيد","القرن 7 هـ"],["التلخيص وشروحه","القرن 8 هـ"],["الشروح والحواشي والبديعيات","القرن 9 - 13 هـ"],["العصر الحديث","القرن 14 هـ وما بعده"]],
@@ -301,9 +308,15 @@ function isle(id,ok){const g=gun();let s=st.w[id]||{b:0,d:g,c:0,y:0};if(ok){s.c+
 function bildim(id){st.w[id]={b:5,d:gun()+30,c:1,y:0,bil:1};save();}
 
 function dilKur(){T=TX[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";$("#bas").innerHTML=T.bas;$("#alt").textContent=T.alt;
-  document.querySelectorAll("#dil button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dil===L));
+  document.querySelectorAll("#dil button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dil===L));kurYaz();
   $("#tabs").innerHTML=MODS.map((m,i)=>`<button data-mode="${m}">${T.tabs[i]}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>mod(b.dataset.mode));}
+let dp=null,kurAcik=false;const UA=navigator.userAgent,WVV=/; wv\)/.test(UA),IOS=/iPhone|iPad|iPod/.test(UA),KURULU=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+function kurYaz(){const K=$("#kur");if(KURULU){K.hidden=true;return;}K.hidden=false;const B=$("#kurBtn"),N=$("#kurNot");
+  if(WVV){K.innerHTML='<a href="'+location.href.replace(/^https:/,"http:")+'">'+T.kurWv+'</a><p>'+T.kurWvNot+'</p>';return;}
+  B.textContent=T.kur;N.hidden=!kurAcik;N.textContent=IOS?T.kurIos:T.kurAnd;
+  B.onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==="accepted")K.hidden=true;return;}kurAcik=true;N.hidden=false;};}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;});window.addEventListener("appinstalled",()=>{$("#kur").hidden=true;});
 const MODS=["setler","tekrar","eksik","liste","ilerleme"];
 document.querySelectorAll("#dil button").forEach(b=>b.onclick=()=>{L=st.l=b.dataset.dil;save();dilKur();mod(st.m);});
 function istat(){$("#stats").innerHTML=T.stat(E.filter(e=>ogr(e.id)).length,E.length,bek().length);}
