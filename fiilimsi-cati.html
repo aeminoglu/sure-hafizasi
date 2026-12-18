@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ea">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="icons/fiilimsi-cati-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="fiilimsi-cati.webmanifest">
+<link rel="apple-touch-icon" href="icons/fiilimsi-cati-192.png">
+<title>Fiilimsi ve Çatı</title>
+<style>
+:root{--bg:#fbf6ea;--ink:#22252e;--muted:#5d6170;--card:#fffdf7;--line:#e2dac6;--a:#2a5db0;--ok:#1b7548;--okbg:#e3f3e8;--no:#a8501f;--nobg:#fbe9dc;--isim:#2a5db0;--sifat:#1b7548;--zarf:#a8501f;--mark:#ffe58a;font-size:19px}
+@media(prefers-color-scheme:dark){:root{--bg:#15181f;--ink:#eceae3;--muted:#a9adba;--card:#1e222c;--line:#343a48;--a:#8fb4f5;--ok:#6fd49b;--okbg:#17362a;--no:#f0a878;--nobg:#3a2619;--isim:#8fb4f5;--sifat:#6fd49b;--zarf:#f0a878;--mark:#6b5a12}}
+html.f1{font-size:22px}html.f2{font-size:25px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.75;letter-spacing:.015em;word-spacing:.06em}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.35rem;margin:0;flex:1;line-height:1.3}
+h2{font-size:1.05rem;margin:22px 0 8px;color:var(--muted);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+.kb{border:2px solid var(--line);background:var(--card);border-radius:12px;min-width:48px;min-height:48px;font-weight:700}
+.big{display:block;width:100%;border:0;background:var(--a);color:#fff;font-weight:700;font-size:1.1rem;padding:16px;border-radius:16px;margin:12px 0;min-height:60px}
+@media(prefers-color-scheme:dark){.big{color:#10131a}}
+.sec{display:block;width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0;text-align:left;font-size:1.05rem;font-weight:600;min-height:60px}
+.sec:disabled{opacity:1;cursor:default}
+.sec.d{border-color:var(--ok);background:var(--okbg)}.sec.y{border-color:var(--no);background:var(--nobg)}
+.lv{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;text-align:left;min-height:64px}
+.lv.sira{border-color:var(--a);border-width:3px}
+.lv .no{flex:0 0 40px;height:40px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700}
+.lv.bitti .no{background:var(--ok);color:#fff}
+.lv .ad{flex:1;min-width:0;font-weight:700;line-height:1.35}.lv .ad small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.lv .yz{font-size:1.05rem;white-space:nowrap;letter-spacing:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.soru{font-weight:700;font-size:1.1rem;margin:0 0 12px}
+.cumle{font-size:1.3rem;line-height:2;margin:4px 0 14px;font-weight:500}
+mark{background:var(--mark);color:inherit;padding:2px 6px;border-radius:6px;font-weight:700}
+.kel{display:inline-block;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:2px 10px;margin:4px 3px;font:inherit;font-weight:600;min-height:48px}
+.kel.d{border-color:var(--ok);background:var(--okbg)}.kel.y{border-color:var(--no);background:var(--nobg)}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:1.02rem}.fb.d{background:var(--okbg)}.fb.y{background:var(--nobg)}
+.fb b.t{display:block;font-size:1.15rem}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:0 0 6px}.bar i{display:block;height:100%;background:var(--ok);border-radius:7px;transition:width .3s}
+.ust{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ust span{flex:1;color:var(--muted);font-size:.9rem;font-weight:600}
+.ders p{margin:0 0 12px;font-size:1.08rem}.ders ul{margin:0 0 12px;padding-left:1.2em}.ders li{margin:6px 0}
+.ek{font-weight:700;color:var(--a);white-space:nowrap}
+.or{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:1.12rem}
+.i{color:var(--isim);font-weight:700}.s{color:var(--sifat);font-weight:700}.z{color:var(--zarf);font-weight:700}
+.ipucu{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.98rem}
+.alt{display:flex;gap:10px;margin-top:12px}.alt button{flex:1;border:2px solid var(--line);background:transparent;border-radius:12px;padding:10px;font-weight:600;min-height:48px}
+.yildiz{font-size:2.6rem;text-align:center;letter-spacing:.1em;margin:6px 0}
+.not{color:var(--muted);font-size:.88rem;margin-top:18px}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<header><h1 id="bas">Fiilimsi ve Çatı</h1><button class="kb" id="fs" aria-label="Yazıyı büyüt">A+</button></header>
+<main id="v"></main>
+</div>
+<script>
+const $=s=>document.querySelector(s),V=$("#v");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T3=["isim-fiil","sıfat-fiil","zarf-fiil"],EH=["Evet, fiilimsi","Hayır, fiilimsi değil"];
+const O1=["etken","edilgen"],O2=["etken","edilgen","dönüşlü"],O4=["etken","edilgen","dönüşlü","işteş"],N2=["geçişli","geçişsiz"],N3=["oldurgan","ettirgen"],N4=["geçişli","geçişsiz","oldurgan","ettirgen"];
+const GR=["Fiilimsi","Fiilde çatı"];
+const LV=[
+{g:0,ad:"Fiili tanı",kisa:"İş ve hareket bildiren kelime",tip:"iki",soru:"Hangisi fiil? Yani hangisi bir iş, bir hareket?",
+ ders:[`<p><b>Fiil</b>, bir işi ya da hareketi anlatır.</p><div class="or">koş<b>tu</b> · gel<b>di</b> · oku<b>yor</b></div><p>Fiilin sonuna <span class="ek">-mak</span> ya da <span class="ek">-mek</span> gelebilir.</p><div class="or">koş<b>mak</b> ✓ &nbsp; masa<b>mak</b> ✗</div>`],
+ ipucu:"Sonuna -mak / -mek getir. Oluyorsa fiildir.",
+ q:[["geldi","kalem"],["okudu","kitap"],["güldü","güzel"],["yazıyor","defter"],["uyudu","yatak"],["sevdi","mavi"],["koşacak","hızlı"],["içti","su"],["baktı","pencere"],["aldı","çanta"],["düştü","taş"],["sustu","sessiz"]]},
+{g:0,ad:"İsim-fiil",kisa:"-ma, -ış, -mak",tip:"bul",tur:0,soru:"İsim-fiil olan kelimeye dokun.",
+ ders:[`<p><b>Fiilimsi</b>, fiilden yapılır. Ama cümlede fiil gibi kullanılmaz.</p><p>Üç çeşidi var. İlki: <span class="i">isim-fiil</span>.</p>`,
+  `<p><span class="i">İsim-fiil</span>, bir işin <b>adı</b> olur.</p><p>Ekleri:</p><div class="or"><span class="ek">-ma / -me</span> &nbsp; <span class="ek">-ış / -iş / -uş / -üş</span> &nbsp; <span class="ek">-mak / -mek</span></div><p>Akılda tut: <b>MA · YIŞ · MAK</b></p><div class="or">Kitap <span class="i">okumak</span> güzeldir.<br>Onun <span class="i">gülüşü</span> güzel.<br><span class="i">Yüzmeyi</span> severim.</div>`],
+ ipucu:"Şu eklerden birini ara: -ma / -me, -ış / -iş / -uş / -üş, -mak / -mek",
+ q:[["Kitap *okumak* güzeldir.","-mak"],["*Yüzmeyi* çok severim.","-me"],["Onun *gülüşü* güzel.","-üş"],["Erken *kalkmak* zor.","-mak"],["*Yürümek* sağlıklıdır.","-mek"],["Bu *bakış* beni üzdü.","-ış"],["Resim *yapmayı* öğrendi.","-ma"],["Annemin *gelişini* bekledim.","-iş"],["Şarkı *söylemek* istiyorum.","-mek"],["Ders *çalışmaya* başladı.","-ma"],["Onun *yürüyüşü* hızlı.","-üş"],["*Beklemek* beni yordu.","-mek"]]},
+{g:0,ad:"Sıfat-fiil",kisa:"-an, -ası, -mez, -ar, -dik, -ecek, -miş",tip:"bul",tur:1,soru:"Sıfat-fiil olan kelimeye dokun.",
+ ders:[`<p><span class="s">Sıfat-fiil</span>, bir ismin <b>nasıl</b> olduğunu söyler. Çoğu zaman ismin önünde durur.</p><div class="or"><span class="s">koşan</span> çocuk<br><span class="s">kırılmış</span> bardak</div>`,
+  `<p>Ekleri:</p><div class="or"><span class="ek">-an</span> <span class="ek">-ası</span> <span class="ek">-mez</span> <span class="ek">-ar</span> <span class="ek">-dik</span> <span class="ek">-ecek</span> <span class="ek">-miş</span></div><p>Akılda tut: <b>AN-ASI MEZ-AR DİK-ECEK-MİŞ</b></p><div class="or"><span class="s">Gelecek</span> hafta sınav var.<br><span class="s">Sevdiğim</span> yemek hazır.</div>`],
+ ipucu:"Şu eklerden birini ara: -an / -en, -ası / -esi, -maz / -mez, -ar / -er, -dık / -dik, -acak / -ecek, -mış / -miş. Kelime bir ismin önünde mi?",
+ q:[["*Koşan* çocuk düştü.","-an"],["*Gelecek* hafta sınav var.","-ecek"],["*Okunmuş* kitapları verdim.","-muş"],["*Okuduğum* kitap güzeldi.","-dik (-duğ)"],["*Bitmez* işler beni yordu.","-mez"],["*Akar* su kir tutmaz.","-ar"],["*Görülesi* yerler gezdik.","-esi"],["*Ağlayan* bebeği kucakladı.","-an"],["*Kırılmış* bardağı attım.","-mış"],["*Yapacak* işim var.","-acak"],["*Sevdiğim* yemek hazır.","-dik (-diğ)"],["*Uçan* kuşlara baktık.","-an"],["*Solmaz* çiçekler aldım.","-maz"]]},
+{g:0,ad:"Zarf-fiil",kisa:"-ıp, -arak, -ınca, -ken, -madan…",tip:"bul",tur:2,soru:"Zarf-fiil olan kelimeye dokun.",
+ ders:[`<p><span class="z">Zarf-fiil</span>, işin <b>ne zaman</b> ya da <b>nasıl</b> yapıldığını söyler.</p><div class="or">Eve <span class="z">gelince</span> yemek yedi. <small>(ne zaman?)</small><br><span class="z">Koşarak</span> okula gitti. <small>(nasıl?)</small></div>`,
+  `<p>En çok görülen ekleri:</p><div class="or"><span class="ek">-ıp</span> <span class="ek">-arak</span> <span class="ek">-ınca</span> <span class="ek">-ken</span> <span class="ek">-madan</span> <span class="ek">-dıkça</span> <span class="ek">-alı</span> <span class="ek">-casına</span></div><p>İkili olanlar da var:</p><div class="or"><span class="z">görür görmez</span> &nbsp; <span class="z">güle güle</span></div>`],
+ ipucu:"Şu eklerden birini ara: -ıp, -arak / -erek, -ınca / -ince, -ken, -madan / -meden, -dıkça / -dikçe, -alı / -eli, -casına. Kelime “ne zaman?” ya da “nasıl?” sorusuna cevap veriyor mu?",
+ q:[["Eve *gelince* yemek yedi.","-ince"],["*Koşarak* okula gitti.","-arak"],["Kapıyı *açıp* içeri girdi.","-ıp"],["Yemek *yemeden* çıktı.","-meden"],["Ders *çalışırken* uyudu.","-ken"],["*Güldükçe* güzelleşiyor.","-dükçe"],["Sen *gideli* çok oldu.","-eli"],["Beni *görür görmez* tanıdı.","-r … -mez"],["Bize *güle güle* el salladı.","-e … -e"],["*Uçarcasına* koştu.","-casına"],["Zil *çalınca* dışarı çıktık.","-ınca"],["*Ağlayarak* odasına gitti.","-arak"],["Kitabı *okuyup* geri verdi.","-up"]]},
+{g:0,ad:"Hangi fiilimsi?",kisa:"Üç türü ayırt et",tip:"sec",ops:T3,soru:"Sarı kelime hangi fiilimsi?",
+ ders:[`<p>Şimdi üçü karışık gelecek. Önce <b>eke</b> bak.</p><ul><li><span class="i">isim-fiil</span>: -ma, -ış, -mak → işin adı</li><li><span class="s">sıfat-fiil</span>: -an, -ası, -mez, -ar, -dik, -ecek, -miş → ismin önünde</li><li><span class="z">zarf-fiil</span>: -ıp, -arak, -ınca, -ken… → ne zaman? nasıl?</li></ul>`],
+ ipucu:"isim-fiil: -ma, -ış, -mak · sıfat-fiil: -an, -ası, -mez, -ar, -dik, -ecek, -miş · zarf-fiil: -ıp, -arak, -ınca, -ken, -madan",
+ q:[["Sabah *koşmak* iyi gelir.",0,"-mak"],["*Gülen* çocuk bana baktı.",1,"-en"],["Otobüs *gelince* bindik.",2,"-ince"],["Onun *duruşu* çok güzel.",0,"-uş"],["*Yıkanmış* çamaşırları astım.",1,"-mış"],["*Gülerek* yanıma geldi.",2,"-erek"],["Çay *içmeyi* sever.",0,"-me"],["*Okuyacak* kitabım kalmadı.",1,"-acak"],["Haber *vermeden* gitti.",2,"-meden"],["*Tanıdığım* biri aradı.",1,"-dik (-dığ)"],["Televizyon *izlerken* uyudu.",2,"-ken"],["Yemek *pişirmek* zaman alır.",0,"-mek"],["*Düşen* yaprakları topladı.",1,"-en"],["Elini *yıkayıp* sofraya oturdu.",2,"-ıp"]]},
+{g:0,ad:"Tuzaklara dikkat",kisa:"Fiilimsi mi, değil mi?",tip:"sec",ops:EH,soru:"Sarı kelime fiilimsi mi?",
+ ders:[`<p>Bazı kelimeler fiilimsiye <b>benzer</b>, ama değildir.</p><p><b>1. Bir şeyin adı olmuş kelimeler</b></p><div class="or"><b>Dondurma</b> yedim. ✗ <small>(bir yiyecek)</small><br>Sütü <span class="i">dondurma</span> işi uzun sürdü. ✓</div>`,
+  `<p><b>2. Olumsuzluk eki</b> <span class="ek">-ma / -me</span></p><div class="or">Buraya <b>gelme</b>! ✗ <small>(“yapma” demek)</small></div><p><b>3. Cümlenin sonundaki fiil</b></p><div class="or">Yarın okula <b>gelecek</b>. ✗ <small>(cümleyi bitiriyor)</small><br><span class="s">Gelecek</span> yıl taşınıyoruz. ✓</div>`],
+ ipucu:"Üç soru sor: Bir eşyanın, yiyeceğin adı mı? “Yapma” anlamı mı var? Cümleyi bitiren fiil mi? Biri “evet” ise fiilimsi değildir.",
+ q:[["*Dondurma* yedim.",1,"Dondurma bir yiyeceğin adı. Kalıcı isim olmuş."],["Sütü *dondurma* işi uzun sürdü.",0,"Burada bir işin adı. -ma eki var: isim-fiil."],["Buraya *gelme*!",1,"-me burada olumsuzluk eki. “Yapma” anlamı var."],["Senin *gelmen* beni sevindirdi.",0,"Bir işin adı. -me eki var: isim-fiil."],["*Çakmak* nerede?",1,"Çakmak bir eşyanın adı. Kalıcı isim olmuş."],["Çivi *çakmak* zor.",0,"Bir işin adı. -mak eki var: isim-fiil."],["Yarın okula *gelecek*.",1,"Cümleyi bitiren fiil. Fiilimsi değil."],["*Gelecek* yıl taşınıyoruz.",0,"“Yıl” ismini niteliyor. -ecek eki var: sıfat-fiil."],["Dün sinemaya *gittik*.",1,"Cümleyi bitiren fiil. Fiilimsi değil."],["*Gittiğimiz* yer güzeldi.",0,"“Yer” ismini niteliyor. -dik eki var: sıfat-fiil."],["*Yemek* hazır mı?",1,"Burada yemek bir yiyeceğin adı. Kalıcı isim."],["Erken yemek *yemek* istiyorum.",0,"Bir işin adı. -mek eki var: isim-fiil."],["*Dolma* çok lezzetli olmuş.",1,"Dolma bir yiyeceğin adı. Kalıcı isim olmuş."],["Kardeşim bu kitabı *okumuş*.",1,"Cümleyi bitiren fiil. Fiilimsi değil."],["*Okumuş* insanlar saygı görür.",0,"“İnsanlar” ismini niteliyor. -muş eki var: sıfat-fiil."],["*Kazma* ile toprağı kazdı.",1,"Kazma bir aletin adı. Kalıcı isim olmuş."]]},
+{g:0,ad:"Bul ve adını söyle",kisa:"Cümlede fiilimsiyi bul, türünü seç",tip:"bultur",ops:T3,soru:"Fiilimsi olan kelimeye dokun.",
+ ders:[`<p>İki adım var:</p><ul><li><b>1.</b> Cümledeki fiilimsiye dokun.</li><li><b>2.</b> Türünü seç.</li></ul><p>Acele yok. Önce eklere bak.</p>`],
+ ipucu:"Cümlenin sonundaki fiil fiilimsi değildir. Ondan önceki kelimelerde ek ara: -ma, -ış, -mak · -an, -dik, -ecek, -miş · -ıp, -arak, -ınca, -ken, -madan",
+ q:[["Güneş *doğunca* yola çıktık.",2,"-unca"],["*Kırılan* vazoyu yapıştırdım.",1,"-an"],["Sabahları *koşmayı* seviyorum.",0,"-ma"],["Otobüsü *kaçırınca* yürüdük.",2,"-ınca"],["Annem *pişirdiği* yemeği getirdi.",1,"-dik (-diğ)"],["Çocuk *ağlamaya* başladı.",0,"-ma"],["Yağmur *yağarken* eve vardık.",2,"-ken"],["Bahçede *oynayan* çocuklar yoruldu.",1,"-an"],["Şarkı *söyleyerek* yürüdü.",2,"-erek"],["Seni *görmek* güzel.",0,"-mek"],["*Bekleyen* yolcular sıkıldı.",1,"-en"],["Kapıyı *kapatmadan* çıktı.",2,"-madan"]]},
+{g:1,ad:"Etken mi, edilgen mi?",kisa:"İşi yapan belli mi?",tip:"sec",ops:O1,soru:"Sarı fiil etken mi, edilgen mi?",
+ ders:[`<p><b>Çatı</b>, fiilin özneyle ilişkisidir. Tek soru sor:</p><p><b>“İşi kim yaptı?”</b></p><div class="or">Ali camı <b>kırdı</b>. → Kıran belli: Ali. <b>ETKEN</b></div><div class="or">Cam <b>kırıldı</b>. → Kıran belli değil. <b>EDİLGEN</b></div>`,
+  `<p>Edilgen fiilde şu ekler olur:</p><div class="or"><span class="ek">-l</span> &nbsp; <span class="ek">-n</span></div><div class="or">yaz<b>ıl</b>dı · aç<b>ıl</b>dı · oku<b>n</b>du · temizle<b>n</b>di</div>`],
+ ipucu:"“İşi kim yaptı?” diye sor. Cümlede yapan yazıyorsa etken. Yazmıyorsa ve fiilde -l ya da -n varsa edilgen.",
+ q:[["Ali camı *kırdı*.",0,"Kıran belli: Ali."],["Cam *kırıldı*.",1,"Kıran belli değil. -ıl eki var."],["Annem yemek *pişirdi*.",0,"Pişiren belli: annem."],["Yemek *pişirildi*.",1,"Pişiren belli değil. -il eki var."],["Kapı *açıldı*.",1,"Açan belli değil. -ıl eki var."],["Öğretmen kapıyı *açtı*.",0,"Açan belli: öğretmen."],["Mektup *yazıldı*.",1,"Yazan belli değil. -ıl eki var."],["Ayşe mektup *yazdı*.",0,"Yazan belli: Ayşe."],["Yollar *temizlendi*.",1,"Temizleyen belli değil. -n eki var."],["İşçiler yolları *temizledi*.",0,"Temizleyen belli: işçiler."],["Kitap dün *okundu*.",1,"Okuyan belli değil. -n eki var."],["Çocuk kitabı *okudu*.",0,"Okuyan belli: çocuk."],["Sınav sonuçları *açıklandı*.",1,"Açıklayan belli değil. -n eki var."],["Kuşlar *uçtu*.",0,"Uçan belli: kuşlar."]]},
+{g:1,ad:"Dönüşlü",kisa:"Kendi kendine yapılan iş",tip:"sec",ops:O2,soru:"Sarı fiilin çatısı hangisi?",
+ ders:[`<p><b>Dönüşlü</b> fiilde kişi işi <b>kendine</b> yapar.</p><div class="or">Ayşe <b>süslendi</b>. → Ayşe kendini süsledi.</div><div class="or">Ali <b>yıkandı</b>. → Ali kendini yıkadı.</div><p>Ekleri edilgenle aynı: <span class="ek">-l</span>, <span class="ek">-n</span></p>`,
+  `<p>Peki edilgenden nasıl ayırırım?</p><p><b>“Bunu kendi yapabilir mi?”</b> diye sor.</p><div class="or">Ali <b>yıkandı</b>. → Ali kendini yıkar. <b>DÖNÜŞLÜ</b></div><div class="or">Arabalar <b>yıkandı</b>. → Araba kendini yıkayamaz. <b>EDİLGEN</b></div>`],
+ ipucu:"Özne bu işi kendi kendine yapabilir mi? Yapabiliyorsa ve fiilde -n / -l varsa dönüşlü. Yapamıyorsa edilgen. Ek yoksa etken.",
+ q:[["Ayşe *süslendi*.",2,"Ayşe kendini süsledi."],["Ali *yıkandı*.",2,"Ali kendini yıkadı."],["Çocuk *giyindi*.",2,"Çocuk kendi giyindi."],["Annem aynada *tarandı*.",2,"Annem kendi saçını taradı."],["Öğrenci sınava *hazırlandı*.",2,"Öğrenci kendini hazırladı."],["Babam *övündü*.",2,"Babam kendini övdü."],["Çocuk yatağa *uzandı*.",2,"Çocuk kendi uzandı."],["Arabalar *yıkandı*.",1,"Araba kendini yıkayamaz. Yıkayan belli değil."],["Odalar *süslendi*.",1,"Oda kendini süsleyemez. Süsleyen belli değil."],["Halılar *silkelendi*.",1,"Halı kendini silkeleyemez. Yapan belli değil."],["Ali camı *sildi*.",0,"Silen belli: Ali. Fiilde çatı eki yok."],["Ayşe saçını *taradı*.",0,"Tarayan belli: Ayşe. Fiilde çatı eki yok."],["Çocuk habere çok *sevindi*.",2,"Sevinme işi çocuğun kendisinde oldu."]]},
+{g:1,ad:"İşteş",kisa:"Birlikte ya da karşılıklı yapılan iş",tip:"sec",ops:O4,soru:"Sarı fiilin çatısı hangisi?",
+ ders:[`<p><b>İşteş</b> fiilde işi birden fazla kişi yapar.</p><p>Eki: <span class="ek">-ş</span></p><div class="or"><b>Karşılıklı:</b> İki arkadaş <b>selamlaştı</b>.</div><div class="or"><b>Birlikte:</b> Kuşlar <b>uçuştu</b>.</div>`],
+ ipucu:"Fiilde -ş eki var mı? İşi birkaç kişi birlikte ya da karşılıklı mı yapıyor? Öyleyse işteş.",
+ q:[["Çocuklar *kucaklaştı*.",3,"Karşılıklı yapıldı. -ş eki var."],["Kuşlar *uçuştu*.",3,"Birlikte yapıldı. -ş eki var."],["İki arkadaş *selamlaştı*.",3,"Karşılıklı yapıldı. -ş eki var."],["Öğrenciler *gülüştü*.",3,"Birlikte yapıldı. -ş eki var."],["Kardeşler *dövüştü*.",3,"Karşılıklı yapıldı. -ş eki var."],["Komşular *yardımlaştı*.",3,"Karşılıklı yapıldı. -ş eki var."],["Bebekler *ağlaştı*.",3,"Birlikte yapıldı. -ş eki var."],["Onlar yıllarca *mektuplaştı*.",3,"Karşılıklı yapıldı. -ş eki var."],["İki eski dost *bakıştı*.",3,"Karşılıklı yapıldı. -ş eki var."],["Çocuk annesini *kucakladı*.",0,"Yapan belli: çocuk. -ş eki yok."],["Kuş *uçtu*.",0,"Yapan belli: kuş. -ş eki yok."],["Top *atıldı*.",1,"Atan belli değil. -ıl eki var."],["Ayşe *süslendi*.",2,"Ayşe kendini süsledi."]]},
+{g:1,ad:"Öznesine göre çatı",kisa:"Dördü karışık",tip:"sec",ops:O4,soru:"Sarı fiilin çatısı hangisi?",
+ ders:[`<p>Dördü karışık gelecek. Sırayla sor:</p><ul><li>Yapan belli, ek yok → <b>etken</b></li><li>Yapan belli değil, -l / -n → <b>edilgen</b></li><li>Kendine yaptı, -l / -n → <b>dönüşlü</b></li><li>Birlikte ya da karşılıklı, -ş → <b>işteş</b></li></ul>`],
+ ipucu:"etken: yapan belli · edilgen: yapan belli değil (-l, -n) · dönüşlü: kendine yaptı (-l, -n) · işteş: birlikte, karşılıklı (-ş)",
+ q:[["Ödevler *toplandı*.",1,"Toplayan belli değil. -n eki var."],["Çocuklar bahçede *koşuştu*.",3,"Birlikte yapıldı. -ş eki var."],["Rüzgâr kapıyı *açtı*.",0,"Açan belli: rüzgâr."],["Pencereler *silindi*.",1,"Silen belli değil. Pencere kendini silemez."],["Kız aynanın önünde *süslendi*.",2,"Kız kendini süsledi."],["Dostlar bayramda *buluştu*.",3,"Karşılıklı yapıldı. -ş eki var."],["Bebek *uyudu*.",0,"Uyuyan belli: bebek. Ek yok."],["Yeni okul *yapıldı*.",1,"Yapan belli değil. -ıl eki var."],["Ali soğuk suyla *yıkandı*.",2,"Ali kendini yıkadı."],["İki araba *çarpıştı*.",3,"Karşılıklı oldu. -ş eki var."],["Annem çay *demledi*.",0,"Demleyen belli: annem."],["Sorular tek tek *çözüldü*.",1,"Çözen belli değil. -ül eki var."]]},
+{g:1,ad:"Geçişli mi, geçişsiz mi?",kisa:"“Neyi? Kimi?” sorusu",tip:"sec",ops:N2,soru:"Sarı fiil geçişli mi, geçişsiz mi?",
+ ders:[`<p>Şimdi fiile şu soruyu sor:</p><p><b>“Neyi? Kimi?”</b></p><div class="or">Ali kitabı <b>okudu</b>. → Neyi okudu? Kitabı. <b>GEÇİŞLİ</b></div><div class="or">Bebek <b>uyudu</b>. → Neyi uyudu? Olmuyor. <b>GEÇİŞSİZ</b></div>`,
+  `<p>Dikkat: Nesne cümlede yazmasa da olur.</p><div class="or">Dedem <b>okuyor</b>. → Bir şey okunabilir. Yine <b>geçişli</b>.</div><p>Önemli olan: fiil “neyi?” sorusuna cevap <b>verebilir mi</b>?</p>`],
+ ipucu:"Fiile “neyi?” ya da “kimi?” diye sor. Cevap verebiliyorsa geçişli. Soru saçma oluyorsa geçişsiz.",
+ q:[["Ali kitabı *okudu*.",0,"Neyi okudu? Kitabı."],["Bebek *uyudu*.",1,"“Neyi uyudu?” denmez."],["Annem çiçekleri *suladı*.",0,"Neyi suladı? Çiçekleri."],["Çocuk *güldü*.",1,"“Neyi güldü?” denmez."],["Kuş *uçtu*.",1,"“Neyi uçtu?” denmez."],["Ayşe elmayı *yedi*.",0,"Neyi yedi? Elmayı."],["Babam arabayı *yıkadı*.",0,"Neyi yıkadı? Arabayı."],["Kedi *kaçtı*.",1,"“Neyi kaçtı?” denmez."],["Öğrenci soruyu *çözdü*.",0,"Neyi çözdü? Soruyu."],["Ben erken *yattım*.",1,"“Neyi yattım?” denmez."],["Dedem gazete *okuyor*.",0,"Ne okuyor? Gazete."],["Çiçekler *büyüdü*.",1,"“Neyi büyüdü?” denmez."],["Kardeşim topu *attı*.",0,"Neyi attı? Topu."],["Yaprak yere *düştü*.",1,"“Neyi düştü?” denmez."],["Ali dün *geldi*.",1,"“Neyi geldi?” denmez."],["Onu çok *sevdim*.",0,"Kimi sevdim? Onu."]]},
+{g:1,ad:"Oldurgan mı, ettirgen mi?",kisa:"-r, -t, -dır ekleri",tip:"sec",ops:N3,soru:"Sarı fiil oldurgan mı, ettirgen mi?",
+ ders:[`<p>Fiile şu ekler gelince çatı değişir:</p><div class="or"><span class="ek">-r</span> &nbsp; <span class="ek">-t</span> &nbsp; <span class="ek">-dır / -tır</span></div><p>Önce <b>ekten önceki fiile</b> bak.</p>`,
+  `<p><b>Geçişsiz fiil + ek → OLDURGAN</b></p><div class="or">uyu- <small>(geçişsiz)</small> → Anne bebeği <b>uyuttu</b>.</div><p><b>Geçişli fiil + ek → ETTİRGEN</b><br>İş başkasına yaptırılır.</p><div class="or">kes- <small>(geçişli)</small> → Ali saçını <b>kestirdi</b>.</div>`],
+ ipucu:"Eki at, kalan fiile “neyi?” diye sor. Cevap vermiyorsa (geçişsiz) → oldurgan. Cevap veriyorsa (geçişli) ve iş başkasına yaptırılıyorsa → ettirgen.",
+ q:[["Anne bebeği *uyuttu*.",0,"uyu- geçişsiz. Ek alınca oldurgan oldu."],["Ali saçını *kestirdi*.",1,"kes- geçişli. İşi başkasına yaptırdı."],["Çocuk kediyi *kaçırdı*.",0,"kaç- geçişsiz. Ek alınca oldurgan oldu."],["Babam arabayı *yıkattı*.",1,"yıka- geçişli. İşi başkasına yaptırdı."],["Öğretmen bizi *güldürdü*.",0,"gül- geçişsiz. Ek alınca oldurgan oldu."],["Annem elbiseyi *diktirdi*.",1,"dik- geçişli. İşi başkasına yaptırdı."],["Ayşe suyu *kaynattı*.",0,"kayna- geçişsiz. Ek alınca oldurgan oldu."],["Müdür mektubu *yazdırdı*.",1,"yaz- geçişli. İşi başkasına yaptırdı."],["Rüzgâr uçurtmayı *uçurdu*.",0,"uç- geçişsiz. Ek alınca oldurgan oldu."],["Dedem evi *boyattı*.",1,"boya- geçişli. İşi başkasına yaptırdı."],["Çocuk bardağı *düşürdü*.",0,"düş- geçişsiz. Ek alınca oldurgan oldu."],["Öğretmen kitabı bize *okuttu*.",1,"oku- geçişli. İşi başkasına yaptırdı."],["Güneş karları *eritti*.",0,"eri- geçişsiz. Ek alınca oldurgan oldu."],["Annem bana ekmek *aldırdı*.",1,"al- geçişli. İşi başkasına yaptırdı."]]},
+{g:1,ad:"Nesnesine göre çatı",kisa:"Dördü karışık",tip:"sec",ops:N4,soru:"Sarı fiilin çatısı hangisi?",
+ ders:[`<p>Dördü karışık gelecek.</p><ul><li>Ek yok, “neyi?” oluyor → <b>geçişli</b></li><li>Ek yok, “neyi?” olmuyor → <b>geçişsiz</b></li><li>Geçişsiz + -r, -t, -dır → <b>oldurgan</b></li><li>Geçişli + -r, -t, -dır → <b>ettirgen</b></li></ul>`],
+ ipucu:"Önce bak: fiilde -r, -t, -dır eki var mı? Yoksa “neyi?” sor: geçişli ya da geçişsiz. Varsa eki at: kalan geçişsizse oldurgan, geçişliyse ettirgen.",
+ q:[["Çocuk süt *içti*.",0,"Ne içti? Süt. Ek yok."],["Su *aktı*.",1,"“Neyi aktı?” denmez. Ek yok."],["Annem bebeğe süt *içirdi*.",3,"iç- geçişli. -ir eki aldı."],["Bahçıvan çiçekleri *büyüttü*.",2,"büyü- geçişsiz. -t eki aldı."],["Köpek *havladı*.",1,"“Neyi havladı?” denmez. Ek yok."],["Ustaya masayı *yaptırdık*.",3,"yap- geçişli. İşi ustaya yaptırdık."],["Çocuk balonu *patlattı*.",2,"patla- geçişsiz. -t eki aldı."],["Ayşe mektubu *okudu*.",0,"Neyi okudu? Mektubu. Ek yok."],["Otobüs *durdu*.",1,"“Neyi durdu?” denmez. Ek yok."],["Şoför otobüsü *durdurdu*.",2,"dur- geçişsiz. -dur eki aldı."],["Kapıyı ustaya *boyattık*.",3,"boya- geçişli. İşi ustaya yaptırdık."],["Ali ödevini *bitirdi*.",2,"bit- geçişsiz. -ir eki aldı."]]},
+{g:1,ad:"Genel tekrar",kisa:"Bütün konulardan karışık sorular",tip:"kar"}
+];
+
+const LSK="fiilimsi-cati-v1";let st={lv:{},fs:0};try{st=Object.assign(st,JSON.parse(localStorage.getItem(LSK)||"{}"));}catch(e){}
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(st));}catch(e){}};
+const kar=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const fsUygula=()=>{document.documentElement.className=st.fs?"f"+st.fs:"";};fsUygula();
+$("#fs").onclick=()=>{st.fs=(st.fs+1)%3;save();fsUygula();};
+const SES="speechSynthesis" in window&&!/; wv\)/.test(navigator.userAgent);
+function oku(t){try{const u=new SpeechSynthesisUtterance(t.replace(/\*/g,""));u.lang="tr-TR";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const duz=s=>s.replace(/\*/g,""),hedef=s=>(s.match(/\*([^*]+)\*/)||[])[1]||"";
+const isaretli=s=>esc(s).replace(/\*([^*]+)\*/,"<mark>$1</mark>");
+const yz=n=>"★".repeat(n)+"☆".repeat(3-n);
+const sira=()=>{const i=LV.findIndex((l,j)=>!st.lv[j]);return i<0?LV.length-1:i;};
+let C=null;
+
+function ana(){C=null;$("#bas").textContent="Fiilimsi ve Çatı";const s=sira(),bit=Object.keys(st.lv).length;
+  let h=`<button class="big" id="dv">${bit?"Devam et":"Başla"}: ${s+1}. ${esc(LV[s].ad)}</button><div class="bar"><i style="width:${100*bit/LV.length}%"></i></div><div class="ust"><span>${bit} / ${LV.length} seviye bitti</span></div>`;
+  GR.forEach((g,gi)=>{h+=`<h2>${g}</h2>`;LV.forEach((l,i)=>{if(l.g!==gi)return;const r=st.lv[i];
+    h+=`<button class="lv${r?" bitti":""}${i===s?" sira":""}" data-i="${i}"><span class="no">${r?"✓":i+1}</span><span class="ad">${esc(l.ad)}<small>${esc(l.kisa)}</small></span><span class="yz">${r?yz(r):""}</span></button>`;});});
+  V.innerHTML=h+`<p class="not">Süre yok. Yanlış yaptığın soru sonra bir daha gelir. Her seviye 8 soru. Yazıyı büyütmek için sağ üstteki A+ düğmesine bas.</p>`;
+  $("#dv").onclick=()=>basla(s);V.querySelectorAll(".lv").forEach(b=>b.onclick=()=>basla(+b.dataset.i));window.scrollTo(0,0);}
+
+function basla(i){const L=LV[i];let pool=L.tip==="kar"?LV.flatMap(l=>l.tip==="sec"?l.q.map(q=>({L:l,q})):[]):L.q.map(q=>({L,q}));
+  C={i,kuy:kar(pool).slice(0,8).map(x=>Object.assign({ilk:true},x)),top:0,ilk:0};C.n=C.kuy.length;
+  $("#bas").textContent=(i+1)+". "+L.ad;if(L.ders)ders(0);else sor();}
+function ders(k){const L=LV[C.i],son=k===L.ders.length-1;
+  V.innerHTML=`<div class="ust"><button class="kb" id="geri" aria-label="Seviyelere dön">←</button><span>Anlatım ${k+1} / ${L.ders.length}</span></div><div class="card ders">${L.ders[k]}</div><button class="big" id="ile">${son?"Sorulara geç":"Devam"}</button>${k?`<div class="alt"><button id="onc">← Önceki</button></div>`:""}`;
+  $("#geri").onclick=ana;$("#ile").onclick=()=>son?sor():ders(k+1);if($("#onc"))$("#onc").onclick=()=>ders(k-1);window.scrollTo(0,0);}
+
+function ust(){return `<div class="ust"><button class="kb" id="geri" aria-label="Seviyelere dön">←</button><span>${Math.min(C.top+1,C.n)} / ${C.n}</span></div><div class="bar"><i style="width:${100*C.top/C.n}%"></i></div>`;}
+function altD(L,cumle){return `<div class="alt">${SES&&cumle?`<button id="ses">🔊 Dinle</button>`:""}<button id="ip">💡 İpucu</button></div><div class="ipucu" id="ipk" hidden>${esc(L.ipucu)}</div><div id="fb"></div>`;}
+function altBag(cumle){$("#geri").onclick=ana;$("#ip").onclick=()=>{$("#ipk").hidden=!$("#ipk").hidden;};if($("#ses"))$("#ses").onclick=()=>oku(cumle);}
+function sonuc(it,ok,neden,sonra){if(it.ilk){C.top++;if(ok)C.ilk++;}if(!ok)C.kuy.push(Object.assign({},it,{ilk:false}));
+  $(".bar i").style.width=100*C.top/C.n+"%";
+  $("#fb").innerHTML=`<div class="fb ${ok?"d":"y"}"><b class="t">${ok?"✓ Doğru!":"Olsun. Birlikte bakalım."}</b>${neden}${ok?"":"<br><small>Bu soru sonra bir daha gelecek.</small>"}</div><button class="big" id="nx">${sonra?"Devam":C.kuy.length?"Sonraki soru":"Bitir"}</button>`;
+  $("#nx").onclick=sonra||sor;$("#nx").scrollIntoView({block:"nearest",behavior:"smooth"});}
+
+function sor(){if(!C.kuy.length)return bitir();const it=C.kuy.shift(),L=it.L,q=it.q;
+  if(L.tip==="iki"){const o=kar([0,1]);
+    V.innerHTML=ust()+`<div class="card"><p class="soru">${esc(L.soru)}</p>${o.map(k=>`<button class="sec" data-k="${k}" style="font-size:1.3rem;text-align:center">${esc(q[k])}</button>`).join("")}${altD(L)}</div>`;altBag();
+    V.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{const ok=b.dataset.k==="0";V.querySelectorAll(".sec").forEach(x=>{x.disabled=true;if(x.dataset.k==="0")x.classList.add("d");else if(x===b)x.classList.add("y");});
+      sonuc(it,ok,`«${esc(q[0])}» bir iş, bir hareket. «${esc(q[1])}» ise fiil değil.`);});}
+  else if(L.tip==="sec"){const s=q[0],dg=q[1],neden=L.ops===T3?`«${esc(hedef(s))}» kelimesinde <b>${esc(q[2])}</b> eki var. Bu bir <b>${T3[dg]}</b>.`:`${esc(q[2])} Cevap: <b>${esc(L.ops[dg].toLocaleLowerCase("tr"))}</b>.`;
+    V.innerHTML=ust()+`<div class="card"><p class="soru">${esc(L.soru)}</p><div class="cumle">${isaretli(s)}</div>${L.ops.map((o,k)=>`<button class="sec" data-k="${k}">${esc(o)}</button>`).join("")}${altD(L,1)}</div>`;altBag(s);
+    V.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===dg;V.querySelectorAll(".sec").forEach((x,m)=>{x.disabled=true;if(m===dg)x.classList.add("d");else if(m===k)x.classList.add("y");});sonuc(it,ok,neden);});}
+  else{const s=q[0],h=hedef(s),iki=L.tip==="bultur",tur=iki?q[1]:L.tur,ek=iki?q[2]:q[1];
+    const par=[];s.split("*").forEach((p,j)=>{if(j===1)par.push([p,1]);else p.trim().split(/\s+/).filter(x=>x).forEach(w=>par.push([w,0]));});
+    V.innerHTML=ust()+`<div class="card"><p class="soru">${esc(L.soru)}</p><div class="cumle">${par.map(([w,d])=>`<button class="kel" data-d="${d}">${esc(w)}</button>`).join(" ")}</div>${altD(L,1)}</div>`;altBag(s);
+    let yanlis=0;const neden=`«${esc(h)}» kelimesinde <b>${esc(ek)}</b> eki var. Bu bir <b>${T3[tur]}</b>.`;
+    const bitti=ok=>{V.querySelectorAll(".kel").forEach(x=>{x.disabled=true;if(x.dataset.d==="1")x.classList.add("d");});
+      if(!iki||!ok)return sonuc(it,ok,neden);
+      $("#fb").innerHTML=`<div class="fb d"><b class="t">✓ Buldun!</b>Şimdi türünü seç.</div>${T3.map((o,k)=>`<button class="sec" data-k="${k}">${o}</button>`).join("")}<div id="fb2"></div>`;
+      V.querySelectorAll("#fb .sec").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok2=k===tur;V.querySelectorAll("#fb .sec").forEach((x,m)=>{x.disabled=true;if(m===tur)x.classList.add("d");else if(m===k)x.classList.add("y");});
+        const kutu=$("#fb2");kutu.id="fb";$("#fb").id="fbEski";kutu.id="fb";sonuc(it,ok2,neden);});};
+    V.querySelectorAll(".kel").forEach(b=>b.onclick=()=>{if(b.dataset.d==="1")return bitti(yanlis===0);
+      b.classList.add("y");b.disabled=true;yanlis++;
+      if(yanlis>=2)return bitti(false);
+      $("#ipk").hidden=false;$("#fb").innerHTML=`<div class="fb y">Bu değil. İpucuna bak, bir daha dene.</div>`;});}
+  window.scrollTo(0,0);}
+
+function bitir(){const p=C.top?C.ilk/C.top:0,y=p>=.9?3:p>=.65?2:1,i=C.i;st.lv[i]=Math.max(st.lv[i]||0,y);save();
+  const m=y===3?"Harika! Bu konuyu öğrendin.":y===2?"Çok iyi! Az kaldı.":"Bitirdin, aferin. Bir kez daha oynarsan daha kolay gelecek.";
+  V.innerHTML=`<div class="card" style="text-align:center"><div class="yildiz">${yz(y)}</div><p class="soru">${m}</p><p>${C.top} sorudan <b>${C.ilk}</b> tanesini ilk seferde bildin.</p></div>
+  ${i+1<LV.length&&y>1?`<button class="big" id="sn">Sıradaki: ${i+2}. ${esc(LV[i+1].ad)}</button>`:""}<button class="${y>1?"sec":"big"}" id="tk" style="text-align:center">Bu seviyeyi tekrar oyna</button><button class="sec" id="an" style="text-align:center">Seviyelere dön</button>`;
+  if($("#sn"))$("#sn").onclick=()=>basla(i+1);$("#tk").onclick=()=>basla(i);$("#an").onclick=ana;window.scrollTo(0,0);}
+ana();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
