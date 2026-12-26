@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ea">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="icons/cografya-11-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="cografya-11.webmanifest">
+<link rel="apple-touch-icon" href="icons/cografya-11-192.png">
+<title>Coğrafya 11</title>
+<style>
+:root{--bg:#fbf6ea;--ink:#22252e;--muted:#5d6170;--card:#fffdf7;--line:#e2dac6;--a:#2a5db0;--ok:#1b7548;--okbg:#e3f3e8;--no:#a8501f;--nobg:#fbe9dc;--isim:#2a5db0;--sifat:#1b7548;--zarf:#a8501f;--mark:#ffe58a;font-size:19px}
+@media(prefers-color-scheme:dark){:root{--bg:#15181f;--ink:#eceae3;--muted:#a9adba;--card:#1e222c;--line:#343a48;--a:#8fb4f5;--ok:#6fd49b;--okbg:#17362a;--no:#f0a878;--nobg:#3a2619;--isim:#8fb4f5;--sifat:#6fd49b;--zarf:#f0a878;--mark:#6b5a12}}
+html.f1{font-size:22px}html.f2{font-size:25px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.75;letter-spacing:.015em;word-spacing:.06em}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.35rem;margin:0;flex:1;line-height:1.3}
+h2{font-size:1.05rem;margin:22px 0 8px;color:var(--muted);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+.kb{border:2px solid var(--line);background:var(--card);border-radius:12px;min-width:48px;min-height:48px;font-weight:700}
+.big{display:block;width:100%;border:0;background:var(--a);color:#fff;font-weight:700;font-size:1.1rem;padding:16px;border-radius:16px;margin:12px 0;min-height:60px}
+@media(prefers-color-scheme:dark){.big{color:#10131a}}
+.sec{display:block;width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0;text-align:left;font-size:1.05rem;font-weight:600;min-height:60px}
+.sec:disabled{opacity:1;cursor:default}
+.sec.d{border-color:var(--ok);background:var(--okbg)}.sec.y{border-color:var(--no);background:var(--nobg)}
+.lv{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;text-align:left;min-height:64px}
+.lv.sira{border-color:var(--a);border-width:3px}
+.lv .no{flex:0 0 40px;height:40px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700}
+.lv.bitti .no{background:var(--ok);color:#fff}
+.lv .ad{flex:1;min-width:0;font-weight:700;line-height:1.35}.lv .ad small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.lv .yz{font-size:1.05rem;white-space:nowrap;letter-spacing:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.soru{font-weight:700;font-size:1.1rem;margin:0 0 12px}
+.cumle{font-size:1.3rem;line-height:2;margin:4px 0 14px;font-weight:500}
+mark{background:var(--mark);color:inherit;padding:2px 6px;border-radius:6px;font-weight:700}
+.kel{display:inline-block;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:2px 10px;margin:4px 3px;font:inherit;font-weight:600;min-height:48px}
+.kel.d{border-color:var(--ok);background:var(--okbg)}.kel.y{border-color:var(--no);background:var(--nobg)}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:1.02rem}.fb.d{background:var(--okbg)}.fb.y{background:var(--nobg)}
+.fb b.t{display:block;font-size:1.15rem}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:0 0 6px}.bar i{display:block;height:100%;background:var(--ok);border-radius:7px;transition:width .3s}
+.ust{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ust span{flex:1;color:var(--muted);font-size:.9rem;font-weight:600}
+.ders p{margin:0 0 12px;font-size:1.08rem}.ders ul{margin:0 0 12px;padding-left:1.2em}.ders li{margin:6px 0}
+.ek{font-weight:700;color:var(--a);white-space:nowrap}
+.or{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:1.12rem}
+.i{color:var(--isim);font-weight:700}.s{color:var(--sifat);font-weight:700}.z{color:var(--zarf);font-weight:700}
+.ipucu{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.98rem}
+.alt{display:flex;gap:10px;margin-top:12px}.alt button{flex:1;border:2px solid var(--line);background:transparent;border-radius:12px;padding:10px;font-weight:600;min-height:48px}
+.yildiz{font-size:2.6rem;text-align:center;letter-spacing:.1em;margin:6px 0}
+.not{color:var(--muted);font-size:.88rem;margin-top:18px}
+[hidden]{display:none!important}
+
+.or small{color:var(--muted)}.ders .or{line-height:1.9}
+</style></head><body><div class="wrap">
+<header><h1 id="bas">Coğrafya 11</h1><button class="kb" id="fs" aria-label="Yazıyı büyüt">A+</button></header>
+<main id="v"></main>
+</div>
+<script>
+const DY=["Doğru","Yanlış"];
+const LV=[
+{u:0,ad:"Mekân ve mekânsal sorun",kisa:"İki temel kavram",at:"Mekân = insanın yaşadığı, değişen yer. Mekânsal sorun = o yerde çıkan sorun.",
+ ders:[`<p><b>Mekân</b>, insanların yaşadığı ve anlam yüklediği <b>yer</b>dir.</p><div class="or">🏙 Bir şehir · 🌾 Bir ova · 🏞 Bir göl kıyısı</div><p>Mekân <b>hep değişir</b>. Buna “dinamik” denir.</p>`,
+  `<p>Mekân değişince bazen <b>sorun</b> çıkar. Buna <b>mekânsal sorun</b> denir.</p><div class="or">🌫 Hava kirliliği<br>🏗 Plansız kentleşme<br>🚜 Arazinin yanlış kullanımı<br>💧 Su yetersizliği</div><p>Bu sorunlar küçük bir yerde de olabilir, bütün dünyada da.</p>`],
+ q:[["Mekân, insanların yaşadığı ve anlam yüklediği yerdir.",DY,0,"Mekân, insanla doğanın bir araya geldiği yerdir."],
+  ["Mekân hiç değişmez, hep aynı kalır.",DY,1,"Mekân dinamiktir, zamanla değişir ve dönüşür."],
+  ["Hangisi bir mekânsal sorundur?",["Hava kirliliği","Sınavdan düşük almak","Telefonun bozulması"],0,"Hava kirliliği bir yerde yaşanan çevre sorunudur."],
+  ["“Dinamik” ne demek?",["Sürekli değişen","Hiç değişmeyen","Çok eski"],0,"Mekân dinamiktir, yani sürekli değişir."],
+  ["Hangisi mekânsal sorun değildir?",["Bir filmin sıkıcı olması","Plansız kentleşme","Su yetersizliği"],0,"Mekânsal sorun bir yerle, çevreyle ilgilidir."],
+  ["Mekânsal sorunlar yalnızca küçük yerlerde görülür.",DY,1,"Yerel, bölgesel ya da küresel olabilir."],
+  ["Bir şehir neden “değişen mekân” örneğidir?",["Doğası, nüfusu, ekonomisi zamanla değişir","Haritada yeri değişir","Adı her yıl değişir"],0,"Şehrin doğal, sosyal ve ekonomik yapısı sürekli değişir."],
+  ["Tarım arazisine fabrika ve ev yapılması hangi soruna örnektir?",["Arazinin yanlış kullanımı","Hava kirliliği","Su kirliliği"],0,"Verimli toprak amacı dışında kullanılıyor."],
+  ["Bütün dünyayı etkileyen soruna ne denir?",["Küresel sorun","Yerel sorun","Kişisel sorun"],0,"Küresel = bütün dünyayla ilgili."],
+  ["Coğrafya, bir sorunda önce neyi belirler?",["Sorunun ne olduğunu ve nerede olduğunu","Sorunun kimin suçu olduğunu","Sorunun kaç para tuttuğunu"],0,"Coğrafya önce sorunu ve yerini belirler, sonra nedenlerini araştırır."]]},
+{u:0,ad:"Örnek olaylar",kisa:"Iğdır, Bursa Ovası, Kerç Boğazı, kuraklık",at:"Iğdır = hava kirliliği. Bursa Ovası = tarım arazisine yapılaşma. Kerç Boğazı = denize petrol. Sünger şehir = yağmur suyunu emen şehir.",
+ ders:[`<p><b>Iğdır:</b> Hava çok kirli.</p><div class="or">⛰ Etrafı dağlarla çevrili<br>❄️ Kışın <b>sıcaklık terselmesi</b> olur: kirli hava yere çöker<br>🔥 Kalitesiz yakıt kullanılır</div><p>Çözüm: Temiz Hava Eylem Planı, doğal gaz, mantolama.</p>`,
+  `<p><b>Bursa Ovası:</b> Verimli tarım toprağına sanayi ve ev yapıldı.</p><div class="or">🏭 Türkiye’nin ilk organize sanayi bölgesi burada<br>🌾 Tarım alanı daraldı<br>🛡 2017’de “Büyük Ova Koruma Alanı” oldu</div>`,
+  `<p><b>Kerç Boğazı:</b> 2024’te fırtınada iki petrol gemisi kaza yaptı. Denize petrol sızdı.</p><p><b>Kuraklık:</b> Yavaş ilerleyen, geniş alanı etkileyen bir afettir. Köyden kente göçü artırır.</p><p><b>Sünger şehir:</b> Yağmur suyunu sünger gibi emen şehir. Sele karşı Çin’de geliştirildi.</p>`],
+ q:[["Iğdır’daki mekânsal sorun hangisidir?",["Hava kirliliği","Deprem","Petrol sızıntısı"],0,"Iğdır, havası en kirli şehirlerden biridir."],
+  ["Iğdır’da hava kirliliğini artıran doğal neden hangisi?",["Etrafının dağlarla çevrili olması","Deniz kıyısında olması","Çok yağmur yağması"],0,"Dağlar kirli havanın dağılmasını engeller."],
+  ["Sıcaklık terselmesinde ne olur?",["Kirli hava yere yakın kalır","Hava temizlenir","Yağmur yağar"],0,"Soğuk ve kirli hava yere çöker, dağılamaz."],
+  ["Bursa Ovası’ndaki sorun hangisidir?",["Tarım arazisine sanayi ve ev yapılması","Ovanın sular altında kalması","Ovada kimsenin yaşamaması"],0,"Verimli toprak yapılaşma yüzünden azaldı."],
+  ["Bursa Ovası 2017’de ne ilan edildi?",["Büyük Ova Koruma Alanı","Organize sanayi bölgesi","Millî park"],0,"Tarım dışı yapılaşma böylece sınırlandı."],
+  ["Kerç Boğazı’nda ne oldu?",["Gemilerden denize petrol sızdı","Orman yangını çıktı","Göl kurudu"],0,"2024’te fırtınada iki petrol gemisi kaza yaptı."],
+  ["Kuraklık hızlı gelişen, küçük bir alanı etkileyen bir afettir.",DY,1,"Kuraklık yavaş ilerler ve geniş alanları etkiler."],
+  ["Kuraklık köylerde en çok neyi etkiler?",["Tarım ve hayvancılığı","Trafiği","İnternet hızını"],0,"Su azalınca ürün ve yem azalır."],
+  ["Kuraklık göçü nasıl etkiler?",["Köyden kente göçü artırır","Kentten köye göçü artırır","Göçü tamamen durdurur"],0,"Köyde geçim zorlaşınca insanlar kente gider."],
+  ["“Sünger şehir” ne yapar?",["Yağmur suyunu emer ve depolar","Suyu hemen kanalizasyona atar","Hiç su kullanmaz"],0,"Şehir sünger gibi davranır, sel riski azalır."],
+  ["Sünger şehir fikri hangi sorun için geliştirildi?",["Sel ve taşkın","Hava kirliliği","Deprem"],0,"Çin’de sel felaketleriyle mücadele için geliştirildi."]]},
+{u:0,ad:"Coğrafyanın katkısı",kisa:"Coğrafya sorunları nasıl çözer?",at:"Coğrafya “Nerede? Neden orada?” diye sorar. Veriyi konumla birleştirir. Diğer bilimlerle birlikte çalışır.",
+ ders:[`<p>Coğrafya bir soruna şöyle bakar:</p><div class="or">1️⃣ Sorun <b>ne</b>?<br>2️⃣ <b>Nerede</b>? Neden orada?<br>3️⃣ Çevreyi <b>nasıl etkiliyor</b>?<br>4️⃣ Benzer yerler <b>nereler</b>?</div>`,
+  `<p>Coğrafyayı farklı yapan şey: veriyi <b>konum</b> bilgisiyle birleştirir ve <b>haritada</b> gösterir.</p><p>Coğrafya tek başına çalışmaz. Şehir planlama, çevre mühendisliği, sosyoloji gibi bilimlerle <b>iş birliği</b> yapar.</p><p>Böylece çözüm <b>bütüncül</b> olur, yani soruna her yönden bakılır.</p>`],
+ q:[["Coğrafyayı diğer bilimlerden ayıran şey nedir?",["Veriyi konum bilgisiyle birleştirmesi","Yalnızca sayılarla ilgilenmesi","Yalnızca geçmişi incelemesi"],0,"Coğrafya “nerede” sorusunu sorar."],
+  ["Coğrafyanın en temel sorusu hangisidir?",["Nerede ve neden orada?","Kim yaptı?","Kaç lira?"],0,"Coğrafya olayların dağılışını ve nedenini araştırır."],
+  ["Coğrafya sorunları çözerken tek başına çalışır.",DY,1,"Diğer bilimlerle iş birliği yapar."],
+  ["Coğrafya hangi bilimle iş birliği yapabilir?",["Şehir planlama","Hiçbiriyle","Yalnızca müzik"],0,"Şehir planlama, çevre mühendisliği, sosyoloji gibi."],
+  ["“Bütüncül çözüm” ne demek?",["Soruna her yönden bakan çözüm","Yalnızca bir yönüne bakan çözüm","Çok pahalı çözüm"],0,"Farklı bilimlerin bilgisi bir araya gelir."],
+  ["Coğrafya, sorunu anlamak için verileri nerede gösterir?",["Haritada","Şarkıda","Romanda"],0,"Harita, dağılışı ve bağlantıları görünür kılar."],
+  ["Coğrafya benzer sorunu yaşayabilecek başka yerleri de araştırır.",DY,0,"Benzer özellikteki mekânların dağılışını inceler."],
+  ["Bursa’da kaçak yapılar neyle tespit edildi?",["Uydu görüntüleri ve coğrafi bilgi sistemleri","Tahminle","Anketle"],0,"Coğrafi teknolojiler sorunu yerinde gösterir."],
+  ["Kuraklık neyle önceden tahmin edilebilir?",["Meteorolojik ölçüm ve uzaktan algılama","Fal","Takvim"],0,"Erken uyarı sistemleri riski önceden gösterir."]]},
+{u:1,ad:"CBS ve web tabanlı CBS",kisa:"Telefondaki haritalar nasıl çalışır?",at:"CBS = Coğrafi Bilgi Sistemleri. Web tabanlı CBS = internetten kullanılan harita. Üç parça: kullanıcı, genel ağ, sunucu.",
+ ders:[`<p><b>CBS</b> = <b>C</b>oğrafi <b>B</b>ilgi <b>S</b>istemleri.</p><p>Bilgisayar ile haritacılığın birleşmesidir. Yerle ilgili bilgiyi toplar, saklar ve haritada gösterir.</p><div class="or">💻 Eskiden: yalnızca bilgisayarda, uzmanlar kullanırdı.</div>`,
+  `<p><b>Web tabanlı CBS</b> = internet üzerinden çalışan CBS.</p><div class="or">📱 Telefondaki harita uygulaması<br>📍 Konumunu görürsün<br>🛣 Yol tarifi alırsın<br>📏 Mesafe ölçersin</div><p>1990’lı yıllarda ortaya çıktı.</p>`,
+  `<p>Üç temel parçası var:</p><div class="or">👤 <b>Kullanıcı</b> (istemci): sen<br>🌐 <b>Genel ağ</b>: internet<br>🖥 <b>Sunucu</b>: verinin durduğu güçlü bilgisayar</div><p>Sen soru gönderirsin. Sunucu cevabı harita olarak geri yollar.</p><p><b>Bulut bilişim:</b> verinin ve programların internette saklanması.</p>`],
+ q:[["CBS’nin açılımı hangisidir?",["Coğrafi Bilgi Sistemleri","Coğrafi Bölge Sınırı","Çevre Bilim Sistemi"],0,"CBS = Coğrafi Bilgi Sistemleri."],
+  ["CBS hangi iki şeyin birleşmesidir?",["Bilgisayar ve haritacılık","Telefon ve televizyon","Uçak ve gemi"],0,"Bilgisayar teknolojisi haritacılıkla birleşti."],
+  ["Web tabanlı CBS neyin üzerinden çalışır?",["Genel ağ (internet)","Kâğıt harita","Radyo"],0,"Web tabanlı = internet üzerinden."],
+  ["Hangisi web tabanlı CBS örneğidir?",["Telefondaki harita uygulaması","Duvardaki kâğıt harita","Küre maketi"],0,"Telefondaki haritalar web tabanlı CBS kullanır."],
+  ["Web tabanlı CBS’nin üç temel parçası hangisi?",["Kullanıcı, genel ağ, sunucu","Kalem, kâğıt, silgi","Dağ, ova, deniz"],0,"Kullanıcı sorar, genel ağ taşır, sunucu cevaplar."],
+  ["Verinin durduğu ve işlendiği yer hangisidir?",["Sunucu","Kullanıcı","Ekran"],0,"İşlemlerin çoğunu sunucu yapar."],
+  ["“İstemci” kimdir?",["Kullanıcı","Sunucu","İnternet"],0,"İstemci = uygulamayı kullanan kişi."],
+  ["Web tabanlı CBS uygulamaları ne zaman ortaya çıktı?",["1990’lı yıllarda","1800’lü yıllarda","2020’de"],0,"İlk olarak 1990’larda görüldü."],
+  ["Bulut bilişim ne demek?",["Verinin internette saklanması","Havadaki bulutların incelenmesi","Verinin kâğıda yazılması"],0,"Veri ve programlar internetteki sunucularda durur."],
+  ["Eski, bilgisayar tabanlı CBS’yi daha çok kimler kullanırdı?",["Uzmanlar","Herkes","Çocuklar"],0,"Pahalı ve zor olduğu için yaygınlaşamadı."],
+  ["Web tabanlı CBS ile bulunduğun konumu anlık görebilirsin.",DY,0,"Konum, mesafe ve güzergâh görülebilir."]]},
+{u:1,ad:"Özellikler ve kullanım alanları",kisa:"Katman, raster, vektör",at:"Katman = üst üste konan bilgi tabakası. Raster = resim. Vektör = nokta, çizgi, alan. Web CBS kolay ve ucuz, ama internet ister.",
+ ders:[`<p>Haritadaki her bilgi türü bir <b>katman</b>dır. Katmanlar üst üste konur.</p><div class="or">🛣 Yollar katmanı<br>🏠 Binalar katmanı<br>🌊 Akarsular katmanı</div>`,
+  `<p>İki veri biçimi var:</p><div class="or">🖼 <b>Raster</b>: resim gibi, piksellerden oluşur (uydu görüntüsü)<br>📐 <b>Vektör</b>: nokta, çizgi ve alanlardan oluşur</div><p>Vektör katmanın ayrıntıları <b>öz nitelik tablosu</b>nda yazar. Yani haritanın arkasındaki tablo.</p>`,
+  `<p><b>İyi yanları:</b></p><div class="or">✅ Ücretsiz ya da ucuz<br>✅ Kullanması kolay<br>✅ Dünyanın her yerinden erişilir<br>✅ Bilgi günceldir</div><p><b>Zayıf yanları:</b></p><div class="or">⚠️ İnternet olmadan çalışmaz<br>⚠️ Analizleri daha basit ve sınırlıdır</div>`,
+  `<p><b>Nerelerde kullanılır?</b></p><div class="or">🚗 Ulaşım: trafik, yol tarifi<br>🚑 Sağlık ve afet: konum paylaşma<br>🏨 Turizm: otel, müze bulma<br>🌾 Tarım, ormancılık, şehir planlama</div>`],
+ q:[["CBS’de üst üste konan bilgi tabakasına ne denir?",["Katman","Sayfa","Bulut"],0,"Her veri kümesi bir katmandır."],
+  ["Uydu görüntüsü hangi veri biçimidir?",["Raster","Vektör","Tablo"],0,"Raster, resim gibi piksellerden oluşur."],
+  ["Nokta, çizgi ve alanlardan oluşan veri biçimi hangisi?",["Vektör","Raster","Fotoğraf"],0,"Vektör veri nokta, çizgi ve alandır."],
+  ["Vektör katmanın ayrıntıları nerede yazar?",["Öz nitelik tablosunda","Uydu görüntüsünde","Lejantta"],0,"Öz nitelik tablosu haritanın arkasındaki bilgi tablosudur."],
+  ["Web tabanlı CBS için pahalı lisanslı program gerekir.",DY,1,"Ücretsiz ya da düşük ücretlidir."],
+  ["Web tabanlı CBS’yi kullanmak için yüksek teknik bilgi gerekir.",DY,1,"Kullanımı kolaydır, herkes kullanabilir."],
+  ["Web tabanlı CBS için mutlaka ne gerekir?",["İnternet bağlantısı","Yazıcı","Pusula"],0,"Genel ağ olmadan çalışmaz."],
+  ["Web tabanlı CBS’nin zayıf yanı hangisi?",["Analizleri daha basit ve sınırlıdır","Çok pahalıdır","Yalnızca uzmanlar kullanır"],0,"Güçlü ve karmaşık analizler bilgisayar tabanlı CBS’dedir."],
+  ["Güçlü ve karmaşık analizler hangisinde yapılır?",["Bilgisayar tabanlı CBS","Web tabanlı CBS","Kâğıt harita"],0,"Web tabanlı olan temel analiz sunar."],
+  ["Yolda anlık trafik yoğunluğunu görmek hangi alana örnektir?",["Ulaşım","Tarım","Ormancılık"],0,"Trafik, kaza ve yol çalışması bilgisi ulaşımla ilgilidir."],
+  ["Acil durumda konum paylaşmak hangi alanlarda işe yarar?",["Sağlık, güvenlik ve afet","Müzik ve resim","Spor ve oyun"],0,"Yardım ekipleri konumu hemen görür."],
+  ["Harita okuyup yorumlayabilme becerisine ne denir?",["Harita okuryazarlığı","Hızlı okuma","El yazısı"],0,"Web CBS, veri ve harita okuryazarlığını geliştirir."]]},
+{u:1,ad:"Çözümleme ve sunum",kisa:"Birleştirme, çakıştırma, hikâye haritası",at:"Birleştirme = parçaları tek katman yapma. Çakıştırma = katmanları üst üste koyma. Sorgulama = soru sorma. Hikâye haritası = haritayı anlatarak sunma.",
+ ders:[`<p>Haritadan bilgi çıkarmaya <b>çözümleme</b> denir. Sırayla yapılır:</p><div class="or">1️⃣ <b>Birleştirme</b>: parça parça verileri tek katman yap<br>2️⃣ <b>Çakıştırma</b>: katmanları üst üste koy<br>3️⃣ <b>Sorgulama</b>: “Şu yer nerede?” diye sor<br>4️⃣ <b>Genelleştirme</b>: fazla ayrıntıyı sadeleştir<br>5️⃣ <b>Sembolleştirme</b>: renk ve işaretlerle göster</div>`,
+  `<p>CBS eski verileri de saklar. Böylece <b>değişimi</b> görürüz.</p><div class="or">🏚 Deprem öncesi ve sonrası Hatay<br>🔥 Yangın öncesi ve sonrası Marmaris</div>`,
+  `<p><b>Hikâye haritası:</b> Yazı, fotoğraf, video ve haritayı birleştirir. Konuyu <b>adım adım anlatır</b>.</p><p><b>Yaşayan atlas:</b> <b>Sürekli güncellenen</b> hazır haritalar. Hava durumu, afet uyarısı gibi canlı veriler eklenir.</p><p><b>KML:</b> Harita verisini bir uygulamadan başka uygulamaya taşımaya yarayan dosya türü.</p>`],
+ q:[["Katmanları üst üste koyma işlemine ne denir?",["Çakıştırma","Sorgulama","Sembolleştirme"],0,"Çakıştırma ile katmanlar üst üste bindirilir."],
+  ["Parça parça verileri tek katman yapmaya ne denir?",["Birleştirme","Çakıştırma","Genelleştirme"],0,"Birleştirme, farklı kaynakları bütünleştirir."],
+  ["Haritaya “Bu parsel nerede?” diye sormak hangisidir?",["Sorgulama","Birleştirme","Sembolleştirme"],0,"Sorgulama, veriye soru sormaktır."],
+  ["Fazla ayrıntıyı sadeleştirmeye ne denir?",["Genelleştirme","Çakıştırma","Sorgulama"],0,"Genelleştirme haritayı sadeleştirir."],
+  ["Verileri renk ve işaretlerle göstermeye ne denir?",["Sembolleştirme","Birleştirme","Sorgulama"],0,"Sembol = işaret."],
+  ["Çözümleme zincirinde ilk adım hangisidir?",["Birleştirme","Sembolleştirme","Genelleştirme"],0,"Önce veriler bir araya getirilir."],
+  ["Deprem öncesi ve sonrası uydu görüntülerini karşılaştırmak neyi gösterir?",["Mekândaki değişimi","Hava sıcaklığını","Nüfus sayısını"],0,"CBS geçmiş veriyi saklar, değişim görülür."],
+  ["Yazı, fotoğraf, video ve haritayı birleştirip adım adım anlatan araç hangisi?",["Hikâye haritası","Öz nitelik tablosu","Sunucu"],0,"Hikâye haritası anlatarak sunar."],
+  ["Sürekli güncellenen hazır harita platformuna ne denir?",["Yaşayan atlas","Kâğıt atlas","Hikâye kitabı"],0,"Yaşayan atlas her zaman günceldir."],
+  ["KML ne işe yarar?",["Harita verisini başka uygulamaya taşımaya","Fotoğraf çekmeye","Mesafe ölçmeye"],0,"KML bir veri dosyası türüdür."],
+  ["Yaşayan atlasa hava durumu gibi canlı veriler eklenebilir.",DY,0,"Gerçek zamanlı veri akışlarıyla zenginleşir."]]},
+{u:2,ad:"Su döngüsü ve suyun dağılışı",kisa:"Dünya’da ne kadar su var?",at:"Suların %97,5’i tuzlu, %2,5’i tatlı. Tatlı suyun çoğu buzul ve yer altı suyu. Dünya’nın %71’i su, %29’u kara.",
+ ders:[`<p>Su hep hareket eder: buharlaşır, bulut olur, yağar, akar. Buna <b>su döngüsü</b> (hidrolojik döngü) denir.</p><div class="or">☀️ Buharlaşma → ☁️ Bulut → 🌧 Yağış → 🌊 Akış</div><p><b>Hidrosfer</b> = Dünya’daki bütün sular (su küre).</p><p><b>Hidrografya</b> = suları inceleyen coğrafya dalı.</p>`,
+  `<p>Dünya’daki suyun dağılışı:</p><div class="or">🌊 <b>%97,5 tuzlu</b> su<br>💧 <b>%2,5 tatlı</b> su</div><p>Tatlı suyun çoğu <b>buzullarda</b> ve <b>yer altında</b>dır. Göl ve akarsulardaki pay çok küçüktür.</p><p>Yani kullanabileceğimiz tatlı su <b>çok azdır</b>.</p>`,
+  `<p>Dünya’nın yüzeyi:</p><div class="or">🌊 <b>%71</b> deniz ve okyanus<br>🏔 <b>%29</b> kara</div><p>Kuzey yarım kürede kara daha fazladır (%39).<br>Güney yarım kürede su daha fazladır (%81).</p>`],
+ q:[["Suyun buharlaşıp yağış olarak geri dönmesine ne denir?",["Su döngüsü","Su bölümü","Su kültürü"],0,"Su döngüsünün öteki adı hidrolojik döngüdür."],
+  ["Dünya’daki bütün suların oluşturduğu küreye ne denir?",["Hidrosfer","Atmosfer","Litosfer"],0,"Hidro = su. Hidrosfer = su küre."],
+  ["Suları inceleyen coğrafya dalı hangisidir?",["Hidrografya","Klimatoloji","Jeoloji"],0,"Hidrografya suyun mekânsal özelliklerini inceler."],
+  ["Dünya’daki suyun yaklaşık yüzde kaçı tuzludur?",["%97,5","%50","%2,5"],0,"Suyun neredeyse tamamı tuzludur."],
+  ["Dünya’daki suyun yaklaşık yüzde kaçı tatlıdır?",["%2,5","%25","%71"],0,"Tatlı su çok azdır."],
+  ["Tatlı suyun büyük bölümü nerededir?",["Buzullarda ve yer altında","Göllerde","Akarsularda"],0,"Göl ve akarsuların payı çok küçüktür."],
+  ["Dünya yüzeyinin yaklaşık yüzde kaçı sularla kaplıdır?",["%71","%29","%50"],0,"%71 su, %29 kara."],
+  ["Karaların daha fazla olduğu yarım küre hangisidir?",["Kuzey yarım küre","Güney yarım küre","İkisi eşit"],0,"Kuzeyde kara %39, güneyde %19."],
+  ["Güney yarım kürede denizler karalardan daha geniştir.",DY,0,"Güney yarım kürenin %81’i sudur."],
+  ["Dünya’da tatlı su boldur ve tükenmez.",DY,1,"Tatlı su sınırlıdır, yalnızca %2,5."],
+  ["Her iki yarım kürede de hangisi daha geniştir?",["Denizler ve okyanuslar","Karalar","Buzullar"],0,"İki yarım kürede de su alanı karadan fazladır."]]},
+{u:2,ad:"Okyanuslar ve denizler",kisa:"Beş okyanus, iç ve kenar denizler",at:"5 okyanus: Büyük, Atlas, Hint, Kuzey, Güney. İç deniz = kara içine sokulmuş (Karadeniz). Kenar deniz = kıta kenarında (Japon Denizi).",
+ ders:[`<p><b>Okyanus:</b> Kıtalar arasındaki dev su kütlesi. Beş tane var:</p><div class="or">🌊 Büyük (Pasifik)<br>🌊 Atlas (Atlantik)<br>🌊 Hint<br>🧊 Kuzey (Arktik)<br>🧊 Güney</div>`,
+  `<p><b>Deniz:</b> Okyanustan küçük su kütlesi.</p><div class="or">📍 <b>İç deniz</b>: kara içine sokulmuş. Karadeniz, Akdeniz<br>📍 <b>Kenar deniz</b>: kıtanın kenarında. Japon Denizi, Karayip Denizi</div>`,
+  `<p><b>Tuzluluk</b> her denizde aynı değildir.</p><div class="or">🔥 Çok buharlaşma → çok tuz: <b>Kızıldeniz</b> (‰41)<br>🚿 Çok akarsu → az tuz: <b>Baltık Denizi</b> (‰2)</div><p><b>Sıcaklık</b> en çok enleme bağlıdır. Ekvator sıcak, kutuplar soğuk.</p><p><b>Akıntılar</b> da sıcaklığı değiştirir:</p><div class="or">♨️ Gulf Stream: sıcak akıntı (İngiltere kıyıları)<br>❄️ Labrador: soğuk akıntı (Kanada kıyıları)</div>`],
+ q:[["Dünya’da kaç büyük okyanus vardır?",["5","3","7"],0,"Büyük, Atlas, Hint, Kuzey ve Güney."],
+  ["Hangisi bir okyanustur?",["Hint","Karadeniz","Baltık"],0,"Hint Okyanusu beş okyanustan biridir."],
+  ["Büyük Okyanus’un öteki adı nedir?",["Pasifik","Atlantik","Arktik"],0,"Büyük = Pasifik, Atlas = Atlantik, Kuzey = Arktik."],
+  ["Kara içine sokulmuş denize ne denir?",["İç deniz","Kenar deniz","Okyanus"],0,"Karadeniz ve Akdeniz iç denizdir."],
+  ["Hangisi iç denizdir?",["Karadeniz","Japon Denizi","Karayip Denizi"],0,"Karadeniz karaların içine sokulmuştur."],
+  ["Hangisi kenar denizdir?",["Japon Denizi","Akdeniz","Karadeniz"],0,"Japon Denizi kıta kenarındadır."],
+  ["En tuzlu denizlerden biri hangisidir?",["Kızıldeniz","Baltık Denizi","Karadeniz"],0,"Kızıldeniz’de buharlaşma çok fazladır."],
+  ["Baltık Denizi’nin tuzluluğu neden azdır?",["Çok akarsu tatlı su getirir","Çok sıcaktır","Okyanustan büyüktür"],0,"Tatlı su tuzluluğu düşürür."],
+  ["Deniz suyunun sıcaklığını en çok ne belirler?",["Enlem","Boylam","Derinlik rengi"],0,"Ekvator’da sıcak, kutuplarda soğuktur."],
+  ["Gulf Stream nasıl bir akıntıdır?",["Sıcak su akıntısı","Soğuk su akıntısı","Tatlı su akıntısı"],0,"İngiltere’nin batı kıyılarını ılıtır."],
+  ["Labrador nasıl bir akıntıdır?",["Soğuk su akıntısı","Sıcak su akıntısı","Yer altı akıntısı"],0,"Kanada’nın doğu kıyılarını soğutur."],
+  ["Buharlaşma arttıkça denizin tuzluluğu artar.",DY,0,"Su gider, tuz kalır."]]},
+{u:2,ad:"Göller",kisa:"Oluşumları, rekorlar, tatlı ve tuzlu göller",at:"En büyük: Hazar. En derin: Baykal. En alçak: Lut. Gideğeni olan gölün suyu tatlıdır.",
+ ders:[`<p><b>Göl:</b> Karadaki çukurda biriken, denizle bağlantısı olmayan durgun su.</p><p>Göller nasıl oluşur?</p><div class="or">🌋 Volkanik<br>⛰ Tektonik (yer kabuğu hareketi)<br>🧊 Buzul<br>🕳 Karstik (kireç taşının erimesi)<br>🚧 Set gölü: bir engelin suyu tutması</div>`,
+  `<p>Rekorlar:</p><div class="or">🥇 En <b>büyük</b>: Hazar Gölü<br>🥇 En <b>derin</b>: Baykal Gölü (Rusya)<br>⬇️ Deniz seviyesinin <b>altında</b>: Lut Gölü<br>⬆️ Çok <b>yüksekte</b>: Titicaca Gölü (Peru–Bolivya)</div>`,
+  `<p><b>Gideğen</b> (göl ayağı): Gölün fazla suyunu dışarı taşıyan akarsu.</p><div class="or">✅ Gideğeni <b>var</b> → su yenilenir → <b>tatlı</b>: Beyşehir, Eğirdir<br>❌ Gideğeni <b>yok</b>, buharlaşma çok → <b>tuzlu</b>: Tuz Gölü</div><p>Göllerden içme suyu, sulama, enerji, tuz, balık ve turizm için yararlanılır.</p>`],
+ q:[["Göl nedir?",["Karadaki çukurda biriken durgun su","Kıtalar arasındaki dev su","Eğim boyunca akan su"],0,"Göller denizle doğrudan bağlantılı değildir."],
+  ["Dünya’nın en büyük gölü hangisidir?",["Hazar Gölü","Baykal Gölü","Tuz Gölü"],0,"Hazar yüz ölçümü en büyük göldür."],
+  ["Dünya’nın en derin gölü hangisidir?",["Baykal Gölü","Hazar Gölü","Titicaca Gölü"],0,"Baykal Rusya’dadır, derinliği 1700 metreyi geçer."],
+  ["Deniz seviyesinin altında bulunan göl hangisidir?",["Lut Gölü","Titicaca Gölü","Beyşehir Gölü"],0,"Lut Gölü deniz seviyesinin yaklaşık 400 m altındadır."],
+  ["Çok yüksekte bulunan göl hangisidir?",["Titicaca Gölü","Lut Gölü","Hazar Gölü"],0,"Titicaca yaklaşık 3800 m yüksektedir."],
+  ["Gölün fazla suyunu dışarı taşıyan akarsuya ne denir?",["Gideğen","Akifer","Debi"],0,"Gideğenin öteki adı göl ayağıdır."],
+  ["Gideğeni olan göllerin suyu çoğunlukla nasıldır?",["Tatlı","Tuzlu","Sodalı"],0,"Su sürekli yenilenir."],
+  ["Hangisi tatlı su gölüdür?",["Beyşehir Gölü","Tuz Gölü","Lut Gölü"],0,"Beyşehir ve Eğirdir tatlı su gölleridir."],
+  ["Tuz Gölü’nün suyu neden tuzludur?",["Dışa akışı yok, buharlaşma çok","Denize bağlı","Çok derin"],0,"Su buharlaşır, tuz kalır."],
+  ["Bir engelin suyun önünü kesmesiyle oluşan göle ne denir?",["Set gölü","Tektonik göl","Buzul gölü"],0,"Heyelan, lav ya da baraj set oluşturabilir."],
+  ["Kireç taşının erimesiyle oluşan göl hangisidir?",["Karstik göl","Volkanik göl","Set gölü"],0,"Karstlaşma = kireç taşının suyla erimesi."],
+  ["Göllerden tuz ve soda elde edilebilir.",DY,0,"İçme suyu, sulama, enerji, balıkçılık ve turizm de sayılır."]]},
+{u:2,ad:"Akarsular",kisa:"Havza, debi, rejim, sınıraşan sular",at:"Havza = su toplama alanı. Debi = saniyede geçen su. Rejim = yıl içindeki değişim. Sınıraşan = ülke değiştiren. Sınır oluşturan = iki ülke arasında sınır olan.",
+ ders:[`<p><b>Akarsu:</b> Bir yatak içinde eğim boyunca akan tatlı su.</p><div class="or">📍 <b>Kaynak</b>: doğduğu yer<br>📍 <b>Ağız</b>: döküldüğü yer<br>Küçükten büyüğe: dere → çay → nehir</div>`,
+  `<p><b>Havza:</b> Akarsuyun sularını topladığı alan.</p><div class="or">🌊 <b>Açık havza</b>: su denize ulaşır<br>🚫 <b>Kapalı havza</b>: su denize ulaşamaz</div><p><b>Su bölümü çizgisi:</b> İki havzayı ayıran sınır. Genellikle dağların tepesinden geçer.</p>`,
+  `<p><b>Debi</b> (akım): Akarsudan saniyede geçen su miktarı.</p><p><b>Rejim:</b> Suyun yıl içinde değişmesi.</p><div class="or">➖ <b>Düzenli</b>: hep aynı. Amazon, Kongo<br>📈 <b>Düzensiz</b>: mevsime göre değişir. Ganj, Mekong</div>`,
+  `<p><b>Sınıraşan su:</b> Bir ülkede doğar, başka ülkeye geçer.</p><div class="or">Fırat, Dicle, Kura, Aras, Çoruh, Meriç, Asi</div><p><b>Sınır oluşturan su:</b> İki ülke arasında sınır çizer.</p><div class="or">Meriç (Türkiye–Yunanistan)<br>Aras, Arpaçay</div>`],
+ q:[["Akarsuyun doğduğu yere ne denir?",["Kaynak","Ağız","Havza"],0,"Kaynak = doğduğu yer, ağız = döküldüğü yer."],
+  ["Akarsuyun döküldüğü yere ne denir?",["Ağız","Kaynak","Gideğen"],0,"Akarsu ağzı deniz, göl ya da bataklıkta olur."],
+  ["Akarsuyun sularını topladığı alana ne denir?",["Havza","Debi","Rejim"],0,"Havza, ana kol ve yan kolların su topladığı alandır."],
+  ["Suyu denize ulaşan havzaya ne denir?",["Açık havza","Kapalı havza","Su bölümü"],0,"Denize ulaşıyorsa açık, ulaşamıyorsa kapalı."],
+  ["İki havzayı birbirinden ayıran sınıra ne denir?",["Su bölümü çizgisi","Kıta sahanlığı","Gideğen"],0,"Genellikle yüksek dağlardan geçer."],
+  ["Akarsudan saniyede geçen su miktarına ne denir?",["Debi","Rejim","Havza"],0,"Debinin öteki adı akımdır."],
+  ["Akarsuyun yıl içindeki su değişimine ne denir?",["Rejim","Debi","Kaynak"],0,"Az değişirse düzenli, çok değişirse düzensiz."],
+  ["Hangisinin rejimi düzenlidir?",["Amazon","Ganj","Mekong"],0,"Amazon ve Kongo yıl boyu bol su taşır."],
+  ["Hangisinin rejimi düzensizdir?",["Ganj","Amazon","Kongo"],0,"Ganj ve Mekong mevsime göre çok değişir."],
+  ["Bir ülkede doğup başka ülkeye geçen suya ne denir?",["Sınıraşan su","Sınır oluşturan su","Kapalı havza"],0,"Sınırı aşar, yani başka ülkeye geçer."],
+  ["Hangisi Türkiye’nin sınıraşan sularındandır?",["Fırat","Kızılırmak","Sakarya"],0,"Fırat Türkiye’de doğar, Suriye ve Irak’a geçer."],
+  ["Türkiye ile Yunanistan arasında sınır oluşturan akarsu hangisi?",["Meriç","Fırat","Asi"],0,"Meriç iki ülke arasında doğal sınırdır."],
+  ["Asi Nehri hangi ülkede doğar?",["Lübnan","Türkiye","Irak"],0,"Lübnan’da doğar, Suriye’den geçip Türkiye’ye girer."],
+  ["Küçükten büyüğe sıralama hangisi?",["Dere, çay, nehir","Nehir, çay, dere","Çay, nehir, dere"],0,"Dere en küçük, nehir en büyüktür."]]},
+{u:2,ad:"Buzullar, sulak alanlar, yer altı suları",kisa:"Ramsar, akifer, kaynak",at:"Buzul = en büyük tatlı su deposu. Ramsar = sulak alanları koruma sözleşmesi (1971, İran). Akifer = yer altı su deposu. Kaynak = suyun yüzeye çıktığı yer.",
+ ders:[`<p><b>Buzullar</b> en büyük tatlı su deposudur. Ama su donmuş olduğu için kullanması zordur.</p><div class="or">🧊 En eski buzullar: Antarktika<br>🧊 Kuzeyde en geniş: Grönland<br>🏔 Dağ buzulları: Alpler, Andlar, Himalayalar</div><p>İklim değişikliği buzulları eritir. Deniz seviyesi yükselir.</p>`,
+  `<p><b>Sulak alan:</b> Bataklık, sazlık, sığ göl gibi yerler.</p><p><b>Ramsar Sözleşmesi:</b> Sulak alanları korumak için yapıldı.</p><div class="or">📅 1971, İran’ın Ramsar kenti<br>🇹🇷 Türkiye 1994’te onayladı<br>📋 Türkiye’de 14 Ramsar alanı var</div><p>Örnekler: Sultan Sazlığı, Manyas (Kuş) Gölü, Kızılırmak Deltası, Göksu Deltası.</p>`,
+  `<p>Yağışın bir kısmı toprağa sızar.</p><div class="or">💧 <b>Akifer</b>: yer altında suyun biriktiği yer<br>⛲ <b>Kaynak</b>: yer altı suyunun yüzeye çıktığı yer</div><p>Yer altı suları gölleri ve akarsuları besler. Örnek: Çad Gölü, Sapanca Gölü, Beyşehir Gölü.</p><p><b>Çad Gölü</b> Afrika’dadır. İklim değişikliği ve yanlış kullanım yüzünden çok küçüldü.</p>`],
+ q:[["Dünya’nın en büyük tatlı su deposu hangisidir?",["Buzullar","Göller","Akarsular"],0,"Tatlı suyun büyük bölümü buzullardadır."],
+  ["Buzullardaki suyu kullanmak neden zordur?",["Su katı hâldedir","Su tuzludur","Su kirlidir"],0,"Donmuş su doğrudan kullanılamaz."],
+  ["En eski buzullar hangi kıtadadır?",["Antarktika","Afrika","Avustralya"],0,"Antarktika buzullarla kaplıdır."],
+  ["Kuzey yarım kürede en geniş buzul örtüsü nerededir?",["Grönland","Alpler","Himalayalar"],0,"Grönland kuzeydeki en geniş buzul alanıdır."],
+  ["Buzullar erirse ne olur?",["Deniz seviyesi yükselir","Deniz seviyesi düşer","Hiçbir şey değişmez"],0,"Eriyen su denizlere karışır."],
+  ["Ramsar Sözleşmesi neyi korur?",["Sulak alanları","Ormanları","Madenleri"],0,"Bataklık, sazlık, sığ göl gibi alanları korur."],
+  ["Ramsar Sözleşmesi hangi ülkede imzalandı?",["İran","Türkiye","Fransa"],0,"1971’de İran’ın Ramsar kentinde."],
+  ["Türkiye’de kaç Ramsar alanı vardır?",["14","4","140"],0,"Sultan Sazlığı, Kuş Gölü, Göksu Deltası gibi 14 alan."],
+  ["Hangisi Türkiye’deki Ramsar alanlarındandır?",["Sultan Sazlığı","Tuz Gölü","Van Gölü"],0,"Sultan Sazlığı listedeki 14 alandan biridir."],
+  ["Yer altında suyun biriktiği yere ne denir?",["Akifer","Gideğen","Debi"],0,"Akifer, geçirimli tabakalardaki su deposudur."],
+  ["Yer altı suyunun yeryüzüne çıktığı yere ne denir?",["Kaynak","Ağız","Havza"],0,"Karstik, artezyen, fay kaynağı ve gayzer gibi türleri vardır."],
+  ["Çad Gölü hangi kıtadadır?",["Afrika","Asya","Avrupa"],0,"Çad, Kamerun, Nijer ve Nijerya için önemlidir."],
+  ["Çad Gölü’ne ne oldu?",["Çok küçüldü","Çok büyüdü","Dondu"],0,"1964’ten 1990’a yaklaşık 10 kat küçüldü."],
+  ["Yer altı suları gölleri ve akarsuları besler.",DY,0,"Kurak dönemde kurumalarını önler."]]},
+{u:2,ad:"Türkiye’de suyun etkileri",kisa:"Mavi Vatan, kara suları, su yönetimi",at:"Kara suları: Karadeniz ve Akdeniz’de 12 mil, Ege’de 6 mil. Kıta sahanlığı = 200 m derinliğe kadar. Münhasır ekonomik bölge = 200 mile kadar. En çok su tarımda kullanılır.",
+ ders:[`<p>Türkiye’de suyun en çok kullanıldığı alan <b>tarım</b>dır.</p><p>Nüfus artışı ve plansız kentleşme suya olan ihtiyacı artırır.</p><p>Su yalnızca bir ihtiyaç değil, <b>stratejik</b> bir kaynaktır.</p>`,
+  `<p><b>Mavi Vatan:</b> Türkiye’nin denizlerdeki haklarını koruma düşüncesi.</p><div class="or">🌊 <b>Kara suları</b>: kıyının hemen yanındaki, bize ait deniz<br>Karadeniz ve Akdeniz’de <b>12 mil</b><br>Ege’de <b>6 mil</b></div>`,
+  `<div class="or">📏 <b>Kıta sahanlığı</b> (şelf): kıyıdan <b>200 metre derinliğe</b> kadar olan deniz tabanı<br>📏 <b>Münhasır ekonomik bölge</b>: <b>200 deniz miline</b> kadar olan alan. Balık ve maden gibi kaynakları kullanma hakkı verir.</div>`,
+  `<p><b>Stratejik su yönetimi:</b> Suyun geleceğini güvenceye almak.</p><p><b>Sürdürülebilirlik:</b> Suyu bugün kullan, ama gelecek nesillere de bırak.</p><p><b>Su kültürü:</b> Bir toplumun suya verdiği değer.</p>`],
+ q:[["Türkiye’de su en çok hangi alanda kullanılır?",["Tarım","Turizm","Ulaşım"],0,"Sulama çok su harcar."],
+  ["Mavi Vatan neyle ilgilidir?",["Türkiye’nin denizlerdeki hakları","Türkiye’nin ormanları","Türkiye’nin madenleri"],0,"Deniz yetki alanlarındaki hak ve çıkarları korur."],
+  ["Kıyının hemen yanındaki, ülkenin egemenliğindeki denize ne denir?",["Kara suları","Açık deniz","Kıta sahanlığı"],0,"Kara suları ülkenin egemenliği altındadır."],
+  ["Türkiye’nin kara suları Karadeniz ve Akdeniz’de kaç mildir?",["12","6","200"],0,"Karadeniz ve Akdeniz’de 12, Ege’de 6 mil."],
+  ["Türkiye’nin kara suları Ege Denizi’nde kaç mildir?",["6","12","200"],0,"Ege’de 6 deniz milidir."],
+  ["Kıyıdan 200 metre derinliğe kadar olan deniz tabanına ne denir?",["Kıta sahanlığı","Kara suları","Akifer"],0,"Öteki adı şelftir."],
+  ["Münhasır ekonomik bölge kaç deniz miline kadar uzanır?",["200","12","6"],0,"200 mile kadar kaynak kullanma hakkı verir."],
+  ["Münhasır ekonomik bölge hangi hakkı verir?",["Balık ve maden gibi kaynakları kullanma","Başka ülkeye girme","Vergi almama"],0,"Canlı ve cansız kaynakları araştırma ve kullanma hakkı."],
+  ["Suyu gelecek nesillere de kalacak şekilde kullanmaya ne denir?",["Sürdürülebilirlik","İsraf","Kuraklık"],0,"Bugünü de yarını da düşünmek."],
+  ["Bir toplumun suya verdiği değere ne denir?",["Su kültürü","Su döngüsü","Su bölümü"],0,"Su tasarrufu bilinci de bunun parçasıdır."],
+  ["Nüfus artışı suya olan ihtiyacı azaltır.",DY,1,"Nüfus arttıkça su ihtiyacı da artar."],
+  ["Su, stratejik bir kaynaktır.",DY,0,"Ekonomi, güvenlik ve yaşam için çok önemlidir."]]},
+{u:3,ad:"Genel tekrar",kisa:"Üç üniteden karışık sorular",kar:1}
+];
+const UN=["1. Ünite · Coğrafyanın Doğası","2. Ünite · Mekânsal Bilgi Teknolojileri","3. Ünite · Doğal Sistemler ve Süreçler","Tekrar"];
+
+const $=s=>document.querySelector(s),V=$("#v");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LSK="cografya11-v1";let st={lv:{},fs:0,r:0,w:0,g:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(LSK)||"{}"));}catch(e){}
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(st));}catch(e){}};
+const kar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fsU=()=>{document.documentElement.className=st.fs?"f"+st.fs:"";};fsU();$("#fs").onclick=()=>{st.fs=(st.fs+1)%3;save();fsU();};
+const SES="speechSynthesis" in window&&!/; wv\)/.test(navigator.userAgent);
+function oku(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+const duz=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<br>/g,". ");return d.textContent;};
+const yz=n=>"★".repeat(n)+"☆".repeat(3-n);
+const sira=()=>{const i=LV.findIndex((l,j)=>!st.lv[j]);return i<0?LV.length-1:i;};
+const API="https://script.google.com/macros/s/AKfycbxDSbv4KTviDVBrOeHAYDvv8gdbPnZJmC2I2mU1tlg6Fv30Q2G3fQTE06roNh5wzJ0/exec";
+function gonder(){const t=st.r+st.w;if(!t)return;const kon=UN.map((u,i)=>{const ls=LV.map((l,j)=>[l,j]).filter(x=>x[0].u===i);return u.split(" · ")[0]+" "+ls.filter(x=>st.lv[x[1]]).length+"/"+ls.length;}).join(" · ");
+  const body=JSON.stringify({a:"ilerleme",k:"",uyg:"Coğrafya 11",ad:"Zeynep",numara:"11011",soru:t,dogru:st.r,yanlis:st.w,yuzde:Math.round(100*st.r/t),tamam:Object.keys(st.lv).length,toplam:LV.length,gun:Object.keys(st.g).length,konular:kon});
+  try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,keepalive:true}).catch(()=>{});}catch(e){}}
+let C=null;
+function ana(){C=null;$("#bas").textContent="Coğrafya 11";const s=sira(),bit=Object.keys(st.lv).length;
+  let h=`<button class="big" id="dv">${bit?"Devam et":"Başla"}: ${s+1}. ${esc(LV[s].ad)}</button><div class="bar"><i style="width:${100*bit/LV.length}%"></i></div><div class="ust"><span>${bit} / ${LV.length} bölüm bitti</span></div>`;
+  UN.forEach((g,gi)=>{h+=`<h2>${g}</h2>`;LV.forEach((l,i)=>{if(l.u!==gi)return;const r=st.lv[i];
+    h+=`<button class="lv${r?" bitti":""}${i===s?" sira":""}" data-i="${i}"><span class="no">${r?"✓":i+1}</span><span class="ad">${esc(l.ad)}<small>${esc(l.kisa)}</small></span><span class="yz">${r?yz(r):""}</span></button>`;});});
+  V.innerHTML=h+`<p class="not">Süre yok. Önce kısa anlatım, sonra 8 soru. Yanlış yaptığın soru sonra bir daha gelir. Yazıyı büyütmek için sağ üstteki A+ düğmesine bas.</p><p class="not">Şimdilik 1, 2 ve 3. üniteler var. Diğer üniteler eklenecek.</p>`;
+  $("#dv").onclick=()=>basla(s);V.querySelectorAll(".lv").forEach(b=>b.onclick=()=>basla(+b.dataset.i));window.scrollTo(0,0);}
+function basla(i){const L=LV[i],pool=L.kar?LV.flatMap(l=>(l.q||[]).map(q=>({L:l,q}))):L.q.map(q=>({L,q}));
+  C={i,kuy:kar(pool).slice(0,L.kar?12:8).map(x=>Object.assign({ilk:true},x)),top:0,ilk:0};C.n=C.kuy.length;$("#bas").textContent=(i+1)+". "+L.ad;if(L.ders)ders(0);else sor();}
+function ders(k){const L=LV[C.i],son=k===L.ders.length-1;
+  V.innerHTML=`<div class="ust"><button class="kb" id="geri" aria-label="Bölümlere dön">←</button><span>Anlatım ${k+1} / ${L.ders.length}</span></div><div class="card ders">${L.ders[k]}</div>${SES?'<div class="alt"><button id="ses">🔊 Dinle</button></div>':""}<button class="big" id="ile">${son?"Sorulara geç":"Devam"}</button>${k?`<div class="alt"><button id="onc">← Önceki</button></div>`:""}`;
+  $("#geri").onclick=ana;$("#ile").onclick=()=>son?sor():ders(k+1);if($("#onc"))$("#onc").onclick=()=>ders(k-1);if($("#ses"))$("#ses").onclick=()=>oku(duz(L.ders[k]));window.scrollTo(0,0);}
+function sor(){if(SES)try{speechSynthesis.cancel();}catch(e){}if(!C.kuy.length)return bitir();const it=C.kuy.shift(),q=it.q,dy=q[1].length===2&&q[1][0]==="Doğru",sr=dy?[0,1]:kar(q[1].map((_,k)=>k));
+  V.innerHTML=`<div class="ust"><button class="kb" id="geri" aria-label="Bölümlere dön">←</button><span>${Math.min(C.top+1,C.n)} / ${C.n}</span></div><div class="bar"><i style="width:${100*C.top/C.n}%"></i></div>
+  <div class="card">${dy?'<p class="not" style="margin:0 0 6px">Doğru mu, yanlış mı?</p>':""}<p class="soru" style="font-size:1.2rem;line-height:1.6">${esc(q[0])}</p>${sr.map(k=>`<button class="sec" data-k="${k}">${esc(q[1][k])}</button>`).join("")}
+  <div class="alt">${SES?'<button id="ses">🔊 Dinle</button>':""}<button id="ip">💡 İpucu</button></div><div class="ipucu" id="ipk" hidden>${esc(it.L.at)}</div><div id="fb"></div></div>`;
+  $("#geri").onclick=ana;$("#ip").onclick=()=>{$("#ipk").hidden=!$("#ipk").hidden;};if($("#ses"))$("#ses").onclick=()=>oku(q[0]+". "+sr.map(k=>q[1][k]).join(". "));
+  V.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===q[2];V.querySelectorAll(".sec").forEach(x=>{x.disabled=true;if(+x.dataset.k===q[2])x.classList.add("d");else if(x===b)x.classList.add("y");});
+    if(it.ilk){C.top++;if(ok){C.ilk++;st.r++;}else st.w++;const d=new Date();st.g[d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()]=1;save();}
+    if(!ok)C.kuy.push(Object.assign({},it,{ilk:false}));$(".bar i").style.width=100*C.top/C.n+"%";
+    $("#fb").innerHTML=`<div class="fb ${ok?"d":"y"}"><b class="t">${ok?"✓ Doğru!":"Olsun. Doğrusu yeşil olan."}</b>${esc(q[3])}${ok?"":"<br><small>Bu soru sonra bir daha gelecek.</small>"}</div><button class="big" id="nx">${C.kuy.length?"Sonraki soru":"Bitir"}</button>`;
+    $("#nx").onclick=sor;$("#nx").scrollIntoView({block:"nearest",behavior:"smooth"});});window.scrollTo(0,0);}
+function bitir(){const p=C.top?C.ilk/C.top:0,y=p>=.9?3:p>=.65?2:1,i=C.i;st.lv[i]=Math.max(st.lv[i]||0,y);save();gonder();
+  const m=y===3?"Harika! Bu bölümü öğrendin.":y===2?"Çok iyi! Az kaldı.":"Bitirdin, aferin. Bir kez daha oynarsan daha kolay gelecek.";
+  V.innerHTML=`<div class="card" style="text-align:center"><div class="yildiz">${yz(y)}</div><p class="soru">${m}</p><p>${C.top} sorudan <b>${C.ilk}</b> tanesini ilk seferde bildin.</p></div>
+  ${i+1<LV.length&&y>1?`<button class="big" id="sn">Sıradaki: ${i+2}. ${esc(LV[i+1].ad)}</button>`:""}<button class="${y>1?"sec":"big"}" id="tk" style="text-align:center">Bu bölümü tekrar oyna</button><button class="sec" id="an" style="text-align:center">Bölümlere dön</button>`;
+  if($("#sn"))$("#sn").onclick=()=>basla(i+1);$("#tk").onclick=()=>basla(i);$("#an").onclick=ana;window.scrollTo(0,0);}
+ana();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+</script></body></html>
