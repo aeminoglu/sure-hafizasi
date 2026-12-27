@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ea">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="icons/matematik-ezber-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="matematik-ezber.webmanifest">
+<link rel="apple-touch-icon" href="icons/matematik-ezber-192.png">
+<title>Matematik Ezber</title>
+<style>
+:root{--bg:#fbf6ea;--ink:#22252e;--muted:#5d6170;--card:#fffdf7;--line:#e2dac6;--a:#2a5db0;--ok:#1b7548;--okbg:#e3f3e8;--no:#a8501f;--nobg:#fbe9dc;--isim:#2a5db0;--sifat:#1b7548;--zarf:#a8501f;--mark:#ffe58a;font-size:19px}
+@media(prefers-color-scheme:dark){:root{--bg:#15181f;--ink:#eceae3;--muted:#a9adba;--card:#1e222c;--line:#343a48;--a:#8fb4f5;--ok:#6fd49b;--okbg:#17362a;--no:#f0a878;--nobg:#3a2619;--isim:#8fb4f5;--sifat:#6fd49b;--zarf:#f0a878;--mark:#6b5a12}}
+html.f1{font-size:22px}html.f2{font-size:25px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.75;letter-spacing:.015em;word-spacing:.06em}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.35rem;margin:0;flex:1;line-height:1.3}
+h2{font-size:1.05rem;margin:22px 0 8px;color:var(--muted);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+.kb{border:2px solid var(--line);background:var(--card);border-radius:12px;min-width:48px;min-height:48px;font-weight:700}
+.big{display:block;width:100%;border:0;background:var(--a);color:#fff;font-weight:700;font-size:1.1rem;padding:16px;border-radius:16px;margin:12px 0;min-height:60px}
+@media(prefers-color-scheme:dark){.big{color:#10131a}}
+.sec{display:block;width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0;text-align:left;font-size:1.05rem;font-weight:600;min-height:60px}
+.sec:disabled{opacity:1;cursor:default}
+.sec.d{border-color:var(--ok);background:var(--okbg)}.sec.y{border-color:var(--no);background:var(--nobg)}
+.lv{display:flex;align-items:center;gap:12px;width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;text-align:left;min-height:64px}
+.lv.sira{border-color:var(--a);border-width:3px}
+.lv .no{flex:0 0 40px;height:40px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700}
+.lv.bitti .no{background:var(--ok);color:#fff}
+.lv .ad{flex:1;min-width:0;font-weight:700;line-height:1.35}.lv .ad small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.lv .yz{font-size:1.05rem;white-space:nowrap;letter-spacing:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.soru{font-weight:700;font-size:1.1rem;margin:0 0 12px}
+.cumle{font-size:1.3rem;line-height:2;margin:4px 0 14px;font-weight:500}
+mark{background:var(--mark);color:inherit;padding:2px 6px;border-radius:6px;font-weight:700}
+.kel{display:inline-block;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:2px 10px;margin:4px 3px;font:inherit;font-weight:600;min-height:48px}
+.kel.d{border-color:var(--ok);background:var(--okbg)}.kel.y{border-color:var(--no);background:var(--nobg)}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:1.02rem}.fb.d{background:var(--okbg)}.fb.y{background:var(--nobg)}
+.fb b.t{display:block;font-size:1.15rem}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:0 0 6px}.bar i{display:block;height:100%;background:var(--ok);border-radius:7px;transition:width .3s}
+.ust{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ust span{flex:1;color:var(--muted);font-size:.9rem;font-weight:600}
+.ders p{margin:0 0 12px;font-size:1.08rem}.ders ul{margin:0 0 12px;padding-left:1.2em}.ders li{margin:6px 0}
+.ek{font-weight:700;color:var(--a);white-space:nowrap}
+.or{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:1.12rem}
+.i{color:var(--isim);font-weight:700}.s{color:var(--sifat);font-weight:700}.z{color:var(--zarf);font-weight:700}
+.ipucu{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.98rem}
+.alt{display:flex;gap:10px;margin-top:12px}.alt button{flex:1;border:2px solid var(--line);background:transparent;border-radius:12px;padding:10px;font-weight:600;min-height:48px}
+.yildiz{font-size:2.6rem;text-align:center;letter-spacing:.1em;margin:6px 0}
+.not{color:var(--muted);font-size:.88rem;margin-top:18px}
+[hidden]{display:none!important}
+
+.mq{font-size:2.6rem;font-weight:700;text-align:center;margin:10px 0 14px;line-height:1.4}.mq.uz{font-size:1.35rem;line-height:1.6}.mq sup{font-size:.6em}.mq .cv{color:var(--ok)}
+.kes{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em;font-size:1.1em;line-height:1.15}.kes i{font-style:normal;padding:0 .25em}.kes i:first-child{border-bottom:3px solid var(--ink)}
+.gir{text-align:center;font-size:2.2rem;font-weight:700;min-height:64px;border:2px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:12px;line-height:60px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pad button{border:2px solid var(--line);background:var(--card);border-radius:14px;font-size:1.6rem;font-weight:700;min-height:60px}
+.tmm{background:var(--a)!important;color:#fff!important;border-color:var(--a)!important}
+.fig{display:block;width:100%;max-width:300px;margin:0 auto 12px}.fig text{font-size:17px;font-weight:700;fill:var(--ink);font-family:inherit}
+.mrow{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.tw{overflow-x:auto}
+.lv .no{font-size:1.1rem}
+</style></head><body><div class="wrap">
+<header><h1 id="bas">Matematik Ezber</h1><button class="kb" id="fs" aria-label="Yazıyı büyüt">A+</button></header>
+<main id="v"></main>
+</div>
+<script>
+const $=s=>document.querySelector(s),V=$("#v");
+const R=n=>Math.floor(Math.random()*n),sec1=a=>a[R(a.length)];
+const kar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* ---------- bilgi bankası ---------- */
+const DK=[["top","Toplama ve çıkarma","➕"],["carp","Çarpım tablosu","✖️"],["bol","Bölme","➗"],["isa","İşaretli sayılar","±"],["kare","Kareler, kökler, üsler","²"],["kes","Kesir, ondalık, yüzde","%"],["asal","Bölünebilme ve asal sayılar","🔢"],["kur","Üs, kök ve özdeşlik kuralları","📐"],["ucg","Üçgenler","🔺"]];
+const F=[],ek=(id,d,q,a,ip,o)=>F.push(Object.assign({id,d,q,a,ip},o||{}));
+const GEN={2:"nin",3:"ün",4:"ün",5:"in",6:"nın",7:"nin",8:"in",9:"un"},AKK={6:"yı",7:"yi",8:"i",9:"u"},DAT={2:"ye",4:"e",5:"e",8:"e",10:"a",20:"ye",25:"e",100:"e"};
+const kes=(a,b)=>`<span class="kes"><i>${a}</i><i>${b}</i></span>`;
+function ucgen(a,b,c,ac){return `<svg class="fig" viewBox="0 0 220 150"><polygon points="30,125 190,125 30,25" fill="var(--okbg)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><rect x="30" y="111" width="14" height="14" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="110" y="145" text-anchor="middle">${b}</text><text x="16" y="80" text-anchor="middle">${a}</text><text x="122" y="66">${c}</text>${ac?`<text x="150" y="119" font-size="13">${ac[0]}</text><text x="36" y="52" font-size="13">${ac[1]}</text>`:""}</svg>`;}
+// toplama, çıkarma
+for(let a=6;a<=9;a++)for(let b=a;b<=9;b++)ek("t"+a+b,"top",`${a} + ${b}`,String(a+b),`${b}’${AKK[b]} 10’a tamamla: ${b} + ${10-b} = 10. Geriye ${a-(10-b)} kaldı. 10 + ${a-(10-b)} = ${a+b}`,{qs:[`${a} + ${b}`,`${b} + ${a}`]});
+[[13,6],[14,8],[15,7],[16,9],[12,5],[17,8],[11,7],[14,6],[13,8],[15,9]].forEach(([c,d])=>ek("s"+c+d,"top",`${c} − ${d}`,String(c-d),`Toplama gibi düşün: ${d} + ? = ${c}. Cevap ${c-d}, çünkü ${d} + ${c-d} = ${c}`));
+// çarpım, bölme
+function carpIp(a,b){const p=a*b;
+  if(a===2)return `${b}’${GEN[b]} iki katı: ${b} + ${b} = ${p}`;
+  if(a===5||b===5){const o=a===5?b:a;return `${o} × 10 = ${o*10}. Yarısını al: ${p}`;}
+  if(b===9)return `${a} × 10 = ${a*10}. Bir tane ${a} çıkar: ${a*10} − ${a} = ${p}`;
+  if(a===4)return `${b}’${GEN[b]} iki katı ${2*b}. Onun da iki katı ${p}`;
+  if(a===3)return `${b}’${GEN[b]} iki katı ${2*b}. Bir ${b} daha ekle: ${p}`;
+  if(a===b)return `${a} × ${a} bir karedir. Sesli söyle: “${a} kere ${a}, ${p}”`;
+  if(a===6)return `${b} × 5 = ${5*b}. Bir ${b} daha ekle: ${5*b} + ${b} = ${p}`;
+  return `Sırayla say: 5, 6, 7, 8. Yani 56 = 7 × 8`;}
+for(let a=2;a<=9;a++)for(let b=a;b<=9;b++){ek("c"+a+b,"carp",`${a} × ${b}`,String(a*b),carpIp(a,b),{qs:[`${a} × ${b}`,`${b} × ${a}`],zor:a>=6});
+  ek("b"+a+b,"bol",`${a*b} ÷ ${a}`,String(b),`Çarpma gibi düşün: ${a} × ? = ${a*b}. Cevap ${b}`,a===b?{}:{alt:[[`${a*b} ÷ ${a}`,String(b),`Çarpma gibi düşün: ${a} × ? = ${a*b}. Cevap ${b}`],[`${a*b} ÷ ${b}`,String(a),`Çarpma gibi düşün: ${b} × ? = ${a*b}. Cevap ${a}`]]});}
+// işaretli sayılar
+const TI="Toplamada: işaretler farklıysa büyükten küçüğü çıkar, büyüğün işaretini yaz. İşaretler aynıysa topla, ortak işareti yaz.",CI="Çarpma ve bölmede: işaretler aynıysa sonuç artı, farklıysa eksi.",EI="Eksi bir sayıyı çıkarmak, onu toplamak demektir: − (−5) = + 5";
+[["(−3) + 5","2",TI],["(−7) + 4","-3",TI],["(−2) + (−6)","-8",TI],["5 − 9","-4","Küçükten büyük çıkmaz. Ters çevir: 9 − 5 = 4, başına eksi koy."],["(−4) − 3","-7","İkisi de eksi yönde: 4 + 3 = 7, işareti eksi."],["3 − (−5)","8",EI],["(−6) − (−2)","-4",EI+". Yani (−6) + 2 = −4"],["(−3) × 4","-12",CI],["(−5) × (−2)","10",CI],["6 × (−7)","-42",CI],["(−12) ÷ 3","-4",CI],["(−20) ÷ (−5)","4",CI]].forEach((x,i)=>ek("i"+i,"isa",x[0],x[1],x[2]));
+ek("i90","isa","(−) × (−) işareti nedir?",null,CI,{o:["+ (artı)","− (eksi)"]});ek("i91","isa","(+) × (−) işareti nedir?",null,CI,{o:["− (eksi)","+ (artı)"]});
+// kareler, kökler, üsler
+for(let n=11;n<=20;n++)ek("k"+n,"kare",`${n}<sup>2</sup>`,String(n*n),n===20?"2 × 2 = 4, sonuna iki sıfır: 400":n===15?"15 × 15 = 225. Sonu 5 olanların karesi 25 ile biter.":`${n} × ${n} = ${n*n}. Sesli söyle ve ezberle. Yakını: ${n-1}² = ${(n-1)*(n-1)}`);
+[[2,3],[3,3],[4,3],[5,3],[2,4],[2,5],[2,6],[2,10],[3,4],[10,3]].forEach(([a,n])=>ek("u"+a+"_"+n,"kare",`${a}<sup>${n}</sup>`,String(a**n),`${Array(n).fill(a).join(" × ")} = ${a**n}`));
+[4,5,6,7,8,9,10,11,12,13,14,15].forEach(n=>ek("r"+n,"kare",`√${n*n}`,String(n),`Hangi sayının karesi ${n*n}? ${n} × ${n} = ${n*n}`));
+// kesir, ondalık, yüzde
+[[1,2,"0,5","50"],[1,4,"0,25","25"],[3,4,"0,75","75"],[1,5,"0,2","20"],[2,5,"0,4","40"],[3,5,"0,6","60"],[4,5,"0,8","80"],[1,10,"0,1","10"],[3,10,"0,3","30"],[1,8,"0,125","12,5"],[1,20,"0,05","5"],[1,25,"0,04","4"],[1,100,"0,01","1"]].forEach(([a,b,o,y])=>{
+  ek("y"+a+"_"+b,"kes",`${kes(a,b)} yüzde kaçtır?`,y,`100’ü ${b}’${DAT[b]} böl: ${String(100/b).replace(".",",")}.${a>1?` ${a} ile çarp: ${y}.`:""} Yani ${a}/${b} = %${y}`);
+  ek("o"+a+"_"+b,"kes",`${kes(a,b)} ondalık olarak kaçtır?`,o,`${a}/${b} = %${y}. Yüzdeyi 100’e böl: ${o}`);});
+// bölünebilme, asal
+[["2","Son rakamı çift olmalı","Rakamları toplamı çift olmalı","Son rakamı 2 olmalı"],["3","Rakamları toplamı 3’ün katı olmalı","Son rakamı 3 olmalı","Son rakamı tek olmalı"],["4","Son iki basamağı 4’ün katı olmalı","Son rakamı 4 olmalı","Rakamları toplamı 4’ün katı olmalı"],["5","Son rakamı 0 ya da 5 olmalı","Rakamları toplamı 5 olmalı","Son rakamı tek olmalı"],["6","Hem 2’ye hem 3’e bölünmeli","Son rakamı 6 olmalı","Hem 2’ye hem 4’e bölünmeli"],["8","Son üç basamağı 8’in katı olmalı","Son rakamı 8 olmalı","Rakamları toplamı 8’in katı olmalı"],["9","Rakamları toplamı 9’un katı olmalı","Son rakamı 9 olmalı","Son iki basamağı 9’un katı olmalı"],["10","Son rakamı 0 olmalı","Son rakamı 0 ya da 5 olmalı","Rakamları toplamı 10 olmalı"]].forEach(x=>ek("d"+x[0],"asal",`Bir sayı ${x[0]} ile bölünüyorsa…`,null,`${x[0]} ile bölünebilme kuralı: ${x[1].toLocaleLowerCase("tr")}.`,{o:x.slice(1)}));
+const AS=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47],AD={1:"1 asal değildir. Asal sayılar 2’den başlar.",9:"9 = 3 × 3",15:"15 = 3 × 5",21:"21 = 3 × 7",27:"27 = 3 × 9",33:"33 = 3 × 11",39:"39 = 3 × 13",49:"49 = 7 × 7",51:"51 = 3 × 17",57:"57 = 3 × 19"};
+AS.forEach(n=>ek("a"+n,"asal",`${n} asal sayı mıdır?`,null,`${n} asaldır. Yalnızca 1’e ve kendisine bölünür.${n===2?" 2, tek çift asal sayıdır.":""}`,{o:["Evet","Hayır"],sabit:1}));
+Object.keys(AD).forEach(n=>ek("a"+n,"asal",`${n} asal sayı mıdır?`,null,`${n} asal değildir. ${AD[n]}`,{o:["Hayır","Evet"],sabit:1}));
+// kurallar
+[["a<sup>0</sup> kaçtır?","1","0","a","Sıfırıncı kuvvet her zaman 1’dir (a sıfır değilse)."],["a<sup>1</sup> kaçtır?","a","1","0","Birinci kuvvet sayının kendisidir."],["a<sup>m</sup> · a<sup>n</sup> = ?","a<sup>m+n</sup>","a<sup>m·n</sup>","a<sup>m−n</sup>","Tabanlar aynıysa çarparken üsler toplanır."],["a<sup>m</sup> ÷ a<sup>n</sup> = ?","a<sup>m−n</sup>","a<sup>m+n</sup>","a<sup>m÷n</sup>","Tabanlar aynıysa bölerken üsler çıkarılır."],["(a<sup>m</sup>)<sup>n</sup> = ?","a<sup>m·n</sup>","a<sup>m+n</sup>","a<sup>m</sup>","Üssün üssü alınırken üsler çarpılır."],["a<sup>−n</sup> = ?","1 / a<sup>n</sup>","−a<sup>n</sup>","a<sup>n</sup>","Eksi üs, sayıyı paydaya indirir."],["(a · b)<sup>n</sup> = ?","a<sup>n</sup> · b<sup>n</sup>","a · b<sup>n</sup>","a<sup>n</sup> + b<sup>n</sup>","Çarpımın üssü, her çarpana ayrı ayrı dağılır."],["√a · √b = ?","√(a · b)","√(a + b)","a · b","Kökler çarpılırken içleri çarpılır."],["(√a)<sup>2</sup> = ?","a","a<sup>2</sup>","√a","Kök ile kare birbirini götürür."],["(a + b)<sup>2</sup> = ?","a<sup>2</sup> + 2ab + b<sup>2</sup>","a<sup>2</sup> + b<sup>2</sup>","a<sup>2</sup> + ab + b<sup>2</sup>","Birincinin karesi, iki katı çarpım, ikincinin karesi."],["(a − b)<sup>2</sup> = ?","a<sup>2</sup> − 2ab + b<sup>2</sup>","a<sup>2</sup> − b<sup>2</sup>","a<sup>2</sup> + 2ab + b<sup>2</sup>","Toplamın karesi gibi, yalnız ortadaki terim eksi."],["a<sup>2</sup> − b<sup>2</sup> = ?","(a − b)(a + b)","(a − b)<sup>2</sup>","(a + b)<sup>2</sup>","İki kare farkı: fark çarpı toplam."],["Önce hangisi yapılır?","Parantez içi","Toplama","Çarpma","Sıra: parantez, üs, çarpma ve bölme, toplama ve çıkarma."],["2 + 3 × 4 işleminde önce hangisi yapılır?","Çarpma","Toplama","Fark etmez","Çarpma ve bölme, toplama ve çıkarmadan önce gelir."]].forEach((x,i)=>ek("q"+i,"kur",x[0],null,x[4],{o:x.slice(1,4)}));
+[["2 + 3 × 4","14","Önce çarpma: 3 × 4 = 12. Sonra 2 + 12 = 14"],["(2 + 3) × 4","20","Önce parantez: 2 + 3 = 5. Sonra 5 × 4 = 20"],["10 − 2 × 3","4","Önce çarpma: 2 × 3 = 6. Sonra 10 − 6 = 4"],["8 ÷ 2 + 2","6","Önce bölme: 8 ÷ 2 = 4. Sonra 4 + 2 = 6"],["2 × 3<sup>2</sup>","18","Önce üs: 3² = 9. Sonra 2 × 9 = 18"],["20 − 8 ÷ 4","18","Önce bölme: 8 ÷ 4 = 2. Sonra 20 − 2 = 18"]].forEach((x,i)=>ek("p"+i,"kur",x[0],x[1],x[2]));
+// üçgenler
+[["Üçgenin iç açıları toplamı kaç derecedir?","180","Her üçgende iç açılar toplamı 180°’dir."],["Üçgenin dış açıları toplamı kaç derecedir?","360","Her çokgende dış açılar toplamı 360°’dir."],["Eşkenar üçgenin bir açısı kaç derecedir?","60","Üç açı eşit: 180 ÷ 3 = 60"],["İkizkenar dik üçgenin dar açıları kaçar derecedir?","45","90’dan kalan 90 ikiye bölünür: 45"],["İki açısı 50° ve 60° olan üçgenin üçüncü açısı kaç derecedir?","70","180 − 50 − 60 = 70"],["Dik üçgende bir dar açı 35° ise diğeri kaç derecedir?","55","Dar açılar toplamı 90: 90 − 35 = 55"]].forEach((x,i)=>ek("g"+i,"ucg",x[0],x[1],x[2]));
+[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]].forEach(([a,b,c])=>ek("h"+a,"ucg","Hipotenüs kaç birimdir?",String(c),`${a}-${b}-${c} özel üçgenidir. Kontrol: ${a*a} + ${b*b} = ${c*c}`,{fig:ucgen(a,b,"?")}));
+[[5,12,13],[6,8,10],[9,12,15]].forEach(([a,b,c])=>ek("hd"+a,"ucg","Soru işaretli kenar kaç birimdir?",String(b),`${a}-${b}-${c} özel üçgenidir. Kontrol: ${c*c} − ${a*a} = ${b*b}`,{fig:ucgen(a,"?",c)}));
+ek("al1","ucg","Tabanı 6, yüksekliği 4 olan üçgenin alanı kaçtır?","12","Alan = taban × yükseklik ÷ 2. Yani 6 × 4 ÷ 2 = 12");ek("al2","ucg","Tabanı 10, yüksekliği 5 olan üçgenin alanı kaçtır?","25","Alan = taban × yükseklik ÷ 2. Yani 10 × 5 ÷ 2 = 25");
+ek("o30a","ucg","30° karşısındaki kenar kaç birimdir?","5","30-60-90 üçgeninde 30°’nin karşısı, hipotenüsün yarısıdır: 10 ÷ 2 = 5",{fig:ucgen("?","",10,["30°","60°"])});
+ek("o30b","ucg","Hipotenüs kaç birimdir?","8","30-60-90 üçgeninde hipotenüs, 30°’nin karşısındaki kenarın iki katıdır: 4 × 2 = 8",{fig:ucgen(4,"","?",["30°","60°"])});
+[["Pisagor bağıntısı hangisidir? (c hipotenüs)","a² + b² = c²","a + b = c","a² − b² = c²","Dik kenarların kareleri toplamı, hipotenüsün karesine eşittir."],["Üçgenin alan formülü hangisidir?","taban × yükseklik ÷ 2","taban × yükseklik","taban + yükseklik","Üçgen, dikdörtgenin yarısıdır. Bu yüzden 2’ye bölünür."],["30-60-90 üçgeninde kenar oranları hangisidir?","1 : √3 : 2","1 : 1 : √2","3 : 4 : 5","30° karşısı 1, 60° karşısı √3, 90° karşısı 2."],["45-45-90 üçgeninde kenar oranları hangisidir?","1 : 1 : √2","1 : √3 : 2","1 : 2 : 3","Dik kenarlar eşit, hipotenüs √2 katı."],["Dik üçgende en uzun kenar hangisidir?","Hipotenüs","Kısa dik kenar","Uzun dik kenar","Hipotenüs 90°’nin karşısındadır ve en uzundur."],["Üçgende büyük açının karşısında hangi kenar bulunur?","Uzun kenar","Kısa kenar","Fark etmez","Büyük açı uzun kenarı, küçük açı kısa kenarı görür."],["Kenarı a olan eşkenar üçgenin alanı hangisidir?","a²√3 ÷ 4","a² ÷ 2","a²","Eşkenar üçgen alanı: a kare kök üç bölü dört."]].forEach((x,i)=>ek("gs"+i,"ucg",x[0],null,x[4],{o:x.slice(1,4)}));
+const FB={};F.forEach(f=>FB[f.id]=f);
+/* ---------- kayıt ---------- */
+const LSK="mat-ezber-v1",ARA=[0,1,3,7,14,30];let st={f:{},tar:null,g:{},r:0,w:0,fs:0};try{st=Object.assign(st,JSON.parse(localStorage.getItem(LSK)||"{}"));}catch(e){}
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(st));}catch(e){}};
+const gun=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const fsU=()=>{document.documentElement.className=st.fs?"f"+st.fs:"";};fsU();$("#fs").onclick=()=>{st.fs=(st.fs+1)%3;save();fsU();};
+const S=id=>st.f[id],bilinen=f=>S(f.id)&&S(f.id).b>=1,kalici=f=>S(f.id)&&S(f.id).b>=4;
+const API="https://script.google.com/macros/s/AKfycbxDSbv4KTviDVBrOeHAYDvv8gdbPnZJmC2I2mU1tlg6Fv30Q2G3fQTE06roNh5wzJ0/exec";
+function gonder(){const t=st.r+st.w;if(!t)return;const kon=DK.map(([d,ad])=>{const fs=F.filter(f=>f.d===d);return ad+" "+fs.filter(bilinen).length+"/"+fs.length+(st.tar&&st.tar[d]?" (tarama "+st.tar[d][0]+"/"+st.tar[d][1]+")":"");}).join(" · ");
+  const body=JSON.stringify({a:"ilerleme",k:"",uyg:"Matematik Ezber",ad:"Zeynep",numara:"11012",soru:t,dogru:st.r,yanlis:st.w,yuzde:Math.round(100*st.r/t),tamam:F.filter(bilinen).length,toplam:F.length,gun:Object.keys(st.g).length,konular:kon});
+  try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,keepalive:true}).catch(()=>{});}catch(e){}}
+/* ---------- soru ekranı ---------- */
+const norm=s=>String(s).replace(/\s/g,"").replace(".",",").replace("−","-");
+const goster=s=>String(s).replace("-","−");
+function soruHali(f){if(f.alt){const x=sec1(f.alt);return {q:x[0],a:x[1],ip:x[2]};}return {q:f.qs?sec1(f.qs):f.q,a:f.a,ip:f.ip};}
+function dogruMetin(f,h){return f.o?f.o[0]:goster(h.a);}
+let TOK=0;
+function sor(f,ust,done){const t=++TOK,h=soruHali(f),t0=performance.now();let h0=`${ust}<div class="card"><div class="mq${f.o||h.q.length>14?" uz":""}">${h.q}${f.o||/\?$/.test(h.q)?"":" = ?"}</div>${f.fig||""}`;
+  if(f.o){const sr=f.sabit?(f.o[0]==="Evet"?[0,1]:[1,0]):kar(f.o.map((_,k)=>k));h0+=sr.map(k=>`<button class="sec" data-k="${k}">${f.o[k]}</button>`).join("")+`</div>`;V.innerHTML=h0;
+    V.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{if(t!==TOK)return;V.querySelectorAll(".sec").forEach(x=>x.disabled=true);done(b.dataset.k==="0",performance.now()-t0,h,b);});}
+  else{h0+=`<div class="gir" id="gr"> </div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join("")}<button data-d="-">−</button><button data-d="0">0</button><button data-d=",">,</button></div><div class="alt"><button id="sil">⌫ Sil</button><button id="tm" class="tmm">Tamam ✓</button></div></div>`;V.innerHTML=h0;let cv="";
+    const yaz=()=>{$("#gr").textContent=goster(cv)||" ";};V.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>{if(cv.length<7){cv+=b.dataset.d;yaz();}});$("#sil").onclick=()=>{cv=cv.slice(0,-1);yaz();};
+    $("#tm").onclick=()=>{if(t!==TOK||!cv)return;V.querySelectorAll(".pad button,#sil,#tm").forEach(x=>x.disabled=true);done(norm(cv)===norm(h.a),performance.now()-t0,h,null);};}
+  if($("#geri"))$("#geri").onclick=ana;window.scrollTo(0,0);}
+function ogret(f,h,bas,sonra){TOK++;V.innerHTML=`<div class="card"><p class="not" style="margin:0">${bas}</p><div class="mq uz">${h.q}${f.o?"":" = "}${f.o?"":`<b class="cv">${goster(h.a)}</b>`}</div>${f.fig||""}${f.o?`<div class="sec d" style="text-align:center">${f.o[0]}</div>`:""}<div class="ipucu">💡 ${h.ip}</div></div><button class="big" id="an">Anladım</button>`;$("#an").onclick=sonra;window.scrollTo(0,0);}
+const HIZ=f=>f.o?7000:8000;
+const ustB=(bas,i,n)=>`<div class="ust"><button class="kb" id="geri" aria-label="Geri">←</button><span>${bas}</span></div><div class="bar"><i style="width:${100*i/n}%"></i></div>`;
+function say(ok){if(ok)st.r++;else st.w++;st.g[gun()]=1;}
+/* ---------- tarama ---------- */
+function taramaListe(){const al=(d,n,f)=>kar(F.filter(x=>x.d===d&&(!f||f(x)))).slice(0,n);
+  return [...al("top",5),...al("carp",10,x=>x.zor),...al("carp",10,x=>!x.zor),...al("bol",6),...al("isa",5),...al("kare",6),...al("kes",5),...al("asal",5),...al("kur",5),...al("ucg",7)];}
+function tarama(){const L=taramaListe(),son={};let i=0;
+  const adim=()=>{if(i>=L.length){st.tar=son;save();gonder();return taramaSonuc();}const f=L[i];
+    sor(f,ustB(`Tarama ${i+1} / ${L.length}`,i,L.length),(ok,ms)=>{say(ok);const s=son[f.d]=son[f.d]||[0,0];s[1]++;if(ok)s[0]++;
+      if(ok)st.f[f.id]=ms<HIZ(f)?{b:3,d:gun()+7,c:1,y:0}:{b:1,d:gun()+1,c:1,y:0};else st.f[f.id]={b:0,d:0,c:0,y:1};save();i++;setTimeout(adim,250);});};adim();}
+function taramaSonuc(){const t=st.tar;V.innerHTML=`<div class="card"><p class="soru">Tarama bitti. Aferin!</p><p>Artık neleri bildiğini biliyorum. Bildiklerini az soracağım, unuttuklarını birlikte çalışacağız.</p>${DK.map(([d,ad,ik])=>t[d]?`<div class="mrow"><span>${ik} ${ad}</span><div class="track"><div class="fill" style="width:${100*t[d][0]/t[d][1]}%"></div></div></div>`:"").join("")}</div><button class="big" id="dv">Devam</button>`;$("#dv").onclick=ana;window.scrollTo(0,0);}
+/* ---------- günlük çalışma ---------- */
+function oturum(deste,ekstra){const g=gun(),tek=kar(F.filter(f=>S(f.id)&&S(f.id).b>=1&&S(f.id).d<=g)).slice(0,20);
+  const yeni=F.filter(f=>(!S(f.id)||S(f.id).b===0)&&(!deste||f.d===deste)).slice(0,tek.length>=18?1:3);
+  if(!tek.length&&!yeni.length){V.innerHTML=`<div class="card"><p class="soru">${deste?"Bu konuda yeni bilgi kalmadı.":"Bugünlük hepsi tamam. Yarın yine gel."}</p></div><button class="big" id="an">Ana sayfa</button>`;$("#an").onclick=ana;return;}
+  const K=tek.map(f=>({f,m:"tek"}));yeni.forEach((f,i)=>K.splice(Math.min(K.length,2+i*3),0,{f,m:"on"}));
+  let yap=0,ogr=0,bil=0,tkr=0;const top0=K.length;
+  const sonraya=(it,k)=>K.splice(Math.min(K.length,k),0,it);
+  const adim=()=>{if(!K.length){save();gonder();return bitis();}const it=K.shift(),f=it.f,s=st.f[f.id]=st.f[f.id]||{b:0,d:0,c:0,y:0};
+    sor(f,ustB(it.m==="on"||it.m==="ogr"?"Yeni bilgi":"Tekrar",yap,Math.max(top0,yap+K.length+1)),(ok,ms,h,btn)=>{yap++;if(it.m!=="ogr"||it.ilk)say(ok);const hizli=ms<HIZ(f);
+      if(ok){s.c++;if(btn)btn.classList.add("d");}else{s.y++;if(btn)btn.classList.add("y");}
+      const ileri=()=>setTimeout(adim,ok?450:0);
+      if(it.m==="on"){if(ok&&hizli){s.b=3;s.d=g+7;bil++;save();return flas("Bunu zaten biliyorsun! ✓",adim);}
+        save();return ogret(f,h,ok?"Doğru. Bir de kısa yolunu gör:":"Bunu birlikte öğrenelim:",()=>{sonraya({f,m:"ogr",kal:3},1);adim();});}
+      if(it.m==="ogr"){if(ok){it.kal--;if(it.kal<=0){s.b=1;s.d=g+1;ogr++;save();return flas("Öğrendin! Yarın yine soracağım. ⭐",adim);}sonraya({f,m:"ogr",kal:it.kal},it.kal===2?2:4);save();return ileri();}
+        save();return ogret(f,h,"Olsun. Bir daha bakalım:",()=>{sonraya({f,m:"ogr",kal:Math.max(it.kal,2)},1);adim();});}
+      if(ok){tkr++;if(hizli)s.b=Math.min(5,s.b+1);s.d=g+ARA[s.b];save();return ileri();}
+      s.b=1;s.d=g+1;save();ogret(f,h,"Unutmuşsun, olur. Hatırlayalım:",()=>{sonraya({f,m:"ogr",kal:1},2);adim();});});};
+  const flas=(m,sonra)=>{TOK++;V.innerHTML=`<div class="card" style="text-align:center"><p class="soru" style="margin:18px 0">${m}</p></div>`;setTimeout(sonra,900);};
+  const bitis=()=>{const kalan=F.filter(f=>!S(f.id)||S(f.id).b===0).length;V.innerHTML=`<div class="card" style="text-align:center"><div class="yildiz">⭐</div><p class="soru">Bugünkü çalışma bitti!</p><p>${ogr?`<b>${ogr}</b> yeni bilgi öğrendin.<br>`:""}${bil?`<b>${bil}</b> bilgiyi zaten biliyordun.<br>`:""}${tkr?`<b>${tkr}</b> bilgiyi doğru hatırladın.`:""}</p></div>
+    ${kalan&&!ekstra?`<button class="sec" id="dh" style="text-align:center">Biraz daha çalış (3 yeni bilgi)</button><p class="not">Az ama her gün çalışmak, bir günde çok çalışmaktan iyidir.</p>`:""}<button class="big" id="an">Ana sayfa</button>`;
+    $("#an").onclick=ana;if($("#dh"))$("#dh").onclick=()=>oturum(deste,1);window.scrollTo(0,0);};
+  adim();}
+/* ---------- ana sayfa, öğretmen ---------- */
+function ana(){TOK++;if(!st.tar){V.innerHTML=`<div class="card"><p class="soru">Merhaba Zeynep!</p><p>Önce kısa bir <b>tarama</b> yapalım. Neleri bildiğine bakacağım.</p><p>Bu bir sınav değil, not yok. Bilmediğin soruda tahmin et ya da boş geçmek için 0 yazıp Tamam’a bas.</p><p class="not">Yaklaşık 64 soru, 8-10 dakika.</p></div><button class="big" id="tr">Taramaya başla</button>`;$("#tr").onclick=tarama;return;}
+  const g=gun(),tek=F.filter(f=>S(f.id)&&S(f.id).b>=1&&S(f.id).d<=g).length,bl=F.filter(bilinen).length,yeniVar=F.some(f=>!S(f.id)||S(f.id).b===0);
+  let h=`<button class="big" id="bg">Bugünkü çalışma${tek?` · ${Math.min(tek,20)} tekrar`:""}${yeniVar?" · yeni bilgi":""}</button><div class="bar"><i style="width:${100*bl/F.length}%"></i></div><div class="ust"><span>${bl} / ${F.length} bilgi öğrenildi · ${Object.keys(st.g).length} gün çalışıldı</span></div><h2>Konular</h2>`;
+  DK.forEach(([d,ad,ik])=>{const fs=F.filter(f=>f.d===d),b=fs.filter(bilinen).length;h+=`<button class="lv${b===fs.length?" bitti":""}" data-d="${d}"><span class="no">${ik}</span><span class="ad">${ad}<small>${b} / ${fs.length} öğrenildi</small></span></button>`;});
+  V.innerHTML=h+`<p class="not">Her gün 5-10 dakika yeter. Bir konuya dokunursan o konudan yeni bilgi gelir.</p><button class="sec" id="og" style="text-align:center;font-size:.9rem">Öğretmen için</button>`;
+  $("#bg").onclick=()=>oturum();V.querySelectorAll(".lv").forEach(b=>b.onclick=()=>oturum(b.dataset.d));$("#og").onclick=ogretmen;window.scrollTo(0,0);}
+function ogretmen(){const zor=F.filter(f=>S(f.id)&&S(f.id).y>0).sort((a,b)=>S(b.id).y-S(a.id).y).slice(0,12);
+  V.innerHTML=`<div class="ust"><button class="kb" id="geri">←</button><span>Öğretmen için</span></div><div class="tw"><table><tr><th>Konu</th><th>Tarama</th><th>Öğrenilen</th><th>Kalıcı</th></tr>${DK.map(([d,ad])=>{const fs=F.filter(f=>f.d===d),t=st.tar&&st.tar[d];return `<tr><td>${ad}</td><td>${t?t[0]+"/"+t[1]:"–"}</td><td>${fs.filter(bilinen).length}/${fs.length}</td><td>${fs.filter(kalici).length}</td></tr>`;}).join("")}</table></div>
+  <p>Toplam ${st.r+st.w} soru, ${st.r} doğru. ${Object.keys(st.g).length} gün çalışıldı.</p>
+  <h2>En çok yanıldığı bilgiler</h2>${zor.length?`<ul class="not">${zor.map(f=>`<li>${f.q}${f.a?" = "+goster(f.a):" → "+f.o[0]} <b>(${S(f.id).y} yanlış)</b></li>`).join("")}</ul>`:'<p class="not">Henüz yok.</p>'}
+  <h2>Nasıl çalışıyor?</h2><ul class="not"><li><b>Tarama:</b> her konudan birkaç soru. Hızlı ve doğru bildikleri “biliyor” sayılır ve bir hafta sonra kontrol edilir.</li><li><b>Yeni bilgi:</b> günde en çok üç tane. Önce sorulur, bilmiyorsa kısa yoluyla gösterilir, sonra aynı oturumda aralıkları açılarak üç kez doğru bilmesi istenir.</li><li><b>Tekrar:</b> bilinenler 1, 3, 7, 14 ve 30 gün arayla geri gelir. Unuttuğu bilgi başa döner.</li><li><b>Öğrenilen:</b> en az bir kez öğrenip ertesi güne kalan bilgi. <b>Kalıcı:</b> iki hafta ve daha uzun aralığa çıkmış bilgi.</li><li>Ekranda süre gösterilmez. Cevap süresi arka planda ölçülür, yavaş verilen doğru cevap ilerletilmez.</li></ul>
+  <button class="sec" id="sf" style="text-align:center">Her şeyi sıfırla</button>`;
+  $("#geri").onclick=ana;$("#sf").onclick=e=>{if(e.target.dataset.e){st={f:{},tar:null,g:{},r:0,w:0,fs:st.fs};save();ana();}else{e.target.dataset.e=1;e.target.textContent="Emin misiniz? Bir daha basın";}};window.scrollTo(0,0);}
+ana();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+</script></body></html>
